@@ -1,0 +1,133 @@
+﻿@using Umbraco.Cms.Core.Models
+@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.PublishedContent
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    var siteRoot = Model.Root();
+    var headerNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "header");
+
+    var logo = siteRoot?.Value<IPublishedContent>("logo");
+    var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
+
+    var headerMenu = headerNode?.Value<BlockListModel>("headerMenu");
+    var currentUrl = Model.Url();
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+    var isArabicCulture = currentCulture.Equals("ar-EG", StringComparison.OrdinalIgnoreCase);
+    var targetCulture = isArabicCulture ? "en-US" : "ar-EG";
+    var switchToArabicText = siteRoot?.Value<string>("languageSwitchToArabicText") ?? "AR";
+    var switchToEnglishText = siteRoot?.Value<string>("languageSwitchToEnglishText") ?? "EN";
+    var languageButtonText = isArabicCulture ? switchToEnglishText : switchToArabicText;
+    var languageUrl = Model.Url(culture: targetCulture);
+    var homeUrl = siteRoot?.Url(culture: currentCulture) ?? "/";
+    if (string.IsNullOrWhiteSpace(languageUrl))
+    {
+        languageUrl = siteRoot?.Url(culture: targetCulture) ?? "/";
+    }
+}
+<header class="theme-main-menu sticky-menu theme-menu-four">
+    <div class="inner-content">
+        <div class="d-flex align-items-center">
+            <div class="logo order-lg-0">
+                <a href="@homeUrl" class="d-block">
+                    <img src="@logoUrl" alt="" class="w-logo" />
+                </a>
+            </div>
+            <nav class="navbar navbar-expand-lg order-lg-2 ms-auto">
+                <button class="navbar-toggler d-block d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="d-block d-lg-none">
+                            <div class="logo">
+                                <a href="@homeUrl">
+                                    <img src="@logoUrl" alt="" width="130" />
+                                </a>
+                            </div>
+                        </li>
+                        @if (headerMenu != null)
+                        {
+                            foreach (var item in headerMenu)
+                            {
+                                var title = item.Content.Value<string>("title");
+                                var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
+                                var childLinks = item.Content.Value<BlockListModel>("childLinks");
+                                var hasChildren = childLinks != null && childLinks.Any();
+
+                                if (link == null)
+                                {
+                                    continue;
+                                }
+
+                                var linkTitle = string.IsNullOrEmpty(title) ? link.Name : title;
+                                var topActive = currentUrl == link.Url;
+
+                                <li class="nav-item @(hasChildren ? "dropdown" : "")">
+                                    @if (hasChildren)
+                                    {
+                                        <a class="nav-link dropdown-toggle @(topActive ? "active" : "")" href="@link.Url" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">@linkTitle</a>
+                                        <ul class="dropdown-menu pe-responsive">
+                                            @foreach (var subItem in childLinks)
+                                            {
+                                                var subTitle = subItem.Content.Value<string>("title");
+                                                var subLink = subItem.Content.Value<IList<Link>>("link")?.FirstOrDefault();
+                                                var subChildLinks = subItem.Content.Value<BlockListModel>("childLinks");
+                                                var hasSubChildren = subChildLinks != null && subChildLinks.Any();
+
+                                                if (subLink == null)
+                                                {
+                                                    continue;
+                                                }
+
+                                                var subLinkTitle = string.IsNullOrEmpty(subTitle) ? subLink.Name : subTitle;
+                                                var subActive = currentUrl == subLink.Url;
+
+                                                <li class="@(hasSubChildren ? "nav-item dropdown" : "")">
+                                                    @if (hasSubChildren)
+                                                    {
+                                                        <a class="dropdown-item dropdown-toggle @(subActive ? "active" : "")" href="@subLink.Url" id="navbarDropdown_@subLinkTitle.Replace(" ", "")" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            <span>@subLinkTitle</span>
+                                                        </a>
+                                                        <ul class="dropdown-menu sub-menu" aria-labelledby="navbarDropdown_@subLinkTitle.Replace(" ", "")">
+                                                            @foreach (var subSubItem in subChildLinks)
+                                                            {
+                                                                var subSubTitle = subSubItem.Content.Value<string>("title");
+                                                                var subSubLink = subSubItem.Content.Value<IList<Link>>("link")?.FirstOrDefault();
+
+                                                                if (subSubLink == null)
+                                                                {
+                                                                    continue;
+                                                                }
+
+                                                                var subSubLinkTitle = string.IsNullOrEmpty(subSubTitle) ? subSubLink.Name : subSubTitle;
+                                                                var subSubActive = currentUrl == subSubLink.Url;
+
+                                                                <li><a class="dropdown-item @(subSubActive ? "active" : "")" href="@subSubLink.Url">@subSubLinkTitle</a></li>
+                                                            }
+                                                        </ul>
+                                                    }
+                                                    else
+                                                    {
+                                                        <a class="dropdown-item @(subActive ? "active" : "")" href="@subLink.Url"><span>@subLinkTitle</span></a>
+                                                    }
+                                                </li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <a class="nav-link @(topActive ? "active" : "")" href="@link.Url" role="button">@linkTitle</a>
+                                    }
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </nav>
+            <div class="ms-3 order-lg-3">
+                <a class="btn btn-style" href="@languageUrl">@languageButtonText</a>
+            </div>
+        </div>
+    </div>
+</header>

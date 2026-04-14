@@ -1,0 +1,37 @@
+.it-supporters-layout main {
+    min-height: 40vh;
+}
+
+.it-shared-header .nav-link.active {
+    color: #913bff;
+}
+
+.it-shared-footer .footer-nav-link {
+    padding-left: 0;
+    list-style: none;
+}
+
+[dir="rtl"] .it-shared-header .navbar-nav,
+[dir="rtl"] .it-shared-footer .footer-nav-link {
+    padding-right: 0;
+}
+
+@media (max-width: 1100px) {
+    .it-shared-header .inner-content {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .it-shared-footer .footer-nav-link {
+        gap: 0.5rem 1rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .it-shared-footer .its-footer {
+        width: 140px;
+        height: auto;
+    }
+}

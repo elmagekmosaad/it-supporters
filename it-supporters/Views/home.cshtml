@@ -1,0 +1,946 @@
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+    
+    var siteRoot = Model.Root();
+    var homeData = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "home");
+    
+    // Fallback values for Hero
+    var heroTitle = homeData?.Value<string>("heroTitle") ?? "Digital Transformation";
+    var heroDescription = homeData?.Value<string>("heroDescription") ?? "We focus on your technology so you can focus on your business.";
+    var heroSubTitle = homeData?.Value<string>("heroSubTitle") ?? "Valued and trusted by the world’s leading technology companies";
+    var heroPartnerText = homeData?.Value<string>("heroPartnerText") ?? "Your Partner";
+    var heroSuccessText = homeData?.Value<string>("heroSuccessText") ?? "Success";
+    var isArabicCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var heroOfText = isArabicCulture ? "من" : "of";
+    var heroDescriptionFormatted = isArabicCulture
+        ? (heroDescription ?? string.Empty)
+            .Replace("التكنولوجيا", "<span class=\"text-primary\"> التكنولوجيا </span>")
+            .Replace("حتى تتمكن من التركيز", "حتى <br /> تتمكن من التركيز")
+        : (heroDescription ?? string.Empty)
+            .Replace("technology", "<span class=\"text-primary\"> technology </span>")
+            .Replace(" so you can focus", "so <br /> you can focus");
+    var heroSubTitleFormatted = isArabicCulture
+        ? (heroSubTitle ?? string.Empty)
+            .Replace("وثقة", "<span class=\"text-primary\">وثقة</span>")
+            .Replace("من قبل كبرى", "من قبل <br /> كبرى")
+        : (heroSubTitle ?? string.Empty)
+            .Replace("trusted", "<span class=\"text-primary\">trusted</span>")
+            .Replace("by the world’s leading", "by the world’s <br /> leading");
+    var heroTypewriterItemsCsv = homeData?.Value<string>("heroTypewriterItems") ?? "";
+    var typewriterItems = heroTypewriterItemsCsv.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).ToArray();
+
+    // Tailored Services
+    var tailoredTitle = homeData?.Value<string>("tailoredServicesTitle") ?? "Tailored Digital Transformation Services";
+    var tailoredTitleFormatted = isArabicCulture
+        ? (tailoredTitle ?? string.Empty).Replace("التحول", "<br /> التحول")
+        : (tailoredTitle ?? string.Empty).Replace(" Transformation", " <br /> Transformation");
+    var tailoredDesc = homeData?.Value<string>("tailoredServicesDescription");
+    var tailoredImg = homeData?.Value<IPublishedContent>("tailoredServicesImage");
+
+    // Needs
+    var needsTitle = homeData?.Value<string>("needsSectionTitle") ?? "What is your Need?";
+    var needsItems = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("needsItems") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+    var needsSolutionImg = homeData?.Value<IPublishedContent>("needsSolutionImage");
+
+    // Ready
+    var readyTitle = homeData?.Value<string>("readySectionTitle") ?? "Ready to transform your enterprise?";
+    var readyBtnText = homeData?.Value<string>("readyButtonText");
+    var readyLink = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("readyLink")?.FirstOrDefault();
+    var readyLineImg = homeData?.Value<IPublishedContent>("readyLineImage");
+    var readyCommentImg = homeData?.Value<IPublishedContent>("readyCommentImage");
+
+    // Professional Services
+    var servicesTitle = homeData?.Value<string>("servicesSectionTitle") ?? "Professional Services";
+    var services = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("services") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+
+    // Empowerment
+    var empowerTitle = homeData?.Value<string>("empowermentTitle") ?? "Transformation Empowerment";
+    var empowerDesc1 = homeData?.Value<string>("empowermentDescription1");
+    var empowerDesc2 = homeData?.Value<string>("empowermentDescription2");
+    var empowerBtnText = homeData?.Value<string>("empowermentButtonText");
+    var empowerLink = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("empowermentLink")?.FirstOrDefault();
+    var empowerImg = homeData?.Value<IPublishedContent>("empowermentImage");
+
+    // Advantages
+    var advantagesTitle = homeData?.Value<string>("advantagesTitle") ?? "IT-Supporters Advantages";
+    var advantagesItems = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("advantagesItems") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+
+    // Stats
+    var statsTitle = homeData?.Value<string>("statsTitle") ?? "Experience that Counts";
+    var statistics = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("statistics") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+
+    // Partners
+    var partnersTitle = homeData?.Value<string>("partnersTitle") ?? "Our Partners";
+    var partnersDesc = homeData?.Value<string>("partnersDescription");
+    var partnersLogos = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("partnersLogos") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+
+    // Testimonials
+    var testimonialsTitle = homeData?.Value<string>("testimonialsTitle") ?? "Testimonials";
+    var testimonialsDesc = homeData?.Value<string>("testimonialsDescription");
+    var testimonials = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("testimonials") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+    var testimonialsCustomerImg = homeData?.Value<IPublishedContent>("testimonialsCustomerImage");
+    var innovImg = homeData?.Value<IPublishedContent>("innovImage");
+}
+
+<!-- Hero Banner -->
+<div class="hero-banner-five">
+    <div class="container">
+        <div class="row">
+            <div class="col-xxl-6 col-md-6 col-sm-12 m-auto css-typing">
+                <div class="css-typing">
+                    <h1 class="text-primary"></h1>
+                </div>
+                <div>
+                    <h1 class="">@heroTitle</h1>
+                </div>
+            </div>
+            <div class="col-xxl-6 col-md-6 col-sm-12">
+                <p class="text-lg mb-20 mt-sm-3 text-end">@Html.Raw(heroDescriptionFormatted)</p>
+                <hr class="line-title" />
+                <p class="text-lg mb-sm-1 mt-lg-3 text-lg">@Html.Raw(heroSubTitleFormatted)</p>
+                <div class="col-xxl-5 offset-md-3 mt-lg-3 col-md-5 hidden-sm">
+                    <div class="d-flex">
+                        <p class="text-xxl mb-0">@heroPartnerText </p>
+                        <hr class="line-title1 mt-4" />
+                    </div>
+                    <p class="pl-2 d-flex color-white font-40"> @heroOfText&nbsp; <span class="text-primary"> @heroSuccessText </span></p>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-5 visible-sm flex-column">
+                <div class="col-sm-12 d-flex align-items-center">
+                    <p class="col-sm-6 text-xl mb-0 mt-sm-3">@heroPartnerText</p>
+                    <hr class="col line-title2 mt-4 mt-sm-4" />
+                </div>
+                <p class="pl-2 d-flex color-white font-40"> @heroOfText&nbsp; <span class="text-primary"> @heroSuccessText </span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tailored Services -->
+<div class="fancy-feature-seventeen position-relative mt-lg-3">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+            <div class="col-xxl-6 col-xl-6 col-lg-6" data-aos="fade-left">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@Html.Raw(tailoredTitleFormatted)</h4>
+                <div class="line-transpare-big-thin20"></div>
+                @if (tailoredImg != null)
+                {
+                    <div class="col-xl-5 col-lg-5 visible-sm tail-sec" data-aos="fade-right">
+                        <img class="radius-5 tailImg-mobile" src="@tailoredImg.Url()">
+                    </div>
+                }
+                <p class="m0 text-justify text-lg-start md-pt-30 pe-lg-4">@tailoredDesc</p>
+            </div>
+            @if (tailoredImg != null)
+            {
+                <div class="col-xxl-5 col-xl-6 col-lg-6 hidden-sm tail-sec" data-aos="fade-right">
+                    <img class="radius-5 tailImg" src="@tailoredImg.Url()"/>
+                </div>
+            }
+            <div class="col-xl-12 col-lg-12 align-items-center justify-content-center">
+                <div class="col-xl-6 col-lg-6 offset-md-6 d-flex justify-content-lg-center justify-content-lg-end ps-lg-2">
+                    <img class="innovImg" src="@innovImg?.Url()" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- What is your Need -->
+<div class="fancy-feature-seventeen position-relative mt-30 xl-mt-30">
+    <div class="container">
+        <div class="row align-items-center mb-n20">
+            <div class="col-xl-4 col-lg-4" data-aos="fade-right">
+                <div class="d-flex"> 
+                    <h4 class="m0 text-center text-lg-start md-pt-30 bold pb-2 title title-font">@needsTitle</h4> 
+                    <span class="quetion">?</span>
+                </div>
+                <div class="line-transpare-big-thin21"></div>
+            </div>
+        </div>
+        <div class="row align-items-center">
+            @{ var needIndex = 0; }
+            @foreach (var item in needsItems)
+            {
+                var content = item.Content;
+                var title = content.Value<string>("title");
+                var desc = content.Value<string>("description");
+                var img = content.Value<IPublishedContent>("image");
+                var link = content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("link")?.FirstOrDefault();
+                var btnText = content.Value<string>("buttonText");
+                var aos = needIndex == 0 ? "fade-right" : "fade-left";
+                var hiddenClass = needIndex == 0 ? "cloudW" : "cyberW";
+                needIndex++;
+
+                <div class="col-xl-6 col-lg-6 @(needIndex == 2 ? "mt-lg-5 mt-sm-10" : "")" data-aos="@aos">
+                    @if (img != null)
+                    {
+                        <img class="radius-5 @hiddenClass hidden-sm w-100" src="@img.Url()"/>
+                    }
+                    <h4 class="text-lg-start bold pb-2 md-pt-30 mt-3">@title</h4>
+                    @if (img != null)
+                    {
+                        <img class="radius-5 @(needIndex == 1 ? "cloudW-mobile" : "") visible-sm" src="@img.Url()"/>
+                    }
+                    <p class="text-lg-start md-pt-30">@desc</p>
+                    @if (link != null)
+                    {
+                        <a class="btn btn-style" href="@link.Url" target="@link.Target">@(btnText ?? link.Name)</a>
+                    }
+                </div>
+            }
+            <div class="col-xl-12 col-lg-12 align-items-center justify-content-center">
+                <div class="col-xl-4 col-lg-4 d-flex">
+                    @if (needsSolutionImg != null)
+                    {
+                        <img src="@needsSolutionImg.Url()" class="solImg" />
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Ready to Transform -->
+<div class="fancy-feature-eighteen position-relative pt-20 pb-0 lg-pt-30 md-pt-30 lg-pb-30">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-2 col-lg-2 col-md-2 line-position">
+                @if (readyLineImg != null)
+                {
+                    <img src="@readyLineImg.Url()" />
+                }
+            </div>
+        </div>
+        <div class="row bg-yellow p-4 justify-content-center">
+            <div class="col-xl-2 col-lg-2 col-md-2 contact-sec" data-aos="fade-right">
+                @if (readyCommentImg != null)
+                {
+                    <img src="@readyCommentImg.Url()" />
+                }
+            </div>
+            <div class="col-xl-5 col-lg-5 col-md-5 mt-lg-2 d-flex flex-column align-items-center">
+                <h4 class="m0 text-center md-pt-30 bold pb-2 title">@readyTitle <span class="question3">?</span> </h4>
+                @if (readyLink != null)
+                {
+                    <a class="btn btn-style mt-3" href="@readyLink.Url" target="@readyLink.Target">@readyBtnText</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="line-dotted">
+        - - - - - - - -
+    </div>
+</div>
+
+<!-- Professional Services -->
+<div class="fancy-feature-nineteen position-relative pt-lg-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-12 col-lg-12" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@servicesTitle</h4>
+                <div class="line-transpare-big-thin21"></div>
+            </div>
+        </div>
+        <div class="row align-items-center">
+            @foreach (var item in services.Take(3))
+            {
+                var content = item.Content;
+                var title = content.Value<string>("title");
+                var subtitle = content.Value<string>("subtitle");
+                var links = content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("link");
+                var link = links?.FirstOrDefault();
+                var cssClass = content.Value<string>("cssClass");
+
+                <div class="col-xl-4 col-lg-4" data-aos="fade-right">
+                    <div class="@cssClass parag mb-sm-1">
+                        <p class="pt-2 prof-title">@title</p>
+                        <p class="prof-subTitle display-card">@subtitle</p>
+                        @if (link != null)
+                        {
+                            <h7 class="prof-subTitle pointer hidden-sm">
+                                <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
+                                    <span>@link.Name </span>
+                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                </a>
+                            </h7>
+                            <h7 class="prof-subTitle pointer visible-sm">
+                                <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
+                                    <span>@link.Name </span>
+                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                </a>
+                            </h7>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="row align-items-center mt-lg-1">
+            @foreach (var item in services.Skip(3).Take(3))
+            {
+                var content = item.Content;
+                var title = content.Value<string>("title");
+                var subtitle = content.Value<string>("subtitle");
+                var links = content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("link");
+                var link = links?.FirstOrDefault();
+                var cssClass = content.Value<string>("cssClass");
+
+                <div class="col-xl-4 col-lg-4" data-aos="fade-left">
+                    <div class="@cssClass parag mb-sm-1">
+                        <p class="pt-2 prof-title">@title</p>
+                        <p class="prof-subTitle display-card">@subtitle</p>
+                        @if (link != null)
+                        {
+                            <h7 class="prof-subTitle pointer hidden-sm">
+                                <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
+                                    <span>@link.Name </span>
+                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                </a>
+                            </h7>
+                            <h7 class="prof-subTitle pointer visible-sm">
+                                <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
+                                    <span>@link.Name </span>
+                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                </a>
+                            </h7>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Transformation Empowerment -->
+<div class="fancy-feature-nineteen position-relative pt-lg-5 stop-up-scroll">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-6 col-lg-6 z-1" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font1">@empowerTitle</h4>
+                <div class="line-transpare-big-thin32"></div>
+                <p>@empowerDesc1</p>
+                <p>@empowerDesc2</p>
+                @if (empowerLink != null)
+                {
+                    <a class="btn btn-style" href="@empowerLink.Url" target="@empowerLink.Target">@empowerBtnText</a>
+                }
+            </div>
+            @if (empowerImg != null)
+            {
+                <div class="col-xl-6 col-lg-6" data-aos="fade-left">
+                    <img class="supportbg" src="@empowerImg.Url()"/>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Advantages -->
+<div class="fancy-feature-nineteen position-relative mt-neg-support pt-lg-5 num-sec-m">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-12 col-lg-12" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@advantagesTitle</h4>
+                <div class="line-transpare-big-thin23"></div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-11">
+                <div class="row align-items-center mt-sm-2 mt-lg-3">
+                    @foreach (var item in advantagesItems)
+                    {
+                        var content = item.Content;
+                        var title = content.Value<string>("title");
+                        var desc = content.Value<string>("description");
+                        var img = content.Value<IPublishedContent>("image");
+
+                        <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                            @if (img != null)
+                            {
+                                <img class="num" src="@img.Url()"/>
+                            }
+                            <h5 class="text-secondary">@title</h5>
+                            <p class="sub-title pe-lg-5">@desc</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics -->
+<div class="fancy-feature-nineteen position-relative pt-lg-5">
+    <div class="container">
+        <div class="row align-items-center mb-4">
+            <div class="col-xl-12 col-lg-12" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@statsTitle</h4>
+                <div class="line-transpare-big-thin24"></div>
+            </div>
+        </div>
+        <div class="row number-sec justify-content-center dev-50" id="scroll-to">
+            @foreach (var item in statistics)
+            {
+                var content = item.Content;
+                var number = content.Value<string>("number");
+                var symbol = content.Value<string>("symbol");
+                var label = content.Value<string>("label");
+
+                <div class="col-xl-3 col-lg-3 col-sm-6" data-aos="fade-right">
+                    <div class="bg-num"></div>
+                    <div class="d-flex align-items-center">
+                        <h2 class="text-black count" data-target="@number">0</h2>
+                        <span class="text-symbl">@symbol</span>
+                    </div>
+                    <p class="text-center">@label</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Partners -->
+<div id="ourPartnersSection">
+    <div class="fancy-feature-nineteen position-relative pt-lg-5" data-aos="fade-left">
+        <div class="card-gray">
+            <div class="p-lg-5 m-0">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xxl-6 col-xl-6 col-lg-6">
+                            <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@partnersTitle</h4>
+                            <div class="line-transpare-big-thin25"></div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center">
+                        <p class="col-xxl-6 col-xl-6 col-lg-6 mb-sm-2 text-justify">@partnersDesc</p>
+                        <div class="col-xxl-6 col-xl-6 col-lg-6 brand-sec">
+                            <div class="row align-items-center mb-4">
+                                @foreach (var logoItem in partnersLogos)
+                                {
+                                    var content = logoItem.Content;
+                                    var img = content.Value<IPublishedContent>("image");
+                                    var name = content.Value<string>("name");
+                                    if (img != null)
+                                    {
+                                        <div class="col-xxl-4 col-xl-4 col-lg-4 col-sm-6 mb-sm-1 mb-lg-1">
+                                            <img src="@img.Url()" alt="@name" width="150px"/>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials -->
+<div class="fancy-feature-nineteen position-relative pt-lg-4">
+    <div class="container">
+        <div class="row align-items-center mb-4">
+            <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@testimonialsTitle</h4>
+                <div class="line-transpare-big-thin26"></div>
+                <p>@testimonialsDesc</p>
+            </div>
+            <div class="col-xl-6 col-lg-6 justify-content-center hidden-flex-sm" data-aos="fade-left">
+                @if (testimonialsCustomerImg != null)
+                {
+                    <img src="@testimonialsCustomerImg.Url()" class="trustImg" />
+                }
+            </div>
+        </div>
+        <div class="row mb-sm-1 mb-lg-2 mt-lg-2">
+            @foreach (var item in testimonials)
+            {
+                var content = item.Content;
+                var quote = content.Value<string>("quote");
+                var author = content.Value<string>("author");
+                var position = content.Value<string>("position");
+
+                <div class="col-xl-4 col-sm-12 mb-sm-2 position-relative d-flex" data-aos="fade-right">
+                    <img class="topKoma" src="~/images/sysImage/komaUp.png"/>
+                    <div class="d-flex flex-column justify-content-between testimonials-card">
+                        <p class="sub-title p-5 m-0">@quote</p>
+                        <div>
+                            <h6 class="testimonials-h px-4">@author</h6>
+                            <h5 class="testimonials-h5 px-4">@position</h5>
+                        </div>
+                    </div>
+                    <img class="bottomKoma" src="~/images/sysImage/komaDown.png"/>
+                </div>
+            }
+        </div>
+        <row>
+            <a href="Testimonials" class="btn btn-style">View all Testimonials </a>
+        </row>
+                <div class="row visible-sm">
+                    <div class="col-sm-12 d-flex justify-content-center" data-aos="fade-left">
+                        @if (testimonialsCustomerImg != null)
+                        {
+                            <img src="@testimonialsCustomerImg.Url()" class="trustImg  mt-lg-l4" />
+                        }
+                    </div>
+                </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+
+
+
+            $(document).ready(function () {
+
+
+
+
+
+                var dataText = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(typewriterItems));
+
+
+
+                // type one text in the typwriter
+
+                // keeps calling itself until the text is finished
+
+                function typeWriter(text, i, fnCallback) {
+
+                    // chekc if text isn't finished yet
+
+                    if (i < (text.length)) {
+
+                        // add next character to h1
+
+                        document.querySelector(".css-typing h1").innerHTML = text.substring(0, i + 1) + '<span class="type-span" aria-hidden="true"></span>';
+
+
+
+                        // wait for a while and call this function again for next character
+
+                        setTimeout(function () {
+
+                            typeWriter(text, i + 1, fnCallback)
+
+                        }, 100);
+
+                    }
+
+                    // text finished, call callback if there is a callback function
+
+                    else if (typeof fnCallback == 'function') {
+
+                        // call callback after timeout
+
+                        setTimeout(fnCallback, 700);
+
+                    }
+
+                }
+
+                // start a typewriter animation for a text in the dataText array
+
+                function StartTextAnimation(i) {
+
+                    if (typeof dataText[i] == 'undefined') {
+
+                        setTimeout(function () {
+
+                            StartTextAnimation(0);
+
+                        }, 800);
+
+                    }
+
+                    // check if dataText[i] exists
+
+                    // if (i < dataTe[i].length) {
+
+                    //     text exists! start typewriter animation
+
+                    //     typeWriter(dataText[i], 0, function() {
+
+                    //         after callback (and whole text has been animated), start next text
+
+                    //         StartTextAnimation(i + 1);
+
+                    //     });
+
+                    // }
+
+
+
+                    if (typeof dataText[i] !== 'undefined') {
+
+                        // text exists! start typewriter animation
+
+                        typeWriter(dataText[i], 0, function () {
+
+                            // after callback (and whole text has been animated), start next text
+
+                            StartTextAnimation(i + 1);
+
+                        });
+
+                    }
+
+                }
+
+                // start the text animation
+
+                StartTextAnimation(0);
+
+
+
+            });
+
+
+
+            $(window).scroll(function () {
+
+                var hT = $('#scroll-to').offset().top,
+
+                    hH = $('#scroll-to').outerHeight(),
+
+                    wH = $(window).height(),
+
+                    wS = $(this).scrollTop();
+
+
+
+                if (wS > (hT + hH - wH)) {
+
+
+
+                    if ($("#scroll-to").hasClass("scrollCyber")) {
+
+
+
+                        const counters = document.querySelectorAll('.count');
+
+                        const speed = 500000;
+
+
+
+                        counters.forEach(counter => {
+
+                            const animate = () => {
+
+                                const value = +counter.getAttribute('data-target');
+
+                                const data = +counter.innerText;
+
+
+
+                                const time = value / speed;
+
+                                if (data < value) {
+
+                                    counter.innerText = Math.ceil(data + time);
+
+                                    setTimeout(animate, 200);
+
+                                } else {
+
+                                    counter.innerText = value;
+
+                                }
+
+
+
+                            }
+
+
+
+                            animate();
+
+                        });
+
+
+
+                    }
+
+
+
+                    else {
+
+
+
+                        const counters = document.querySelectorAll('.count');
+
+                        const speed = 10000;
+
+
+
+                        counters.forEach(counter => {
+
+                            const animate = () => {
+
+                                const value = +counter.getAttribute('data-target');
+
+                                const data = +counter.innerText;
+
+
+
+                                const time = value / speed;
+
+                                if (data < value) {
+
+                                    counter.innerText = Math.ceil(data + time);
+
+                                    setTimeout(animate, 1);
+
+                                } else {
+
+                                    counter.innerText = value;
+
+                                }
+
+
+
+                            }
+
+
+
+                            animate();
+
+                        });
+
+                    }
+
+
+
+
+
+                }
+
+
+
+
+
+            });
+
+
+
+
+
+            //----------------------------------------- open ontoggle when scroll----------------------------
+
+
+
+
+
+            $(window).scroll(function () {
+
+                if ($(".paragEmail").hasClass("scrollCloud")) {
+
+                    var hT = $('.paragEmail').offset().top,
+
+                        hH = $('.paragEmail').outerHeight(),
+
+                        wH = $(window).height(),
+
+                        wS = $(this).scrollTop();
+
+                    if (wS > (hT + hH - wH)) {
+
+                        $(".paragEmail").addClass("show")
+
+
+
+                    }
+
+                }
+
+            }); $(window).scroll(function () {
+
+                if ($(".paragBusiness").hasClass("scrollCloud")) {
+
+                    var hT = $('.paragBusiness').offset().top,
+
+                        hH = $('.paragBusiness').outerHeight(),
+
+                        wH = $(window).height(),
+
+                        wS = $(this).scrollTop();
+
+                    if (wS > (hT + hH - wH)) {
+
+                        $(".paragBusiness").addClass("show")
+
+                    }
+
+                }
+
+            }); $(window).scroll(function () {
+
+                if ($(".paragInfra").hasClass("scrollCloud")) {
+
+                    var hT = $('.paragInfra').offset().top,
+
+                        hH = $('.paragInfra').outerHeight(),
+
+                        wH = $(window).height(),
+
+                        wS = $(this).scrollTop();
+
+                    if (wS > (hT + hH - wH)) {
+
+                        $(".paragInfra").addClass("show")
+
+                    }
+
+                }
+
+            });
+
+
+
+            //----------------------------------------------------
+
+            $(window).scroll(function () {
+
+                var hT = $('.paragConsultancy').offset().top,
+
+                    hH = $('.paragConsultancy').outerHeight(),
+
+                    wH = $(window).height(),
+
+                    wS = $(this).scrollTop();
+
+                if (wS > (hT + hH - wH)) {
+
+                    $(".paragConsultancy").addClass("show")
+
+                }
+
+            });
+
+            $(window).scroll(function () {
+
+                var hT = $('.paragPlanning').offset().top,
+
+                    hH = $('.paragPlanning').outerHeight(),
+
+                    wH = $(window).height(),
+
+                    wS = $(this).scrollTop();
+
+                if (wS > (hT + hH - wH)) {
+
+                    $(".paragPlanning").addClass("show")
+
+                }
+
+            }); $(window).scroll(function () {
+
+                var hT = $('.paragMigration').offset().top,
+
+                    hH = $('.paragMigration').outerHeight(),
+
+                    wH = $(window).height(),
+
+                    wS = $(this).scrollTop();
+
+                if (wS > (hT + hH - wH)) {
+
+                    $(".paragMigration").addClass("show")
+
+                }
+
+            });
+
+            $(window).scroll(function () {
+
+                var hT = $('.paragCyber').offset().top,
+
+                    hH = $('.paragCyber').outerHeight(),
+
+                    wH = $(window).height(),
+
+                    wS = $(this).scrollTop();
+
+                if (wS > (hT + hH - wH)) {
+
+                    $(".paragCyber").addClass("show")
+
+                }
+
+            });
+
+            $(window).scroll(function () {
+
+                var hT = $('.paragTraining').offset().top,
+
+                    hH = $('.paragTraining').outerHeight(),
+
+                    wH = $(window).height(),
+
+                    wS = $(this).scrollTop();
+
+                if (wS > (hT + hH - wH)) {
+
+                    $(".paragTraining").addClass("show")
+
+                }
+
+            });
+
+            $(window).scroll(function () {
+
+                var hT = $('.paragSupport').offset().top,
+
+                    hH = $('.paragSupport').outerHeight(),
+
+                    wH = $(window).height(),
+
+                    wS = $(this).scrollTop();
+
+                if (wS > (hT + hH - wH)) {
+
+                    $(".paragSupport").addClass("show")
+
+                }
+
+            });
+
+
+
+        </script>
+        <script>
+
+            //var toggler = document.querySelector(".parag");
+
+            //var toggled = document.querySelector(".display-card");
+
+
+
+            //toggler.addEventListener("click", e => {
+
+            //    toggled.classList.toggle('_active');
+
+            //})
+
+
+
+            $(document).ready(function () {
+
+                $(".nav-link").removeClass("active");
+
+                $("#home").addClass("active");
+
+                $(".theme-basic-footer .footer-nav-link a").removeClass("text-primary");
+
+                $("#ourPartnerFooter").addClass("text-primary");
+
+            });
+
+        </script>
+}

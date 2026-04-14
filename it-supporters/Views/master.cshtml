@@ -1,0 +1,190 @@
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@using Umbraco.Extensions
+@using System.Globalization
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
+@{
+    Layout = null;
+    var culture = CultureInfo.CurrentUICulture;
+    var isRtl = culture.TextInfo.IsRightToLeft;
+
+    var siteRoot = Model.Root();
+    
+    var siteName = Model.Value<string>("siteName") ?? siteRoot?.Value<string>("siteName") ?? Model.Name;
+    
+    var logo = siteRoot?.Value<IPublishedContent>("logo");
+    var logoUrl = logo?.Url();
+    
+    var favicon = siteRoot?.Value<IPublishedContent>("favicon");
+    var faviconUrl = favicon?.Url();
+
+    var metaTitle = Model.Value<string>("metaTitle") ?? siteRoot?.Value<string>("metaTitle") ?? Model.Name;
+    var metaDescription = Model.Value<string>("metaDescription") ?? siteRoot?.Value<string>("metaDescription") ?? "";
+    var metaKeywords = Model.Value<string>("metaKeywords") ?? siteRoot?.Value<string>("metaKeywords") ?? metaTitle;
+    
+    var ogImage = Model.Value<IPublishedContent>("ogImage") ?? siteRoot?.Value<IPublishedContent>("ogImage");
+    var ogImageUrl = ogImage?.Url(mode: UrlMode.Absolute) ?? logo?.Url(mode: UrlMode.Absolute);
+    
+    var ogType = Model.Value<string>("ogType") ?? siteRoot?.Value<string>("ogType") ?? "website";
+    var pageUrl = Model.Url(mode: UrlMode.Absolute);
+    var whatsappNumberRaw = siteRoot?.Value<string>("whatsappNumber");
+    var whatsappNumber = whatsappNumberRaw?.Replace("+", "");
+    var whatsappLink = !string.IsNullOrWhiteSpace(whatsappNumber) ? $"https://wa.me/{whatsappNumber}" : "#";
+    var themeColor = siteRoot?.Value<string>("themeColor");
+    var googleAnalyticsId = siteRoot?.Value<string>("googleAnalyticsId");
+    var googleTagManagerId = siteRoot?.Value<string>("googleTagManagerId");
+    var appInsightsConnectionString = siteRoot?.Value<string>("appInsightsConnectionString");
+    var zohoWidgetUrl = siteRoot?.Value<string>("zohoWidgetUrl");
+    var searchPlaceholder = siteRoot?.Value<string>("searchPlaceholder");
+    var chatIcon = siteRoot?.Value<IPublishedContent>("chatIcon");
+    var chatIconUrl = chatIcon?.Url();
+    var chatText = siteRoot?.Value<string>("chatText");
+}
+<!doctype html>
+<html lang="@culture.Name" dir="@(isRtl ? "rtl" : "ltr")">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="@themeColor" />
+    <meta name="msapplication-navbutton-color" content="@themeColor" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="@themeColor" />
+    <title>@siteName</title>
+    <meta name="description" content="@metaDescription" />
+    <meta name="keywords" content="@metaKeywords" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="@metaTitle" />
+    <meta property="og:description" content="@metaDescription" />
+    <meta property="og:image" content="@ogImageUrl" />
+    <meta property="og:url" content="@pageUrl" />
+    <meta property="og:type" content="@ogType" />
+    <meta property="og:site_name" content="@siteName" />
+    @if (!string.IsNullOrWhiteSpace(faviconUrl))
+    {
+        <link rel="icon" type="image/png" sizes="16x16" href="@faviconUrl" />
+    }
+    <link rel="stylesheet" href="~/vendor/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/style.css" />
+    <link rel="stylesheet" href="~/css/mainstyle.css" />
+    <link rel="stylesheet" href="~/css/responsive.css" />
+    <link rel="stylesheet" href="~/css/site-foundation.css" />
+    @if (!string.IsNullOrWhiteSpace(googleAnalyticsId))
+    {
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=@googleAnalyticsId"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '@googleAnalyticsId');
+        </script>
+    }
+    <!-- Google Tag Manager -->
+    @if (!string.IsNullOrWhiteSpace(googleTagManagerId))
+    {
+        <script>
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','@googleTagManagerId');</script>
+    }
+    <!-- End Google Tag Manager -->
+    @if (!string.IsNullOrWhiteSpace(appInsightsConnectionString))
+    {
+        <script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 2 ';return o.properties=n,i}(0,n,t,a)),m.queue.push(function(){m[e](t,n,a)}))}for(var i=0;i<m.queue.length;i++)a(m.queue[i]);m.queue=[];var r="trackEvent";a({name:r,url:h})}var o=n({url:h});return o}(y);T[t]=o,o.loadAppInsights&&o.loadAppInsights()}(window,document,{
+            src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js",
+            crossOrigin: "anonymous",
+            cfg: {
+                connectionString: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(appInsightsConnectionString))
+            }});</script>
+    }
+</head>
+<body class="it-supporters-layout">
+    @if (!string.IsNullOrWhiteSpace(googleTagManagerId))
+    {
+        <!-- Google Tag Manager (noscript) -->
+        <noscript>
+            <iframe src="https://www.googletagmanager.com/ns.html?id=@googleTagManagerId" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+        </noscript>
+        <!-- End Google Tag Manager (noscript) -->
+    }
+
+    <div class="main-page-wrapper">
+        <!-- Preloader -->
+        <section>
+            <div id="preloader">
+                <div id="ctn-preloader" class="ctn-preloader">
+                    <div class="animation-preloader">
+                        <div class="icon"><img src="@logoUrl" alt="" class="m-auto d-block" width="170"></div>
+                        <div class="txt-loading mt-2">
+                            <span data-text-preloader="I" class="letters-loading">I</span>
+                            <span data-text-preloader="T" class="letters-loading">T</span>
+                            <span data-text-preloader="S" class="letters-loading">S</span>
+                            <span data-text-preloader="U" class="letters-loading">U</span>
+                            <span data-text-preloader="P" class="letters-loading">P</span>
+                            <span data-text-preloader="P" class="letters-loading">P</span>
+                            <span data-text-preloader="O" class="letters-loading">O</span>
+                            <span data-text-preloader="R" class="letters-loading">R</span>
+                            <span data-text-preloader="T" class="letters-loading">T</span>
+                            <span data-text-preloader="E" class="letters-loading">E</span>
+                            <span data-text-preloader="R" class="letters-loading">R</span>
+                            <span data-text-preloader="S" class="letters-loading">S</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Form -->
+        <div class="offcanvas offcanvas-top theme-search-form bg-three justify-content-center" id="offcanvasTop" tabindex="-1">
+            <button type="button" class="close-btn tran3s" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+            <div class="form-wrapper">
+                <form action="#">
+                    <input type="text" placeholder="@searchPlaceholder">
+                </form>
+            </div>
+        </div>
+
+         @await Html.PartialAsync("_Header")
+         <main>
+            @RenderBody()
+        </main>
+        @await Html.PartialAsync("_Footer")
+        <button class="scroll-top">
+            <i class="bi bi-arrow-up-short"></i>
+        </button>
+         <!--==chat box==-->
+        <div class="fancy-feature-seventeen chat-fixed mt-30 mb-20">
+            <div class="row justify-content-end chat-sec">
+                <a class="btn chat-btn d-flex justify-content-center align-items-center"
+                    href="@whatsappLink" id="chat" rel="noopener noreferrer" target="_blank">
+                    @if (!string.IsNullOrWhiteSpace(chatIconUrl))
+                    {
+                        <img class="d-inline" src="@chatIconUrl" />
+                    }
+                    <span class="pt-5 hidden-sm"> @chatText</span>
+                </a>
+            </div>
+        </div>
+ <!--==chat box==-->
+    </div>
+
+    <script src="~/vendor/jquery.min.js"></script>
+    <script src="~/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/vendor/aos-next/dist/aos.js"></script>
+    <script src="~/vendor/slick/slick.min.js"></script>
+    <script src="~/vendor/jquery.counterup.min.js"></script>
+    <script src="~/vendor/jquery.waypoints.min.js"></script>
+    <script src="~/vendor/fancybox/dist/jquery.fancybox.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+    <script src="~/js/theme.js"></script>
+    @if (!string.IsNullOrWhiteSpace(zohoWidgetUrl))
+    {
+        <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
+        <script defer id="zsiqscript" src="@zohoWidgetUrl"></script>
+    }
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
