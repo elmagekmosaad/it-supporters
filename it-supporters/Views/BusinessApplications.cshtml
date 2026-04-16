@@ -1,0 +1,239 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+
+    var siteRoot = Model.Root();
+    var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "businessApplications");
+
+    var heroTopImage = dataNode?.Value<IPublishedContent>("heroTopImage") ?? Model.Value<IPublishedContent>("heroTopImage");
+    var heroBottomImage = dataNode?.Value<IPublishedContent>("heroBottomImage") ?? Model.Value<IPublishedContent>("heroBottomImage");
+    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle") ?? "Business Applications";
+    var heroSubTitle = dataNode?.Value<string>("heroSubTitle") ?? Model.Value<string>("heroSubTitle") ?? "Improve your business productivity with process automation tools";
+    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription") ?? "Boost team efficiency and organization productivity by streamlining complex business processes through ZOHO user-friendly apps. Our Zoho-certified consultants possess extensive expertise in numerous Zoho applications such as One, Workplace, CRM, Desk, People, and many more.";
+    var benefitsTitle = dataNode?.Value<string>("benefitsTitle") ?? Model.Value<string>("benefitsTitle") ?? "Benefits:";
+    var dashIconImage = dataNode?.Value<IPublishedContent>("dashIconImage") ?? Model.Value<IPublishedContent>("dashIconImage");
+    var benefitsItems = dataNode?.Value<IEnumerable<BlockListItem>>("benefitsItems")
+        ?? Model.Value<IEnumerable<BlockListItem>>("benefitsItems")
+        ?? Enumerable.Empty<BlockListItem>();
+
+    var zohoTitle = dataNode?.Value<string>("zohoTitle") ?? Model.Value<string>("zohoTitle") ?? "Zoho Business Apps";
+    var zohoSubTitle = dataNode?.Value<string>("zohoSubTitle") ?? Model.Value<string>("zohoSubTitle") ?? "A new way to run your business";
+    var zohoDescription = dataNode?.Value<string>("zohoDescription") ?? Model.Value<string>("zohoDescription") ?? "Streamline your business operations with cost-effective, integrated, and scalable solutions that enhance productivity and data security. With mobile access, customization options, analytics, and excellent customer support.";
+    var zohoImage = dataNode?.Value<IPublishedContent>("zohoImage") ?? Model.Value<IPublishedContent>("zohoImage");
+
+    var ctaLineImage = dataNode?.Value<IPublishedContent>("ctaLineImage") ?? Model.Value<IPublishedContent>("ctaLineImage");
+    var ctaIconImage = dataNode?.Value<IPublishedContent>("ctaIconImage") ?? Model.Value<IPublishedContent>("ctaIconImage");
+    var ctaTitleLineOne = dataNode?.Value<string>("ctaTitleLineOne") ?? Model.Value<string>("ctaTitleLineOne") ?? "Ready to do your best work";
+    var ctaQuestionMark = dataNode?.Value<string>("ctaQuestionMark") ?? Model.Value<string>("ctaQuestionMark") ?? "?";
+    var ctaTitleLineTwo = dataNode?.Value<string>("ctaTitleLineTwo") ?? Model.Value<string>("ctaTitleLineTwo") ?? "Let's get you started";
+    var ctaButtonText = dataNode?.Value<string>("ctaButtonText") ?? Model.Value<string>("ctaButtonText") ?? "Request a free demo";
+    var ctaButtonLink = dataNode?.Value<string>("ctaButtonLink") ?? Model.Value<string>("ctaButtonLink") ?? "ContactUs#contactUs-sec";
+
+    var whyItsTitle = dataNode?.Value<string>("whyItsTitle") ?? Model.Value<string>("whyItsTitle") ?? "Why ITS";
+    var whyItsItems = dataNode?.Value<IEnumerable<BlockListItem>>("whyItsItems")
+        ?? Model.Value<IEnumerable<BlockListItem>>("whyItsItems")
+        ?? Enumerable.Empty<BlockListItem>();
+    var whyItsImage = dataNode?.Value<IPublishedContent>("whyItsImage") ?? Model.Value<IPublishedContent>("whyItsImage");
+}
+
+<div class="fancy-feature-seventeen position-relative mt-160 xl-mt-50">
+
+    <div class="row px-sm-2 justify-content-evenly">
+        <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100">
+
+            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/cloudSolutions1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/cloudSolutions2.jpg")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+        </div>
+        <div class="col-xl-5 col-lg-5  mt-responsive" data-aos="fade-left">
+
+            <h4 class="m0 text-lg-start bold pb-2 title title-font-sm">@heroTitle</h4>
+            <div class="line-transpare-big-thin47"></div>
+              <div class="col-xl-5 col-lg-5 position-relative  visible-sm  mb-50">
+
+            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/cloudSolutions1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/cloudSolutions2.jpg")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+        </div>
+
+            <p class="m0  text-lg-start  subTitle-first">
+                @heroSubTitle
+
+            </p>
+            <p class="m0 text-lg-start mt-3 section-first pe-dussi-resp pe-lg-4">
+               @heroDescription
+
+            </p>
+            <p class="m0 text-lg-start pt-3 subTitle-first">
+                @benefitsTitle
+            </p>
+
+            <ul class=" sub-title list-unstyled lineHieght-1 mt-0 ProfUl  pe-lg-4">
+                @if (benefitsItems.Count() >= 3)
+                {
+                    foreach (var item in benefitsItems)
+                    {
+                        var content = item.Content;
+                        var liClass = content.Value<string>("liClass") ?? "d-flex dash";
+                        var iconClass = content.Value<string>("iconClass") ?? string.Empty;
+                        var paragraphClass = content.Value<string>("paragraphClass") ?? "ms-2 mb-0";
+                        var text = content.Value<string>("text") ?? string.Empty;
+
+                        <li class="@liClass">
+                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                            <p class="@paragraphClass">@text</p>
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="d-flex dash">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                        <p class="ms-2 mb-0">50+ Fully customizable business apps for your entire organization. </p>
+                    </li>
+                    <li class="d-flex dash">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <p class="ms-2 mb-0 pe-dussi-resp2">Automated & streamlined business processes. </p>
+                    </li>
+                    <li class="d-flex dash">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <p class="ms-2 mb-0">Advanced Dashboards, Reports & Forecasts.</p>
+                    </li>
+                }
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+<div class="fancy-feature-nineteen position-relative pt-70 lg-pt-10">
+
+
+    <div class="row px-sm-2 align-items-center justify-content-center">
+        <div class="col-xl-6 col-lg-6 ps-lg-4 col-sm-12 mt-lg-10" data-aos="fade-left">
+            <div>
+                <h4 class="m0 text-lg-start bold pb-2 title mt-lg-50 title-font">@zohoTitle</h4>
+                <div class="line-transpare-big-thin41"></div>
+                <p class="m0 text-lg-start  subTitle-first">
+                   @zohoSubTitle
+                </p>
+              <p class="m-0 text-justify pe-lg-5">
+                  @zohoDescription
+              </p>
+            </div>
+
+
+
+        </div>
+        <div class="col-xl-5 col-lg-5 col-sm-12  mt-sm-1" data-aos="fade-right">
+            <img src="@(zohoImage?.Url() ?? "/images/sysImage/microsoftAzure.png")" class="zohoImg radius-5">
+
+        </div>
+
+    </div> <!-- /.container -->
+</div>
+
+<div class="fancy-feature-eighteen position-relative pt-20 pb-0 lg-pt-10 md-pt-10 ">
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-xl-2 col-lg-2 col-md-2 line-position">
+                <img src="@(ctaLineImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+            </div>
+        </div>
+        <div class="row bg-yellow p-4 justify-content-center">
+
+            <div class="col-xl-2 col-lg-2 col-md-2 text-align-webkit-right contact-sec " data-aos="fade-right">
+                <img src="@(ctaIconImage?.Url() ?? "/images/sysImage/bussiness.png")" width="110px" />
+            </div>
+            <div class="col-xl-4 col-lg-4 col-md-4  d-flex flex-column align-items-center">
+
+                <h4 class="m0 text-center  bold pb-2 title ">@ctaTitleLineOne<span class="question4">@ctaQuestionMark</span>  </h4>
+                     <h4 class="m0 text-center   bold pb-2 title ">@ctaTitleLineTwo</h4>
+                <a class="btn btn-style mt-3" href="@ctaButtonLink">@ctaButtonText</a>
+            </div>
+        </div>
+    </div> <!-- /.container -->
+    <div class="line-dotted">
+        - - - - - - - -
+    </div>
+</div>
+
+<!--
+=============================================-->
+<!--
+=============================================-->
+
+<div class="fancy-feature-nineteen position-relative pt-50 lg-pt-10">
+
+
+    <div class="row px-sm-2 justify-content-center align-items-center">
+
+        <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+            <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@whyItsTitle</h4>
+            <div class="line-transpare-big-thin14"></div>
+
+
+            <ul class=" sub-title list-unstyled lineHieght-2 mt-0 ProfUl">
+                @if (whyItsItems.Count() >= 5)
+                {
+                    foreach (var item in whyItsItems)
+                    {
+                        var content = item.Content;
+                        var liClass = content.Value<string>("liClass") ?? "d-flex align-items-center";
+                        var iconClass = content.Value<string>("iconClass") ?? string.Empty;
+                        var paragraphClass = content.Value<string>("paragraphClass") ?? "ms-2 mb-0";
+                        var text = content.Value<string>("text") ?? string.Empty;
+
+                        <li class="@liClass">
+                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                            <p class="@paragraphClass">
+                                @text
+                            </p>
+                        </li>
+                    }
+                }
+                else
+                {
+                    <li class="d-flex dash">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                        <p class="ms-2 mb-0">
+                            Tailored solutions that fit your business specific needs. 
+
+                        </p>
+                    </li>
+                    <li class="d-flex dash">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <p class="ms-2 mb-0">
+                            Seamless Integration with your existing systems & processes.
+                        </p>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <p class="ms-2 mb-0">Expert Support.</p>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <p class="ms-2 mb-0">Enhanced security.</p>
+                    </li>
+                    <li class="d-flex align-items-center">
+                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <p class="ms-2 mb-0">Cost Effectiveness.</p>
+                    </li>
+                }
+
+
+            </ul>
+
+        </div>
+        <div class="col-xl-5 col-lg-5" data-aos="fade-left">
+            <img src="@(whyItsImage?.Url() ?? "/images/sysImage/why_it_supporters.jpg")" class="whatbg radius-5">
+
+        </div>
+    </div> <!-- /.container -->
+</div>

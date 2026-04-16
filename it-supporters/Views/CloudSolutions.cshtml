@@ -24,6 +24,9 @@
     var ctaButtonLink = dataNode?.Value<string>("ctaButtonLink") ?? Model.Value<string>("ctaButtonLink") ?? "ContactUs#contactUs-sec";
 
     var cloudSolutionsTitle = dataNode?.Value<string>("cloudSolutionsTitle") ?? Model.Value<string>("cloudSolutionsTitle") ?? "Cloud Solutions";
+    var emailAndProductivityLink = dataNode?.Value<string>("emailAndProductivityLink") ?? Model.Value<string>("emailAndProductivityLink") ?? "EmailAndProductivity";
+    var businessApplicationsLink = dataNode?.Value<string>("businessApplicationsLink") ?? Model.Value<string>("businessApplicationsLink") ?? "BusinessApplications";
+    var cloudInfrastructureLink = dataNode?.Value<string>("cloudInfrastructureLink") ?? Model.Value<string>("cloudInfrastructureLink") ?? "CloudInfrastructure";
     var cloudSolutionCards = dataNode?.Value<IEnumerable<BlockListItem>>("cloudSolutionCards")
         ?? Model.Value<IEnumerable<BlockListItem>>("cloudSolutionCards")
         ?? Enumerable.Empty<BlockListItem>();
@@ -213,7 +216,7 @@
                             Streamline your operations and collaborate effortlessly with our top-tier email hosting and productivity solutions.
                         </p>
                         <h7 class="prof-subTitle pointer">
-                            <a class="d-flex justify-content-center align-items-center" href="EmailAndProductivity">
+                            <a class="d-flex justify-content-center align-items-center" href="@emailAndProductivityLink">
                                 <span>Learn more </span>
                                 <img src="/images/sysImage/arrow.png" width="30px" class="ms-2" />
                             </a>
@@ -228,7 +231,7 @@
                             From CRM to finance, marketing to HR. Unleash the true potential of your business with Zoho & expert guidance.
                         </p>
                         <h7 class="prof-subTitle pointer">
-                            <a class="d-flex justify-content-center align-items-center" href="BusinessApplications">
+                            <a class="d-flex justify-content-center align-items-center" href="@businessApplicationsLink">
                                 <span>Learn more </span>
                                 <img src="/images/sysImage/arrow.png" width="30px" class="ms-2" />
                             </a>
@@ -245,7 +248,7 @@
 
                         </p>
                         <h7 class="prof-subTitle pointer">
-                            <a class="d-flex justify-content-center align-items-center" href="CloudInfrastructure">
+                            <a class="d-flex justify-content-center align-items-center" href="@cloudInfrastructureLink">
                                 <span>Learn more </span>
                                 <img src="/images/sysImage/arrow.png" width="30px" class="ms-2" />
                             </a>
