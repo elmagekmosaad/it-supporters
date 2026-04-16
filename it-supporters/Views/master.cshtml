@@ -5,14 +5,13 @@
 @{
     Layout = null;
     var culture = CultureInfo.CurrentUICulture;
-    var isRtl = culture.TextInfo.IsRightToLeft;
 
     var siteRoot = Model.Root();
     
     var siteName = Model.Value<string>("siteName") ?? siteRoot?.Value<string>("siteName") ?? Model.Name;
     
     var logo = siteRoot?.Value<IPublishedContent>("logo");
-    var logoUrl = logo?.Url();
+    var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
     
     var favicon = siteRoot?.Value<IPublishedContent>("favicon");
     var faviconUrl = favicon?.Url();
@@ -27,20 +26,19 @@
     var ogType = Model.Value<string>("ogType") ?? siteRoot?.Value<string>("ogType") ?? "website";
     var pageUrl = Model.Url(mode: UrlMode.Absolute);
     var whatsappNumberRaw = siteRoot?.Value<string>("whatsappNumber");
-    var whatsappNumber = whatsappNumberRaw?.Replace("+", "");
-    var whatsappLink = !string.IsNullOrWhiteSpace(whatsappNumber) ? $"https://wa.me/{whatsappNumber}" : "#";
-    var themeColor = siteRoot?.Value<string>("themeColor");
+    var whatsappLink = !string.IsNullOrWhiteSpace(whatsappNumberRaw) ? $"https://wa.me/{whatsappNumberRaw}" : "#";
+    var themeColor = siteRoot?.Value<string>("themeColor") ?? "#913BFF";
     var googleAnalyticsId = siteRoot?.Value<string>("googleAnalyticsId");
     var googleTagManagerId = siteRoot?.Value<string>("googleTagManagerId");
     var appInsightsConnectionString = siteRoot?.Value<string>("appInsightsConnectionString");
     var zohoWidgetUrl = siteRoot?.Value<string>("zohoWidgetUrl");
-    var searchPlaceholder = siteRoot?.Value<string>("searchPlaceholder");
+    var searchPlaceholder = siteRoot?.Value<string>("searchPlaceholder") ?? "Search Keyword....";
     var chatIcon = siteRoot?.Value<IPublishedContent>("chatIcon");
     var chatIconUrl = chatIcon?.Url();
-    var chatText = siteRoot?.Value<string>("chatText");
+    var chatText = siteRoot?.Value<string>("chatText") ?? "Chat with us";
 }
 <!doctype html>
-<html lang="@culture.Name" dir="@(isRtl ? "rtl" : "ltr")">
+<html lang="@culture.Name">
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -67,7 +65,6 @@
     <link rel="stylesheet" href="~/css/style.css" />
     <link rel="stylesheet" href="~/css/mainstyle.css" />
     <link rel="stylesheet" href="~/css/responsive.css" />
-    <link rel="stylesheet" href="~/css/site-foundation.css" />
     @if (!string.IsNullOrWhiteSpace(googleAnalyticsId))
     {
         <!-- Google tag (gtag.js) -->
@@ -92,15 +89,24 @@
     <!-- End Google Tag Manager -->
     @if (!string.IsNullOrWhiteSpace(appInsightsConnectionString))
     {
-        <script type="text/javascript">!function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 2 ';return o.properties=n,i}(0,n,t,a)),m.queue.push(function(){m[e](t,n,a)}))}for(var i=0;i<m.queue.length;i++)a(m.queue[i]);m.queue=[];var r="trackEvent";a({name:r,url:h})}var o=n({url:h});return o}(y);T[t]=o,o.loadAppInsights&&o.loadAppInsights()}(window,document,{
-            src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js",
-            crossOrigin: "anonymous",
-            cfg: {
-                connectionString: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(appInsightsConnectionString))
-            }});</script>
+        <script src="https://js.monitor.azure.com/scripts/b/ai.2.min.js" crossorigin="anonymous"></script>
+        <script>
+            (function () {
+                if (!window.Microsoft || !window.Microsoft.ApplicationInsights) return;
+
+                var appInsights = new Microsoft.ApplicationInsights.ApplicationInsights({
+                    config: {
+                        connectionString: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(appInsightsConnectionString))
+                    }
+                });
+
+                appInsights.loadAppInsights();
+                appInsights.trackPageView();
+            })();
+        </script>
     }
 </head>
-<body class="it-supporters-layout">
+<body>
     @if (!string.IsNullOrWhiteSpace(googleTagManagerId))
     {
         <!-- Google Tag Manager (noscript) -->
