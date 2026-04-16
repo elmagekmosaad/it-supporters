@@ -1,0 +1,259 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+
+    var siteRoot = Model.Root();
+    var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "testimonials");
+
+    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle") ?? "Real Stories, Real Results";
+    var heroTopImage = dataNode?.Value<IPublishedContent>("heroTopImage") ?? Model.Value<IPublishedContent>("heroTopImage");
+    var heroBottomImage = dataNode?.Value<IPublishedContent>("heroBottomImage") ?? Model.Value<IPublishedContent>("heroBottomImage");
+    var heroSubTitle = dataNode?.Value<string>("heroSubTitle") ?? Model.Value<string>("heroSubTitle") ?? "Hear It from Our&nbsp;Valued Clients";
+    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription") ?? "Explore genuine feedback from clients who have chosen us for their business needs. Our clients' success stories lie at the heart of our mission. From improved efficiency to ultimate security, they share their stories of success. Discover how we've been a part of their journey towards excellence and innovation. Join the ranks of satisfied clients and elevate your digital transformation journey with us.";
+    var feedbackImage = dataNode?.Value<IPublishedContent>("feedbackImage") ?? Model.Value<IPublishedContent>("feedbackImage");
+
+    var komaUpImage = dataNode?.Value<IPublishedContent>("komaUpImage") ?? Model.Value<IPublishedContent>("komaUpImage");
+    var komaDownImage = dataNode?.Value<IPublishedContent>("komaDownImage") ?? Model.Value<IPublishedContent>("komaDownImage");
+    var testimonialItems = (dataNode?.Value<IEnumerable<BlockListItem>>("testimonialItems") ?? Model.Value<IEnumerable<BlockListItem>>("testimonialItems") ?? Enumerable.Empty<BlockListItem>()).ToList();
+
+    var industriesTitle = dataNode?.Value<string>("industriesTitle") ?? Model.Value<string>("industriesTitle") ?? "Industries We Serve";
+    var industryColumns = (dataNode?.Value<IEnumerable<BlockListItem>>("industryColumns") ?? Model.Value<IEnumerable<BlockListItem>>("industryColumns") ?? Enumerable.Empty<BlockListItem>()).ToList();
+
+    var t0 = testimonialItems.ElementAtOrDefault(0)?.Content;
+    var t1 = testimonialItems.ElementAtOrDefault(1)?.Content;
+    var t2 = testimonialItems.ElementAtOrDefault(2)?.Content;
+    var t3 = testimonialItems.ElementAtOrDefault(3)?.Content;
+
+    var c0 = industryColumns.ElementAtOrDefault(0)?.Content;
+    var c1 = industryColumns.ElementAtOrDefault(1)?.Content;
+    var c2 = industryColumns.ElementAtOrDefault(2)?.Content;
+    var c3 = industryColumns.ElementAtOrDefault(3)?.Content;
+}
+
+<div class="fancy-feature-seventeen position-relative mt-160 xl-mt-50">
+
+    <div class="row px-sm-2 justify-content-evenly ">
+        <div class="col-xl-5 col-lg-5 position-relative  hidden-sm mt-100 ">
+
+            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/OurCustomers2.png")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/OurCustomers1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+        </div>
+        <div class="col-xl-5 col-lg-6 mt-responsive" data-aos="fade-left">
+
+            <h4 class="m0 text-lg-start bold title title-font-sm">@heroTitle</h4>
+            <div class="line-transpare-big-thin33"></div>
+            <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
+
+                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/OurCustomers2.png")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/OurCustomers1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+            </div>
+            <p class="m0  text-lg-start md-pt-10 subTitle-first">
+                @Html.Raw(heroSubTitle)
+            </p>
+            <p class="m0  text-lg-start section-first">
+                @heroDescription
+            </p>
+
+        </div>
+        <div class="col-xl-12 col-lg-12  digital-position mt-lg-1">
+
+            <div class="col-xl-6 col-lg-6 offset-md-6 mt-lg-2">
+                <img src="@(feedbackImage?.Url() ?? "/images/sysImage/feedback.png")" class="m-feedback" />
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<div class="fancy-feature-nineteen position-relative pt-50 lg-pt-10">
+    <div class="container">
+
+        <div class="row px-sm-1 justify-content-center">
+            <div class="col-md-12 offset-lg-1">
+                <div class="row justify-content-center mt-lg-3">
+                    <div class="col-xl-6 col-lg-6 mt-sm-2" data-aos="fade-right">
+                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <p class="sub-title ">
+                            @(t0?.Value<string>("quote") ?? "I am thrilled to share my experience with IT-Supporters that has been providing exceptional services to my business. Their proactive approach & expertise in troubleshooting and resolving technical issues has been invaluable to our business operations. What sets its team apart is their commitment to customer service. They are always available to answer questions, provide guidance, and offer solutions tailored to our specific needs.")
+
+                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                        </p>
+                        <div class="row mt-30">
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">
+                                @(t0?.Value<string>("author") ?? "Wael Ahmed")
+
+                            </div>
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title bold  text-black font-testi">
+                                @(t0?.Value<string>("role") ?? "IT Section Head at EDECS")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-5 d-flex justify-content-center order-first order-md-2" data-aos="fade-right">
+                        <img src="@(t0?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/Edcs.png")" class="@(t0?.Value<string>("logoClass") ?? "edcsImg ")" />
+                    </div>
+
+                </div>
+
+
+                <div class="row justify-content-start  mt-sm-2 mt-lg-4">
+                    <div class="col-xl-4 col-lg-4 d-flex justify-content-center" data-aos="fade-left">
+                        <img src="@(t1?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/hotel.png")" class="@(t1?.Value<string>("logoClass") ?? "corImg")" />
+                    </div>
+                    <div class="col-xl-6 col-lg-6 mt-sm-2" data-aos="fade-left">
+                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <p class="sub-title ">
+                            @(t1?.Value<string>("quote") ?? "Pleased to share my business experience with IT-Supporters. Their team displayed an unparalleled commitment to safeguarding our digital assets, They carefully analyzed our existing infrastructure, identified vulnerabilities, and developed a comprehensive security strategy tailored to our specific needs. Their support team is not only highly knowledgeable but also incredibly responsive. I highly recommend their services to any business seeking top-tier cybersecurity services.")
+                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                        </p>
+                        <div class="row mt-30">
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">
+                                @(t1?.Value<string>("author") ?? "David Nassry")
+
+                            </div>
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title bold  text-black font-testi">
+                                @(t1?.Value<string>("role") ?? "IT Director at The Three Corners Hotels & Resorts")
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row justify-content-center  mt-sm-2 mt-lg-4">
+                    <div class="col-xl-6 col-lg-6 mt-sm-2" data-aos="fade-right">
+                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <p class="sub-title ">
+                            @(t2?.Value<string>("quote") ?? "Very excited to share our experience with IT Supporters, a true business partner in revolutionizing our operations and fortifying our digital environment. Their consultative approach underscores their unwavering dedication to help us get the most out of our technological investment. Their team truly demonstrates a unique combination of technical expertise and outstanding customer service.")
+                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                        </p>
+                        <div class="row mt-30">
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">
+                                @(t2?.Value<string>("author") ?? "Alaa Qotb")
+
+                            </div>
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title bold  text-black font-testi">
+                                @(t2?.Value<string>("role") ?? "IT Director at AMC")
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-5 col-lg-5 d-flex justify-content-center order-first order-md-2" data-aos="fade-right">
+                        <img src="@(t2?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/amc.png")" class="@(t2?.Value<string>("logoClass") ?? "edcsImg")" />
+                    </div>
+
+                </div>
+
+
+
+                <div class="row justify-content-start  mt-sm-2 mt-lg-4">
+                    <div class="col-xl-4 col-lg-4 d-flex justify-content-center" data-aos="fade-left">
+                        <img src="@(t3?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/liptis.png")" class="@(t3?.Value<string>("logoClass") ?? "lipImg")" />
+                    </div>
+                    <div class="col-xl-6 col-lg-6 mt-sm-3" data-aos="fade-left">
+                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <p class="sub-title ">
+                            @(t3?.Value<string>("quote") ?? "The staff is friendly, helpful and knowledgeable and make things easy for us, issues are going to get fixed in a timely matter, the dealing with staff through professional and polite way.")
+                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                        </p>
+                        <div class="row mt-30">
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">
+                                @(t3?.Value<string>("author") ?? "Hytham Elhosiny")
+
+                            </div>
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title bold  text-black font-testi">
+                                @(t3?.Value<string>("role") ?? "IT Manager at Liptis Pharmaceuticals")
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+<div class="fancy-feature-nineteen position-relative pt-50 lg-pt-50  theme-basic-footer footer-industries">
+    <div class="card-gray">
+        <div class="card-body  p-3  m-0">
+            <div class="container">
+                <div class="row mt-20">
+                    <div class="col-xxl-6 col-xl-6 col-lg-6">
+                        <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title">@industriesTitle</h4>
+                        <div class="line-transpare-big-thin10"></div>
+                    </div>
+                </div>
+                <div class="row  justify-content-between">
+
+                    <div class="container-fluid">
+                        <div>
+
+                            <div class="row mb-20">
+                                <div class="col-lg-3 footer-intro ">
+
+                                    <ul class="footer-nav-link style-none lineHieght-2">
+                                        <li class="sub-title">@(c0?.Value<string>("item1") ?? "Industrial and Manufacturing ")</li>
+                                        <li class="sub-title">@(c0?.Value<string>("item2") ?? "Pharmaceutical ")</li>
+                                        <li class="sub-title">@(c0?.Value<string>("item3") ?? "Financial services ")</li>
+                                        <li class="sub-title">@(c0?.Value<string>("item4") ?? "Telcom ")</li>
+                                        <li class="sub-title">@(c0?.Value<string>("item5") ?? "Real Estate ")</li>
+                                        <li class="sub-title @(c0?.Value<string>("item6Class") ?? "hidden-sm")">@(c0?.Value<string>("item6") ?? "Others")</li>
+
+                                    </ul>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 ">
+                                    <ul class="footer-nav-link style-none">
+                                        <li class="sub-title">@(c1?.Value<string>("item1") ?? "Food & Beverages ")</li>
+                                        <li class="sub-title">@(c1?.Value<string>("item2") ?? "Chemical ")</li>
+                                        <li class="sub-title">@(c1?.Value<string>("item3") ?? "Construction")</li>
+                                        <li class="sub-title">@(c1?.Value<string>("item4") ?? "Transportation")</li>
+                                        <li class="sub-title">@(c1?.Value<string>("item5") ?? "Non-profit Organizations ")</li>
+
+
+                                    </ul>
+                                </div>
+                                <div class="col-lg-3 col-sm-6 ">
+                                    <ul class="footer-nav-link style-none">
+                                        <li class="sub-title">@(c2?.Value<string>("item1") ?? "Retail ")</li>
+                                        <li class="sub-title">@(c2?.Value<string>("item2") ?? "Automotive ")</li>
+                                        <li class="sub-title">@(c2?.Value<string>("item3") ?? "Education ")</li>
+                                        <li class="sub-title">@(c2?.Value<string>("item4") ?? "Real Estate ")</li>
+                                        <li class="sub-title">@(c2?.Value<string>("item5") ?? "Logistics")</li>
+
+
+
+                                    </ul>
+                                </div>
+
+                                <div class="col-lg-3 col-sm-6 ">
+                                    <ul class="footer-nav-link style-none">
+                                        <li class="sub-title">@(c3?.Value<string>("item1") ?? "Health Care ")</li>
+                                        <li class="sub-title">@(c3?.Value<string>("item2") ?? "Travel & Hospitality ")</li>
+                                        <li class="sub-title">@(c3?.Value<string>("item3") ?? "Banking ")</li>
+                                        <li class="sub-title">@(c3?.Value<string>("item4") ?? "Technology")</li>
+                                        <li class="sub-title">@(c3?.Value<string>("item5") ?? "Media & Entertainment")</li>
+                                        <li class="sub-title @(c3?.Value<string>("item6Class") ?? "visible-sm")">@(c3?.Value<string>("item6") ?? "Others")</li>
+
+                                    </ul>
+                                </div>
+
+
+
+                            </div>
+
+
+                        </div> <!-- /.inner-wrapper -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
