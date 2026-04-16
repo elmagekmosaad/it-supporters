@@ -1,0 +1,464 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+
+    var siteRoot = Model.Root();
+    var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "cybersecurity");
+
+    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle") ?? "Cybersecurity";
+    var heroTopImage = dataNode?.Value<IPublishedContent>("heroTopImage") ?? Model.Value<IPublishedContent>("heroTopImage");
+    var heroBottomImage = dataNode?.Value<IPublishedContent>("heroBottomImage") ?? Model.Value<IPublishedContent>("heroBottomImage");
+    var heroSubTitle = dataNode?.Value<string>("heroSubTitle") ?? Model.Value<string>("heroSubTitle") ?? "Consolidate your security without compromising its effectiveness";
+    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription") ?? "Digital transformation can put a heavy load on your networks and cybersecurity systems.<br /><br />We can help you adopt the right security defense solutions to:";
+    var heroFeatures = (dataNode?.Value<IEnumerable<BlockListItem>>("heroFeatures") ?? Model.Value<IEnumerable<BlockListItem>>("heroFeatures") ?? Enumerable.Empty<BlockListItem>()).ToList();
+    var protectionImage = dataNode?.Value<IPublishedContent>("protectionImage") ?? Model.Value<IPublishedContent>("protectionImage");
+
+    var lineDarkYellowImage = dataNode?.Value<IPublishedContent>("lineDarkYellowImage") ?? Model.Value<IPublishedContent>("lineDarkYellowImage");
+    var ctaIconImage = dataNode?.Value<IPublishedContent>("ctaIconImage") ?? Model.Value<IPublishedContent>("ctaIconImage");
+    var ctaTitleLine1 = dataNode?.Value<string>("ctaTitleLine1") ?? Model.Value<string>("ctaTitleLine1") ?? "Deliver performance and protection";
+    var ctaTitleLine2 = dataNode?.Value<string>("ctaTitleLine2") ?? Model.Value<string>("ctaTitleLine2") ?? "Whenever, wherever and however users need";
+    var ctaButtonText = dataNode?.Value<string>("ctaButtonText") ?? Model.Value<string>("ctaButtonText") ?? "Scheduale a free consultaion ";
+    var ctaButtonLink = dataNode?.Value<string>("ctaButtonLink") ?? Model.Value<string>("ctaButtonLink") ?? "ContactUs#contactUs-sec";
+
+    var solutionsTitle = dataNode?.Value<string>("solutionsTitle") ?? Model.Value<string>("solutionsTitle") ?? "Cybersecurity Solutions";
+    var solutionsDescription = dataNode?.Value<string>("solutionsDescription") ?? Model.Value<string>("solutionsDescription") ?? "We offer a complete spectrum of cybersecurity solutions including but not limited to:";
+    var solutionItems = (dataNode?.Value<IEnumerable<BlockListItem>>("solutionItems") ?? Model.Value<IEnumerable<BlockListItem>>("solutionItems") ?? Enumerable.Empty<BlockListItem>()).ToList();
+
+    var cyberServicesTitle = dataNode?.Value<string>("cyberServicesTitle") ?? Model.Value<string>("cyberServicesTitle") ?? "Cybersecurity Services ";
+    var cyberServicesDescription = dataNode?.Value<string>("cyberServicesDescription") ?? Model.Value<string>("cyberServicesDescription") ?? "We are your partner in defense, we provide a suite of future-ready services designed to protect your employees’ identities and company data. It includes all or some of the following:";
+    var cyberServicesImage = dataNode?.Value<IPublishedContent>("cyberServicesImage") ?? Model.Value<IPublishedContent>("cyberServicesImage");
+    var cyberServicesItems = (dataNode?.Value<IEnumerable<BlockListItem>>("cyberServicesItems") ?? Model.Value<IEnumerable<BlockListItem>>("cyberServicesItems") ?? Enumerable.Empty<BlockListItem>()).ToList();
+
+    var empoweringTitle = dataNode?.Value<string>("empoweringTitle") ?? Model.Value<string>("empoweringTitle") ?? "Empowering Secure Practices";
+    var empoweringDescriptionLine1 = dataNode?.Value<string>("empoweringDescriptionLine1") ?? Model.Value<string>("empoweringDescriptionLine1") ?? "There are countless security solutions designed to defend your IT ecosystem. But which solution mix is right for your business?";
+    var empoweringDescriptionLine2 = dataNode?.Value<string>("empoweringDescriptionLine2") ?? Model.Value<string>("empoweringDescriptionLine2") ?? "Leverage our extensive security expertise and long-running partnerships, and stay ahead of an evolving threats-cape.";
+    var empoweringButtonText = dataNode?.Value<string>("empoweringButtonText") ?? Model.Value<string>("empoweringButtonText") ?? "Scheduale a free consultaion ";
+    var empoweringButtonLink = dataNode?.Value<string>("empoweringButtonLink") ?? Model.Value<string>("empoweringButtonLink") ?? "ContactUs#contactUs-sec";
+    var supportImage = dataNode?.Value<IPublishedContent>("supportImage") ?? Model.Value<IPublishedContent>("supportImage");
+
+    var whyItsTitle = dataNode?.Value<string>("whyItsTitle") ?? Model.Value<string>("whyItsTitle") ?? "Why ITS";
+    var whyItsItems = (dataNode?.Value<IEnumerable<BlockListItem>>("whyItsItems") ?? Model.Value<IEnumerable<BlockListItem>>("whyItsItems") ?? Enumerable.Empty<BlockListItem>()).ToList();
+    var chooseUsImage = dataNode?.Value<IPublishedContent>("chooseUsImage") ?? Model.Value<IPublishedContent>("chooseUsImage");
+
+    var evolvingTitle = dataNode?.Value<string>("evolvingTitle") ?? Model.Value<string>("evolvingTitle") ?? "Evolving Cybersecurity Excellence";
+    var evolvingDescription = dataNode?.Value<string>("evolvingDescription") ?? Model.Value<string>("evolvingDescription") ?? "The cybersecurity landscape has evolved — your IT infrastructure should too <br /> <br /> For 6 years, we have been implementing comprehensive risk management strategies for the banking sector, leaders in retail, healthcare, hospitality and other industries.";
+    var contactButtonText = dataNode?.Value<string>("contactButtonText") ?? Model.Value<string>("contactButtonText") ?? "Contact Us Now";
+    var contactButtonLink = dataNode?.Value<string>("contactButtonLink") ?? Model.Value<string>("contactButtonLink") ?? "ContactUs#contactUs-sec";
+    var cyberStats = (dataNode?.Value<IEnumerable<BlockListItem>>("cyberStats") ?? Model.Value<IEnumerable<BlockListItem>>("cyberStats") ?? Enumerable.Empty<BlockListItem>()).ToList();
+    var partnersTitle = dataNode?.Value<string>("partnersTitle") ?? Model.Value<string>("partnersTitle") ?? "Cybersecurity partners";
+    var cyberPartnerLogos = (dataNode?.Value<IEnumerable<BlockListItem>>("cyberPartnerLogos") ?? Model.Value<IEnumerable<BlockListItem>>("cyberPartnerLogos") ?? Enumerable.Empty<BlockListItem>()).ToList();
+
+    var feature0 = heroFeatures.ElementAtOrDefault(0)?.Content;
+    var feature1 = heroFeatures.ElementAtOrDefault(1)?.Content;
+    var feature2 = heroFeatures.ElementAtOrDefault(2)?.Content;
+    var feature3 = heroFeatures.ElementAtOrDefault(3)?.Content;
+
+    var solution0 = solutionItems.ElementAtOrDefault(0)?.Content;
+    var solution1 = solutionItems.ElementAtOrDefault(1)?.Content;
+    var solution2 = solutionItems.ElementAtOrDefault(2)?.Content;
+    var solution3 = solutionItems.ElementAtOrDefault(3)?.Content;
+
+    var service0 = cyberServicesItems.ElementAtOrDefault(0)?.Content;
+    var service1 = cyberServicesItems.ElementAtOrDefault(1)?.Content;
+    var service2 = cyberServicesItems.ElementAtOrDefault(2)?.Content;
+    var service3 = cyberServicesItems.ElementAtOrDefault(3)?.Content;
+
+    var why0 = whyItsItems.ElementAtOrDefault(0)?.Content;
+    var why1 = whyItsItems.ElementAtOrDefault(1)?.Content;
+    var why2 = whyItsItems.ElementAtOrDefault(2)?.Content;
+    var why3 = whyItsItems.ElementAtOrDefault(3)?.Content;
+    var why4 = whyItsItems.ElementAtOrDefault(4)?.Content;
+
+    var stat0 = cyberStats.ElementAtOrDefault(0)?.Content;
+    var stat1 = cyberStats.ElementAtOrDefault(1)?.Content;
+    var stat2 = cyberStats.ElementAtOrDefault(2)?.Content;
+
+    var logo0 = cyberPartnerLogos.ElementAtOrDefault(0)?.Content;
+    var logo1 = cyberPartnerLogos.ElementAtOrDefault(1)?.Content;
+    var logo2 = cyberPartnerLogos.ElementAtOrDefault(2)?.Content;
+}
+
+<div class="fancy-feature-seventeen position-relative mt-160 xl-mt-50">
+
+    <div class="row px-sm-2 justify-content-evenly">
+        <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100 ">
+
+            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/Cybersecurity1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/Cybersecurity2.jpeg")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+        </div>
+        <div class="col-xl-5 col-lg-5 pe-sm-2 mt-responsive" data-aos="fade-left">
+
+            <h4 class="m0 text-lg-start bold pb-2 title title-font-sm">@heroTitle</h4>
+            <div class="line-transpare-big-thin44"></div>
+            <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50 ">
+
+                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/Cybersecurity1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/Cybersecurity2.jpeg")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+            </div>
+            <p class="m0  text-lg-start  subTitle-first">
+                @heroSubTitle
+            </p>
+            <p class="m0 text-lg-start  section-first">
+                @Html.Raw(heroDescription)
+            </p>
+
+            <ul class=" sub-title list-unstyled lineHieght-1 mt-20 ProfUl ">
+
+                <li class="@(feature0?.Value<string>("itemClass") ?? "d-flex dash")">
+                    <img src="@(feature0?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature0?.Value<string>("iconWidth") ?? "32px")" class="@(feature0?.Value<string>("iconClass") ?? "mt-3")" />
+                    <p class="@(feature0?.Value<string>("paragraphClass") ?? "ms-2 mb-0 pe-sm-5 ")">@(feature0?.Value<string>("text") ?? "Enhance the confidentiality of your organization’s sensitive data.")</p>
+                </li>
+                <li class="@(feature1?.Value<string>("itemClass") ?? "d-flex dash")">
+                    <img src="@(feature1?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature1?.Value<string>("iconWidth") ?? "32px")" />
+                    <p class="@(feature1?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(feature1?.Value<string>("text") ?? "Secure devices across your workforce.")</p>
+                </li>
+                <li class="@(feature2?.Value<string>("itemClass") ?? "d-flex dash")">
+                    <img src="@(feature2?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature2?.Value<string>("iconWidth") ?? "32px")" />
+                    <p class="@(feature2?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(feature2?.Value<string>("text") ?? "Identify threats and prevent breaches.")</p>
+                </li>
+                <li class="@(feature3?.Value<string>("itemClass") ?? "d-flex dash")">
+                    <img src="@(feature3?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature3?.Value<string>("iconWidth") ?? "32px")" />
+                    <p class="@(feature3?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(feature3?.Value<string>("text") ?? "Navigate complex risks to your systems.")</p>
+                </li>
+
+            </ul>
+
+        </div>
+        <div class="col-xl-12 col-lg-12 digital-position">
+
+            <div class="col-xl-6 col-lg-6  offset-md-6 ">
+                <img src="@(protectionImage?.Url() ?? "/images/sysImage/protection.png")" class="protImg" />
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+<div class="fancy-feature-eighteen position-relative pt-30 lg-pt-10">
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-xl-2 col-lg-2 col-md-2 line-position">
+                <img src="@(lineDarkYellowImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+            </div>
+        </div>
+        <div class="row bg-yellow p-4 justify-content-center">
+
+            <div class="col-xl-2 col-lg-2 col-md-2 d-lg-flex flex-column align-items-end  contact-sec" data-aos="fade-right">
+                <img src="@(ctaIconImage?.Url() ?? "/images/sysImage/protectIcon.png")" width="65%" />
+            </div>
+            <div class="col-xl-6 col-lg-6 col-sm-12 col-md-6 d-flex flex-column align-items-center">
+                <h4 class="m0 text-center  md-pt-30 bold pb-2 title ">@ctaTitleLine1</h4>
+                <h4 class="m0 text-center  md-pt-30 bold pb-2 title ">@ctaTitleLine2</h4>
+                <a class="btn btn-style mt-3" href="@ctaButtonLink">@ctaButtonText</a>
+            </div>
+        </div>
+    </div> <!-- /.container -->
+    <div class="line-dotted m-3">
+        - - - - - - - -
+    </div>
+</div> <!-- /.fancy-feature-eighteen -->
+
+<div class="fancy-feature-nineteen position-relative pt-30 lg-pt-10  justifyyDiv">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-xl-12 col-lg-12 col-sm-12" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@solutionsTitle</h4>
+                <div class="line-transpare-big-thin15"></div>
+                <p class="">
+                    @solutionsDescription
+
+                </p>
+
+
+            </div>
+            <div class="row">
+                <div class="col-xl-6 col-lg-6 col-sm-12 mt-2 px-lg-4" data-aos="fade-right">
+                    <h4 class="m0 text-lg-start bold pb-2 title ">@(solution0?.Value<string>("title") ?? "Endpoint Security")</h4>
+
+                    <p class=" pe-lg-5">
+                        @(solution0?.Value<string>("description") ?? "Discover advanced protection with our range of endpoint solutions, including EDR, XDR, MDR, and Mobile Device Management. Safeguard against threats, ensure compliance, and fuel growth in today's digital landscape.")
+
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-sm-12 mt-2 px-lg-4" data-aos="fade-right">
+                    <h4 class="m0 text-lg-start bold pb-2 title ">@(solution1?.Value<string>("title") ?? "Password Security")</h4>
+
+                    <p class=" pe-lg-4">
+                        @(solution1?.Value<string>("description") ?? "Embrace enhanced identity protection with our integrated password security solutions. From multi-factor authentication to password encryption, ensure secure access, data protection, and streamlined user experiences.")
+
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-sm-12 mt-2 px-lg-4" data-aos="fade-right">
+                    <h4 class="m0  text-lg-start bold pb-2 title ">@(solution2?.Value<string>("title") ?? "Network Security")</h4>
+
+                    <p class=" pe-lg-2">
+                        @(solution2?.Value<string>("description") ?? "From fortified firewalls to proactive intrusion prevention, experience comprehensive defense that shields against evolving threats. Ensure regulatory compliance, uninterrupted operations, and confident growth in today's interconnected world.")
+                    </p>
+                </div>
+                <div class="col-xl-6 col-lg-6 col-sm-12 mt-2 px-lg-4" data-aos="fade-right">
+                    <h4 class="m0 text-lg-start  bold pb-2 title ">@(solution3?.Value<string>("title") ?? "Email & Cloud Security")</h4>
+
+                    <p class=" pe-lg-5">
+                        @(solution3?.Value<string>("description") ?? "Empower your digital ecosystem with advanced features. From email encryption to threat detection, ensure confidential communications, data integrity, and operational continuity.")
+                    </p>
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="fancy-feature-nineteen position-relative mt-lg-1 lg-pt-10">
+    <div class="container">
+
+        <div class="row justify-content-between align-items-center">
+
+            <div class="col-xxl-6 col-xl-6 col-lg-6 col-sm-12  mt-10" data-aos="fade-left">
+                <div class="col-xl-12 col-lg-12 col-sm-12">
+                    <h4 class="m0 text-lg-start bold pb-2 title title-font">@cyberServicesTitle</h4>
+                    <div class="line-transpare-big-thin15"></div>
+                    <div class="col-xxl-6 col-xl-5 col-lg-5 col-sm-12 visible-sm mb-2" data-aos="fade-right">
+                        <img src="@(cyberServicesImage?.Url() ?? "/images/sysImage/SecurityServices.png")" class="whatbg  radius-5">
+
+                    </div>
+                    <p>
+                        @cyberServicesDescription
+                    </p>
+                </div>
+
+                <div class="mt-10 col-xl-12 col-lg-12 col-sm-12">
+                    <ul class=" sub-title list-unstyled mt-2 lineHieght-2 ProfUl">
+
+                        <li class="@(service0?.Value<string>("itemClass") ?? "d-flex align-items-center")">
+                            <img src="@(service0?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service0?.Value<string>("iconWidth") ?? "32px")" />
+                            <p class="@(service0?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service0?.Value<string>("text") ?? "Application security assessment.")</p>
+                        </li>
+                        <li class="@(service1?.Value<string>("itemClass") ?? "d-flex align-items-center")">
+                            <img src="@(service1?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service1?.Value<string>("iconWidth") ?? "32px")" />
+                            <p class="@(service1?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service1?.Value<string>("text") ?? "Security Compliance.")</p>
+                        </li>
+
+                        <li class="@(service2?.Value<string>("itemClass") ?? "d-flex dash")">
+                            <img src="@(service2?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service2?.Value<string>("iconWidth") ?? "32px")" />
+                            <p class="@(service2?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service2?.Value<string>("text") ?? "Comprehensive Vulnerability Scan & Pentesting.")</p>
+                        </li>
+                        <li class="@(service3?.Value<string>("itemClass") ?? "d-flex dash")">
+                            <img src="@(service3?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service3?.Value<string>("iconWidth") ?? "32px")" />
+                            <p class="@(service3?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service3?.Value<string>("text") ?? "Information security training and awareness.")</p>
+                        </li>
+
+
+                    </ul>
+
+
+                </div>
+
+
+            </div>
+            <div class="col-xxl-6 col-xl-5 col-lg-5 col-sm-12  hidden-sm" data-aos="fade-right">
+                <img src="@(cyberServicesImage?.Url() ?? "/images/sysImage/SecurityServices.png")" class="whatbg  radius-5">
+
+            </div>
+        </div> <!-- /.container -->
+    </div>
+</div>
+
+<div class="fancy-feature-nineteen position-relative pt-30  lg-pt-20">
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-xl-6 col-lg-6 col-sm-12  z-1" data-aos="fade-right">
+                <h4 class="m0 text-lg-start bold pb-2 title title-font1">@empoweringTitle</h4>
+                <div class="line-transpare-big-thin35"></div>
+                <p class="text-justify">
+                    @empoweringDescriptionLine1
+
+                </p>
+                <p class="text-justify">
+                    @empoweringDescriptionLine2
+                </p>
+
+                <a href="@empoweringButtonLink" class="btn btn-style">@empoweringButtonText</a>
+            </div>
+            <div class="col-xl-6 col-lg-6 " data-aos="fade-left">
+                <img src="@(supportImage?.Url() ?? "/images/itimages/supportbg.png")" class="supportbg" />
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="fancy-feature-nineteen position-relative pt-50 lg-pt-10 num-sec-m mt-neg-support">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-4 col-lg-4" data-aos="fade-right">
+                <h4 class="m0 text-lg-start bold pb-2  title title-font">@whyItsTitle</h4>
+                <div class="line-transpare-big-thin14"></div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-11">
+                <div class="row mt-sm-3  mt-lg-3">
+                    <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                        <img src="@(why0?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/1.png")" class="@(why0?.Value<string>("badgeClass") ?? "num")" />
+                        <h5 class="text-secondary">@(why0?.Value<string>("title") ?? "Around-the-clock Support")</h5>
+                        <p class="@(why0?.Value<string>("descriptionClass") ?? "sub-title  pe-lg-5")">
+                            @(why0?.Value<string>("description") ?? "We are committed to providing 24/7/365 support for your business-critical applications to keep your environments secure.")
+
+                        </p>
+                    </div>
+                    <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                        <img src="@(why1?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/2.png")" class="@(why1?.Value<string>("badgeClass") ?? "num")" />
+                        <h5 class="text-secondary">@(why1?.Value<string>("title") ?? "Cybersecurity Expertise")</h5>
+                        <p class="@(why1?.Value<string>("descriptionClass") ?? "sub-title pe-lg-5 ")">
+                            @(why1?.Value<string>("description") ?? "We have more than 6 years of experience supplying cybersecurity services to industries of all kinds. We provide you with the peace of mind that comes with a professionally tailored cybersecurity plan.")
+
+
+                        </p>
+                    </div>
+                </div>
+                <div class="row   mt-lg-3">
+                    <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                        <img src="@(why2?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/3.png")" class="@(why2?.Value<string>("badgeClass") ?? "num")" />
+                        <h5 class="text-secondary">@(why2?.Value<string>("title") ?? "Valued Global Partnerships")</h5>
+                        <p class="@(why2?.Value<string>("descriptionClass") ?? "sub-title  pe-lg-5")">
+                            @(why2?.Value<string>("description") ?? "We’re a preferred SOPHOS, WatchGuard & Kaspersky partner, we also work with many top-tier security vendors.")
+
+                        </p>
+                    </div>
+                    <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                        <img src="@(why3?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/4.png")" class="@(why3?.Value<string>("badgeClass") ?? "num")" />
+                        <h5 class="text-secondary ">@(why3?.Value<string>("title") ?? "Solution Agnostic")</h5>
+                        <p class="@(why3?.Value<string>("descriptionClass") ?? "sub-title pe-lg-5 ")">
+                            @(why3?.Value<string>("description") ?? "We don’t limit your options to one technology brand or suite of products. Instead, we craft the ideal solutions & services for your needs.")
+
+                        </p>
+                    </div>
+                </div>
+                <div class="row  mt-lg-3">
+                    <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                        <img src="@(why4?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/5.png")" class="@(why4?.Value<string>("badgeClass") ?? "num")" />
+                        <h5 class="text-secondary">@(why4?.Value<string>("title") ?? "Physical and Virtual Protection")</h5>
+                        <p class="@(why4?.Value<string>("descriptionClass") ?? "sub-title  pe-lg-5")">
+                            @(why4?.Value<string>("description") ?? "We provide a full stack of security solutions that covers operating systems, apps, network and storage.")
+
+                        </p>
+                    </div>
+
+
+                </div>
+
+
+
+
+            </div> <!-- /.container -->
+        </div>
+
+    </div>
+    <div class="row chooseImg1 justify-content-end" data-aos="fade-left">
+        <img src="@(chooseUsImage?.Url() ?? "/images/sysImage/chooseUs.png")">
+
+    </div>
+</div>
+
+
+
+<div class="fancy-feature-nineteen position-relative mt-neg-cyber pt-0 lg-pt-10 brand-sec">
+    <div class="card-gray">
+        <div class=" py-lg-4  m-0">
+            <div class="container">
+                <div class="row">
+
+                </div>
+                <div class="row justify-content-between align-items-center counter-dev">
+
+                    <div class="col-xxl-5 col-xl-5 col-lg-5 col-sm-12">
+                        <div class=" col-xl-12 col-lg-12 col-sm-12">
+                            <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title font-19">@evolvingTitle</h4>
+                            <div class="line-transpare-big-thin36"></div>
+                        </div>
+                        <div class="sub-title  pe-lg-3">
+                            @Html.Raw(evolvingDescription)
+                        </div>
+
+                        <a href="@contactButtonLink" class="btn btn-style mt-lg-1 hidden-sm contact-cyber-w">@contactButtonText</a>
+                    </div>
+                    <div class="  col-xl-7 col-lg-7 col-sm-12 ps-lg-5" id="scroll-to">
+
+                        <div class="row justify-content-center number-sec">
+
+
+                            <div class="col-xl-4 col-lg-4 col-sm-6" data-aos="fade-right">
+
+                                <div class="@(stat0?.Value<string>("bgClass") ?? "bg-num bg-num5")"></div>
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <h2 class="text-black count num-font-sm" data-target="@(stat0?.Value<string>("target") ?? "7")">0</h2>
+                                    <span class="text-symbl ">+</span>
+                                </div>
+                                <div class="text-center">   <p class=" contP">@(stat0?.Value<string>("label") ?? "Certified Security Engineer")</p></div>
+
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-sm-6" data-aos="fade-right">
+
+                                <div class="@(stat1?.Value<string>("bgClass") ?? "bg-num bg-num4")"></div>
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <h2 class="text-black count num-font-sm" data-target="@(stat1?.Value<string>("target") ?? "500")">0</h2>
+                                    <span class="text-symbl ">+</span>
+                                </div>
+                                <div class="text-center"><p class=" contP">@(stat1?.Value<string>("label") ?? " Secured Endpoint")</p> </div>
+
+
+
+                            </div>
+                            <div class="col-xl-4 col-lg-4 col-sm-6" data-aos="fade-right">
+
+                                <div class="@(stat2?.Value<string>("bgClass") ?? "bg-num bg-num5")"></div>
+                                <div class="d-flex align-items-center justify-content-center">
+                                    <h2 class="text-black count  num-font-sm" data-target="@(stat2?.Value<string>("target") ?? "6")">0</h2>
+                                    <span class="text-symbl ">+</span>
+                                </div>
+                                <div class="text-center"><p class=" contP">@(stat2?.Value<string>("label") ?? "Years of Experience")</p> </div>
+
+                            </div>
+
+
+
+                        </div>
+                        <div class="row align-items-center  mb-sm-1  mt-lg-1">
+                            <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold mb-2 text-black ">
+                                @partnersTitle
+                            </div>
+                            <div class="col-xxl-4 col-xl-4 col-lg-4 col-sm-6 mb-sm-1">
+                                <img src="@(logo0?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/sophos.png")" width="@(logo0?.Value<string>("width") ?? "120px")" />
+                            </div>
+
+                            <div class="col-xxl-4 col-xl-4 col-lg-4  col-sm-6 mb-sm-1">
+                                <img src="@(logo1?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/watch.png")" width="@(logo1?.Value<string>("width") ?? "150px")" />
+                            </div>
+                            <div class="col-xxl-4 col-xl-4 col-lg-4  col-sm-6 mb-sm-1">
+                                <img src="@(logo2?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/kaspersky.png")" width="@(logo2?.Value<string>("width") ?? "150px")" />
+                            </div>
+
+                        </div>
+                        <div class="visible-sm mb-sm-2 text-center">
+
+                            <a href="@contactButtonLink" class="btn btn-style mt-lg-1 ">@contactButtonText</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
