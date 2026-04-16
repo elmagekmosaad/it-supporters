@@ -1,0 +1,347 @@
+﻿@using Umbraco.Cms.Core.Models
+@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.PublishedContent
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+
+    var siteRoot = Model.Root();
+    var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "contactUs");
+
+    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle") ?? "Connect With Us!";
+    var heroSubtitle = dataNode?.Value<string>("heroSubtitle") ?? Model.Value<string>("heroSubtitle") ?? "Boost productivity without compromising security";
+    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription") ?? "We’ll help you strategize, implement and manage future-ready cloud-based and cybersecurity solutions.<br /> <br />Connect with our specialists by completing the contact form.";
+    var heroBackgroundImage = dataNode?.Value<IPublishedContent>("heroBackgroundImage") ?? Model.Value<IPublishedContent>("heroBackgroundImage");
+    var heroIllustrationImage = dataNode?.Value<IPublishedContent>("heroIllustrationImage") ?? Model.Value<IPublishedContent>("heroIllustrationImage");
+
+    var formTitle = dataNode?.Value<string>("formTitle") ?? Model.Value<string>("formTitle") ?? "Let’s connect";
+    var formImage = dataNode?.Value<IPublishedContent>("formImage") ?? Model.Value<IPublishedContent>("formImage");
+    var submitButtonText = dataNode?.Value<string>("submitButtonText") ?? Model.Value<string>("submitButtonText") ?? "Submit";
+    var messagePlaceholder = dataNode?.Value<string>("messagePlaceholder") ?? Model.Value<string>("messagePlaceholder") ?? "To better assist you, please describe how we can help.";
+
+    var contactMethods = dataNode?.Value<IEnumerable<BlockListItem>>("contactMethods")
+        ?? Model.Value<IEnumerable<BlockListItem>>("contactMethods")
+        ?? Enumerable.Empty<BlockListItem>();
+
+    var offices = dataNode?.Value<IEnumerable<BlockListItem>>("offices")
+        ?? Model.Value<IEnumerable<BlockListItem>>("offices")
+        ?? Enumerable.Empty<BlockListItem>();
+
+    var hearAboutSelectGroups = dataNode?.Value<IEnumerable<BlockListItem>>("hearAboutSelectGroups")
+        ?? Model.Value<IEnumerable<BlockListItem>>("hearAboutSelectGroups")
+        ?? Enumerable.Empty<BlockListItem>();
+
+    var serviceSelectGroups = dataNode?.Value<IEnumerable<BlockListItem>>("serviceSelectGroups")
+        ?? Model.Value<IEnumerable<BlockListItem>>("serviceSelectGroups")
+        ?? Enumerable.Empty<BlockListItem>();
+
+    var successTitle = dataNode?.Value<string>("successTitle") ?? Model.Value<string>("successTitle") ?? "Thank You!";
+    var successDescription = dataNode?.Value<string>("successDescription") ?? Model.Value<string>("successDescription") ?? "Your submission has been received.";
+    var errorTitle = dataNode?.Value<string>("errorTitle") ?? Model.Value<string>("errorTitle") ?? "Oooops!";
+    var errorDescription = dataNode?.Value<string>("errorDescription") ?? Model.Value<string>("errorDescription") ?? "Your submission has been failed.";
+
+    var firstNameLabel = dataNode?.Value<string>("firstNameLabel") ?? Model.Value<string>("firstNameLabel") ?? "First name";
+    var lastNameLabel = dataNode?.Value<string>("lastNameLabel") ?? Model.Value<string>("lastNameLabel") ?? "Last name";
+    var mobileLabel = dataNode?.Value<string>("mobileLabel") ?? Model.Value<string>("mobileLabel") ?? "Mobile";
+    var businessEmailLabel = dataNode?.Value<string>("businessEmailLabel") ?? Model.Value<string>("businessEmailLabel") ?? "Business email address";
+    var jobTitleLabel = dataNode?.Value<string>("jobTitleLabel") ?? Model.Value<string>("jobTitleLabel") ?? "Job title";
+    var companyLabel = dataNode?.Value<string>("companyLabel") ?? Model.Value<string>("companyLabel") ?? "Company / Organization";
+
+    var hearAboutGroup = hearAboutSelectGroups.FirstOrDefault();
+    var hearAboutLabel = hearAboutGroup?.Content.Value<string>("label") ?? "How did you hear about us";
+    var hearAboutOptions = hearAboutGroup?.Content.Value<IEnumerable<BlockListItem>>("options") ?? Enumerable.Empty<BlockListItem>();
+
+    var servicesGroup = serviceSelectGroups.FirstOrDefault();
+    var servicesLabel = servicesGroup?.Content.Value<string>("label") ?? "What services are you interested in";
+    var serviceOptions = servicesGroup?.Content.Value<IEnumerable<BlockListItem>>("options") ?? Enumerable.Empty<BlockListItem>();
+
+    var emailMethod = contactMethods.FirstOrDefault();
+    var callMethod = contactMethods.Skip(1).FirstOrDefault();
+
+    var emailTitle = emailMethod?.Content.Value<string>("title") ?? "Email Us";
+    var emailValue = emailMethod?.Content.Value<string>("value") ?? "info@it-supporters.com";
+    var emailLink = emailMethod?.Content.Value<IEnumerable<Link>>("link")?.FirstOrDefault();
+
+    var callTitle = callMethod?.Content.Value<string>("title") ?? "Call Us";
+    var callValue = callMethod?.Content.Value<string>("value") ?? "+201000224083 / +971-50- 689-0825";
+    var callValueFormatted = callValue.Contains('/') ? callValue.Replace("/", "<br />") : callValue;
+
+    var egyptOffice = offices.FirstOrDefault();
+    var egyptOfficeTitle = egyptOffice?.Content.Value<string>("officeName") ?? "Egypt Office";
+    var egyptOfficeAddress = egyptOffice?.Content.Value<string>("address") ?? "9B - St. 216 - Degla, Maadi, Cairo, Egypt";
+    var egyptOfficeMapLink = egyptOffice?.Content.Value<IEnumerable<Link>>("mapLink")?.FirstOrDefault();
+
+    var uaeOffice = offices.Skip(1).FirstOrDefault();
+    var uaeOfficeTitle = uaeOffice?.Content.Value<string>("officeName") ?? "UAE Office";
+    var uaeOfficeAddress = uaeOffice?.Content.Value<string>("address") ?? "Business Centre, Sharjah Publishing City Free Zone, Sharjah, United Arab Emirates";
+}
+
+<!--
+=============================================
+    Section One
+==============================================
+-->
+
+<div class="fancy-feature-seventeen position-relative mt-160 xl-mt-50">
+
+    <div class="row  px-sm-2 justify-content-evenly ">
+        <div class="col-xl-5 col-lg-5 position-relative  hidden-sm mt-60">
+
+            <img src="@(heroBackgroundImage?.Url() ?? "/images/sysImage/contact2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroIllustrationImage?.Url() ?? "/images/sysImage/contact1.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+
+        </div>
+        <div class="col-xl-5 col-lg-5  mt-lg-5" data-aos="fade-left">
+
+            <h4 class="m0 text-lg-start md-pt-60 bold pb-2 title title-font-sm">@heroTitle </h4>
+
+            <div class="line-transpare-big-thin42"></div>
+            <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
+
+                <img src="@(heroBackgroundImage?.Url() ?? "/images/sysImage/contact2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroIllustrationImage?.Url() ?? "/images/sysImage/contact1.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+
+            </div>
+            <p class="m0  text-lg-start  subTitle-first">
+                @heroSubtitle
+            </p>
+            <p class="m0 text-lg-start  section-first   pe-lg-4">
+                @Html.Raw(heroDescription)
+
+            </p>
+
+
+        </div>
+
+    </div>
+    <div class="row justify-content-end p-0 ">
+        <div class="col-xl-3 col-lg-3"></div>
+        <div class="col-xl-6 col-lg-6 d-flex contactImg justify-content-end p-0" data-aos="fade-right">
+            <img src="@(formImage?.Url() ?? "/images/sysImage/contImg.png")">
+        </div>
+    </div>
+
+
+</div>
+
+<div class="fancy-feature-nineteen position-relative  pt-30 pb-60  contactDivBg" id="contactUs-sec">
+    <div class="container" >
+
+        <div class="row justify-content-center mt-lg-1">
+
+            <h4 class="m0 text-center md-pt-30 bold pb-2 title">@formTitle</h4>
+            <div class="line-transpare-big-thin11"></div>
+
+        </div>
+        <form method="post" enctype="multipart/form-data" onsubmit="false" action="/ContactUs?handler=ContactUs">
+            <div class="row mt-3 justify-content-center">
+                <div class="col-lg-10 d-lg-flex flex-lg-wrap" data-aos="fade-right">
+                    <div class="col-lg-6 px-4">
+                        <label class="form-label">@firstNameLabel</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="First Name should be between 2-60 charchters" data-val-length-max="60" data-val-length-min="2" data-val-regex="Numbers and special charchter are not allowed" data-val-regex-pattern="^[a-zA-Z ]*$" data-val-required="This is a required field" id="ContactUsmodel_FirstName" maxlength="60" name="ContactUsmodel.FirstName" value="">
+                            <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.FirstName" data-valmsg-replace="true"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-6 px-4" data-aos="fade-right">
+                        <label class="form-label">@lastNameLabel</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="Last Name should be between 2-60 charchters" data-val-length-max="60" data-val-length-min="2" data-val-regex="Numbers and special charchter are not allowed" data-val-regex-pattern="^[a-zA-Z ]*$" data-val-required="This is a required field" id="ContactUsmodel_LastName" maxlength="60" name="ContactUsmodel.LastName" value="">
+                            <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.LastName" data-valmsg-replace="true"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-6 px-4" data-aos="fade-right">
+                        <label class="form-label">@mobileLabel</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="Mobile number should be between 4-12 charchters" data-val-length-max="12" data-val-length-min="4" data-val-regex="Letters and special charchters are not allowed" data-val-regex-pattern="^[0-9]&#x2B;$" data-val-required="This is a required field" id="ContactUsmodel_MobileNumber" maxlength="12" name="ContactUsmodel.MobileNumber" value="">
+                            <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.MobileNumber" data-valmsg-replace="true"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-6 px-4" data-aos="fade-right">
+                        <label class="form-label">@businessEmailLabel</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-email="This is not a valid Email address" data-val-required="This is a required field" id="ContactUsmodel_BussinessEmail" name="ContactUsmodel.BussinessEmail" value="">
+                            <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.BussinessEmail" data-valmsg-replace="true"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-6 px-4" data-aos="fade-right">
+                        <label class="form-label">@jobTitleLabel</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="Job Title should be between 2-60 charchters" data-val-length-max="60" data-val-length-min="2" data-val-regex="Job Title must contain an alphabetic letter" data-val-regex-pattern=".*[a-zA-Z ].*" data-val-required="This is a required field" id="ContactUsmodel_JobTitle" maxlength="60" name="ContactUsmodel.JobTitle" value="">
+                            <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.JobTitle" data-valmsg-replace="true"></span>
+                        </div>
+
+                    </div>
+                    <div class="col-lg-6 px-4" data-aos="fade-right">
+                        <label class="form-label">@companyLabel</label>
+                        <div class="input-group mb-3">
+                            <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="Company Name should be between 2-60 charchters" data-val-length-max="60" data-val-length-min="2" data-val-regex="Company Name must contain an alphabetic letter" data-val-regex-pattern=".*[a-zA-Z ].*" data-val-required="This is a required field" id="ContactUsmodel_CompanyName" maxlength="60" name="ContactUsmodel.CompanyName" value="">
+                            <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.CompanyName" data-valmsg-replace="true"></span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-6 px-4" data-aos="fade-right">
+                        <label class="form-label">
+                            @hearAboutLabel <span class="question1">?</span>
+                        </label>
+
+
+                        <select class="form-select input-group mb-3" aria-label="Default select example" data-val="true" data-val-required="Please Select an option" id="ContactUsmodel_HowDidYouHearFromUsOption" name="ContactUsmodel.HowDidYouHearFromUsOption">
+                        <option value="">Select</option>
+                        @{ var hearOptionIndex = 1; }
+                        @foreach (var option in hearAboutOptions)
+                        {
+                            var optionContent = option.Content;
+                            var optionText = optionContent.Value<string>("text") ?? string.Empty;
+                            <option value="@hearOptionIndex">@optionText</option>
+                            hearOptionIndex++;
+                        }
+                        </select>
+                        <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.HowDidYouHearFromUsOption" data-valmsg-replace="true"></span>
+                    </div>
+                    <div class="col-lg-6 px-4" data-aos="fade-right">
+                        <label class="form-label">
+                            @servicesLabel <span class="question1">?</span>
+                        </label>
+
+
+                        <select class="form-select input-group mb-3" aria-label="Default select example" data-val="true" data-val-required="Please Select an option" id="ContactUsmodel_WhatServicesAreYouInterestedInOption" name="ContactUsmodel.WhatServicesAreYouInterestedInOption">
+                        <option value="">Select</option>
+                        @{ var serviceOptionIndex = 1; }
+                        @foreach (var option in serviceOptions)
+                        {
+                            var optionContent = option.Content;
+                            var optionText = optionContent.Value<string>("text") ?? string.Empty;
+                            <option value="@serviceOptionIndex">@optionText</option>
+                            serviceOptionIndex++;
+                        }
+                        </select>
+                        <span class="font-red field-validation-valid" data-valmsg-for="ContactUsmodel.WhatServicesAreYouInterestedInOption" data-valmsg-replace="true"></span>
+                    </div>
+                    <div class="col-lg-12 px-4 mb-3" data-aos="fade-right">
+                        <label for="controlTextarea1" class="form-label">@messagePlaceholder</label>
+                        <textarea class="form-control" id="controlTextarea1" rows="3" name="ContactUsmodel.ToBetterAssistYouPleaseDescribeHowWeCanHelp">
+</textarea>
+                        <span class="font-red" ></span>
+                    </div>
+
+
+                    <div class="col-xl-12 col-lg-12 col-md-12 text-center mt-50" data-aos="fade-left">
+                        <button type="submit" class="btn btn-style" onreset="">@submitButtonText</button>
+                    </div>
+
+                </div>
+            </div>
+        @Html.AntiForgeryToken()</form>
+    </div>
+</div>
+
+
+<div class="fancy-feature-nineteen position-relative pt-20 lg-pt-20  theme-basic-footer footer-industries contact-footer">
+
+    <div class="py-3  m-0">
+        <div class="container">
+
+            <div class="row justify-content-between">
+
+                <div class="container-fluid">
+                    <div>
+
+                        <div class="row  ">
+
+
+                            <div class="col-xl-3 col-lg-3 col-sm-12 mb-1 text-center">
+                                <div class="footer-title mb-1">
+                                    @emailTitle
+                                </div>
+                                <p class="m-0 footer-body ">
+                                    @emailValue
+                                </p>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-sm-12 mb-1  text-center">
+                                <div class="footer-title mb-1">
+                                   @callTitle
+                                </div>
+                                <p class="footer-body  m-0">
+                                    @Html.Raw(callValueFormatted)
+                                </p>
+                            </div>
+                            <div class="col-xl-3 col-lg-3 col-sm-12 mb-2 text-center">
+                                <div class="footer-title mb-1">
+                                    @egyptOfficeTitle
+                                </div>
+                                <a href="@(egyptOfficeMapLink?.Url ?? "https://maps.app.goo.gl/JdJ4VmTpRYHrJVuQA?g_st=iwb")" target="_blank" rel="noopener noreferrer">
+                                    <p class="footer-body  m-0">@egyptOfficeAddress</p>
+                                       </a>
+
+
+
+                            </div>
+                                <div class="col-xl-3 col-lg-3 col-sm-12 text-center">
+                                <div class="footer-title mb-1">
+                                    @uaeOfficeTitle
+                                </div>
+
+                                    <p class="footer-body  m-0">@uaeOfficeAddress</p>
+
+
+
+                            </div>
+
+
+
+
+
+
+
+                        </div>
+
+
+                    </div> <!-- /.inner-wrapper -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="toastContent">
+    <div class="toast" id="toast-success" role="alert" aria-live="polite" aria-atomic="true" data-delay="10000">
+        <div role="alert" aria-live="assertive" aria-atomic="true">
+
+            <div class="toast-body d-flex flex-column align-items-center">
+                <i class="fas fa-check-circle fa-5x text-success mt-2 mb-1"></i>
+
+                <p class="mt-1 mb-0">@successTitle</p>
+                <p class="mb-2"> @successDescription</p>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="toastContent">
+
+     <div class="toast" id="toast-failed" role="alert" aria-live="polite" aria-atomic="true" data-delay="10000">
+        <div role="alert" aria-live="assertive" aria-atomic="true">
+
+            <div class="toast-body d-flex flex-column align-items-center">
+                <i class="fas fa-times-circle fa-5x text-danger mt-2 mb-1"></i>
+
+                 <p class="mt-1 mb-0"> @errorTitle</p>
+                <p class="mb-2">@errorDescription</p>
+
+            </div>
+
+        </div>
+    </div>
+</div>
