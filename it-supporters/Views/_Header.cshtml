@@ -5,14 +5,8 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     var siteRoot = Model.Root();
-    var homeNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "home");
     var headerNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "header");
-
-    var logo = siteRoot?.Value<IPublishedContent>("logo");
-    var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
-
-    var headerMenu = headerNode?.Value<BlockListModel>("headerMenu");
-    var currentUrl = Model.Url(culture: System.Globalization.CultureInfo.CurrentUICulture.Name) ?? Model.Url();
+    var homeNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "home");
     var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
     var isArabicCulture = currentCulture.Equals("ar-EG", StringComparison.OrdinalIgnoreCase);
     var targetCulture = isArabicCulture ? "en-US" : "ar-EG";
@@ -20,141 +14,108 @@
     var switchToEnglishText = siteRoot?.Value<string>("languageSwitchToEnglishText") ?? "EN";
     var languageButtonText = isArabicCulture ? switchToEnglishText : switchToArabicText;
     var languageUrl = Model.Url(culture: targetCulture);
-    var homeUrl = homeNode?.Url(culture: currentCulture) ?? siteRoot?.Url(culture: currentCulture) ?? "/";
     if (string.IsNullOrWhiteSpace(languageUrl))
     {
         languageUrl = siteRoot?.Url(culture: targetCulture) ?? "/";
     }
 
-    string NormalizePath(string? url)
+    var logo = siteRoot?.Value<IPublishedContent>("logo");
+    var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
+    var homeUrl = homeNode?.Url(culture: currentCulture) ?? siteRoot?.Url(culture: currentCulture) ?? "/";
+
+    var headerMenu = headerNode?.Value<BlockListModel>("headerMenu")?.ToList() ?? [];
+
+    List<BlockListItem> GetChildren(int index)
     {
-        if (string.IsNullOrWhiteSpace(url)) return "/";
-        var path = url;
-
-        if (Uri.TryCreate(url, UriKind.Absolute, out var abs))
-        {
-            path = abs.PathAndQuery;
-        }
-
-        var q = path.IndexOf('?');
-        if (q >= 0) path = path[..q];
-        if (!path.StartsWith('/')) path = "/" + path;
-        if (path.Length > 1) path = path.TrimEnd('/');
-        return path.ToLowerInvariant();
+        return headerMenu.ElementAtOrDefault(index)?.Content.Value<BlockListModel>("childLinks")?.ToList() ?? new List<BlockListItem>();
     }
 
-    bool IsActiveLink(string? candidateUrl)
+    (string title, string url) Item(List<BlockListItem> items, int index, string fallbackTitle, string fallbackUrl)
     {
-        var currentPath = NormalizePath(currentUrl);
-        var candidatePath = NormalizePath(candidateUrl);
-
-        if (candidatePath == "/") return currentPath == "/";
-        return currentPath == candidatePath || currentPath.StartsWith(candidatePath + "/", StringComparison.OrdinalIgnoreCase);
+        var item = items.ElementAtOrDefault(index)?.Content;
+        var title = item?.Value<string>("title") ?? fallbackTitle;
+        var link = item?.Value<IList<Link>>("link")?.FirstOrDefault();
+        return (title, link?.Url ?? fallbackUrl);
     }
+
+    var home = Item(headerMenu, 0, "Home", "Home");
+    var aboutUs = Item(headerMenu, 1, "About Us", "AboutUs");
+    var solutions = Item(headerMenu, 2, "Solutions & Services", "SolutionsServices");
+
+    var solutionsChildren = GetChildren(2);
+    var cloud = Item(solutionsChildren, 0, "Cloud", "");
+    var cyber = Item(solutionsChildren, 1, "Cybersecurity", "Cybersecurity");
+    var professional = Item(solutionsChildren, 2, "Professional Services", "ProfessionalServices");
+
+    var cloudChildren = solutionsChildren.ElementAtOrDefault(0)?.Content.Value<BlockListModel>("childLinks")?.ToList() ?? [];
+    var cloudSolutions = Item(cloudChildren, 0, "Cloud Solutions", "CloudSolutions");
+    var email = Item(cloudChildren, 1, "Email & Productivity", "EmailAndProductivity");
+    var business = Item(cloudChildren, 2, "Business Applications", "BusinessApplications");
+    var infrastructure = Item(cloudChildren, 3, "Cloud Infrastructure", "CloudInfrastructure");
+
+    var testimonials = Item(headerMenu, 3, "Testimonials", "Testimonials");
+    var careers = Item(headerMenu, 4, "Careers", "Careers");
+    var contactUs = Item(headerMenu, 5, "Contact Us", "ContactUs");
 }
 <header class="theme-main-menu sticky-menu theme-menu-four">
     <div class="inner-content">
         <div class="d-flex align-items-center">
-            <div class="logo order-lg-0">
-                <a href="@homeUrl" class="d-block">
-                    <img src="@logoUrl" alt="" class="w-logo" />
-                </a>
-            </div>
+            <div class="logo order-lg-0"><a href="@homeUrl" class="d-block"> <img src="@logoUrl" class="w-logo" alt="" /></a></div>
+
+
             <nav class="navbar navbar-expand-lg order-lg-2 ms-auto">
                 <button class="navbar-toggler d-block d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav">
-                        <li class="d-block d-lg-none">
-                            <div class="logo">
-                                <a href="@homeUrl">
-                                    <img src="@logoUrl" alt="" width="130" />
-                                </a>
-                            </div>
+                        <li class="d-block d-lg-none"><div class="logo"><a href="@homeUrl"><img src="@logoUrl" alt="" width="130"></a></div></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link " href="@home.url" role="button" id="home">@home.title</a>
+
                         </li>
-                        @if (headerMenu != null)
-                        {
-                            foreach (var item in headerMenu)
-                            {
-                                var title = item.Content.Value<string>("title");
-                                var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                                var childLinks = item.Content.Value<BlockListModel>("childLinks");
-                                var hasChildren = childLinks != null && childLinks.Any();
+                        <li class="nav-item dropdown">
+                            <a class="nav-link " href="@aboutUs.url" role="button" id="aboutUs">@aboutUs.title</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="@solutions.url" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">@solutions.title</a>
+                            <ul class="dropdown-menu pe-responsive">
+                                <li class="nav-item dropdown">
+                                    <a class="dropdown-item dropdown-toggle" href="@cloud.url" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <span>@cloud.title</span>
+                                    </a>
+                                    <ul class="dropdown-menu sub-menu" aria-labelledby="navbarDropdown">
+                                        <li><a class="dropdown-item" href="@cloudSolutions.url">@cloudSolutions.title</a></li>
+                                        <li><a class="dropdown-item" href="@email.url">@email.title</a></li>
+                                        <li><a class="dropdown-item" href="@business.url">@business.title</a></li>
+                                        <li><a class="dropdown-item" href="@infrastructure.url">@infrastructure.title</a></li>
 
-                                if (link == null)
-                                {
-                                    continue;
-                                }
 
-                                var linkTitle = string.IsNullOrEmpty(title) ? link.Name : title;
-                                var topActive = IsActiveLink(link.Url);
-
-                                <li class="nav-item @(hasChildren ? "dropdown" : "")">
-                                    @if (hasChildren)
-                                    {
-                                        <a class="nav-link dropdown-toggle @(topActive ? "active" : "")" href="@link.Url" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">@linkTitle</a>
-                                        <ul class="dropdown-menu pe-responsive">
-                                            @foreach (var subItem in childLinks)
-                                            {
-                                                var subTitle = subItem.Content.Value<string>("title");
-                                                var subLink = subItem.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                                                var subChildLinks = subItem.Content.Value<BlockListModel>("childLinks");
-                                                var hasSubChildren = subChildLinks != null && subChildLinks.Any();
-
-                                                if (subLink == null)
-                                                {
-                                                    continue;
-                                                }
-
-                                                var subLinkTitle = string.IsNullOrEmpty(subTitle) ? subLink.Name : subTitle;
-                                                var subActive = IsActiveLink(subLink.Url);
-
-                                                <li class="@(hasSubChildren ? "nav-item dropdown" : "")">
-                                                    @if (hasSubChildren)
-                                                    {
-                                                        <a class="dropdown-item dropdown-toggle @(subActive ? "active" : "")" href="@subLink.Url" id="navbarDropdown_@subLinkTitle.Replace(" ", "")" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                            <span>@subLinkTitle</span>
-                                                        </a>
-                                                        <ul class="dropdown-menu sub-menu" aria-labelledby="navbarDropdown_@subLinkTitle.Replace(" ", "")">
-                                                            @foreach (var subSubItem in subChildLinks)
-                                                            {
-                                                                var subSubTitle = subSubItem.Content.Value<string>("title");
-                                                                var subSubLink = subSubItem.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-
-                                                                if (subSubLink == null)
-                                                                {
-                                                                    continue;
-                                                                }
-
-                                                                var subSubLinkTitle = string.IsNullOrEmpty(subSubTitle) ? subSubLink.Name : subSubTitle;
-                                                                var subSubActive = IsActiveLink(subSubLink.Url);
-
-                                                                <li><a class="dropdown-item @(subSubActive ? "active" : "")" href="@subSubLink.Url">@subSubLinkTitle</a></li>
-                                                            }
-                                                        </ul>
-                                                    }
-                                                    else
-                                                    {
-                                                        <a class="dropdown-item @(subActive ? "active" : "")" href="@subLink.Url"><span>@subLinkTitle</span></a>
-                                                    }
-                                                </li>
-                                            }
-                                        </ul>
-                                    }
-                                    else
-                                    {
-                                        <a class="nav-link @(topActive ? "active" : "")" href="@link.Url" role="button">@linkTitle</a>
-                                    }
+                                    </ul>
                                 </li>
-                            }
-                        }
+                                <li><a href="@cyber.url" class="dropdown-item"><span>@cyber.title</span></a></li>
+                                <li><a href="@professional.url" class="dropdown-item"><span>@professional.title</span></a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link " href="@testimonials.url" role="button" id="testimonial">@testimonials.title</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="@careers.url" role="button" id="career">@careers.title</a>
+                        </li>
+                        <li class="nav-item visible-sm">
+                            <a class="nav-link" href="@contactUs.url" role="button" id="ContactUsItem">@contactUs.title</a>
+                        </li>
+
                     </ul>
+                    <!-- Mobile Content -->
+                    <!-- /.mobile-content -->
                 </div>
             </nav>
             <div class="ms-3 order-lg-3">
                 <a class="btn btn-style" href="@languageUrl">@languageButtonText</a>
             </div>
         </div>
-    </div>
+    </div> <!-- /.inner-content -->
 </header>
