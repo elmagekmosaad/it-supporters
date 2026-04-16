@@ -1,0 +1,182 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+
+    var siteRoot = Model.Root();
+    var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "professionalServices");
+
+    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle") ?? "Professional Services";
+    var heroTopImage = dataNode?.Value<IPublishedContent>("heroTopImage") ?? Model.Value<IPublishedContent>("heroTopImage");
+    var heroBottomImage = dataNode?.Value<IPublishedContent>("heroBottomImage") ?? Model.Value<IPublishedContent>("heroBottomImage");
+    var heroSubTitle = dataNode?.Value<string>("heroSubTitle") ?? Model.Value<string>("heroSubTitle") ?? "Tailored IT assistance to your specific business needs";
+    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription") ?? "From advising and implementation to optimization and support, delivering on the promise of technology is what we do best.<br /><br />We provide a full cycle of services designed to meet your technological specific needs. Our professional and experienced support team is committed to delivering technical and operational support to our customers through analyzing their needs, selecting & implementing solutions, and optimizing processes as well as proactively planning for future support, with the goal of reducing your long-term maintenance costs.";
+
+    var itsServicesTitle = dataNode?.Value<string>("itsServicesTitle") ?? Model.Value<string>("itsServicesTitle") ?? "ITS Services";
+    var servicesItems = (dataNode?.Value<IEnumerable<BlockListItem>>("servicesItems") ?? Model.Value<IEnumerable<BlockListItem>>("servicesItems") ?? Enumerable.Empty<BlockListItem>()).ToList();
+
+    var lineDarkYellowImage = dataNode?.Value<IPublishedContent>("lineDarkYellowImage") ?? Model.Value<IPublishedContent>("lineDarkYellowImage");
+    var ctaIconImage = dataNode?.Value<IPublishedContent>("ctaIconImage") ?? Model.Value<IPublishedContent>("ctaIconImage");
+    var ctaTitleLine1 = dataNode?.Value<string>("ctaTitleLine1") ?? Model.Value<string>("ctaTitleLine1") ?? "What’s the missing part of your IT puzzle";
+    var ctaTitleLine2 = dataNode?.Value<string>("ctaTitleLine2") ?? Model.Value<string>("ctaTitleLine2") ?? "Let us help";
+    var ctaButtonText = dataNode?.Value<string>("ctaButtonText") ?? Model.Value<string>("ctaButtonText") ?? "Speak to a Service Expert";
+    var ctaButtonLink = dataNode?.Value<string>("ctaButtonLink") ?? Model.Value<string>("ctaButtonLink") ?? "ContactUs#contactUs-sec";
+
+    var service0 = servicesItems.ElementAtOrDefault(0)?.Content;
+    var service1 = servicesItems.ElementAtOrDefault(1)?.Content;
+    var service2 = servicesItems.ElementAtOrDefault(2)?.Content;
+    var service3 = servicesItems.ElementAtOrDefault(3)?.Content;
+    var service4 = servicesItems.ElementAtOrDefault(4)?.Content;
+    var service5 = servicesItems.ElementAtOrDefault(5)?.Content;
+}
+
+<div class="fancy-feature-seventeen position-relative mt-160 xl-mt-50">
+
+    <div class="row px-sm-2 justify-content-evenly">
+        <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100 " data-aos="fade-right">
+
+            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/professional1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/professional2.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+        </div>
+        <div class="col-xl-5 col-lg-5  mt-responsive" data-aos="fade-left">
+
+            <h4 class="m0 text-lg-start bold pb-2 title title-font-sm">@heroTitle</h4>
+            <div class="line-transpare-big-thin45"></div>
+            <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
+
+                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/professional1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/professional2.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+
+            </div>
+            <p class="m0 text-lg-start subTitle-first">
+                @heroSubTitle
+            </p>
+            <p class="m0  text-lg-start section-first  pe-lg-3">
+                @Html.Raw(heroDescription)
+            </p>
+        </div>
+    </div>
+
+
+</div>
+
+<div class="fancy-feature-seventeen position-relative mt-lg-6 ">
+    <div class="row px-sm-2  justify-content-center align-items-center">
+        <div class="col-xl-11 col-lg-11 col-sm-12   mt-sm-1">
+            <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 sevice-title title-font-sm">@itsServicesTitle</h4>
+                <div class="line-transpare-big-thin29"></div>
+
+
+            </div>
+            <div class="row justify-content-around mt-lg-1">
+
+                <div class="@(service0?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30")" data-aos="fade-left" id="@(service0?.Value<string>("sectionId") ?? "Consultancy")">
+                    <img src="@(service0?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/consultancy.jpg")" class="servicesImgs radius-5" id="@(service0?.Value<string>("imageId") ?? "Consultancy-mob")" />
+                    <div class=" px-3">
+                        <h4 class=" text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service0?.Value<string>("title") ?? "Consultancy & SLA")</h4>
+                        <p class=" text-lg-start  sub-title mt-lg-1   pe-lg-2">
+                            @(service0?.Value<string>("description") ?? "We adopt a consultative approach to deliver tailor-made strategies aligned with your specific needs along with respectful commitment to Service Level Agreements.")
+                        </p>
+                    </div>
+
+
+                </div>
+                <div class="@(service1?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 mt-lg-4 md-pt-30")" data-aos="fade-left" id="@(service1?.Value<string>("sectionId") ?? "Migration")">
+                    <img src="@(service1?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/cloud.png")" class="servicesImgs radius-5" id="@(service1?.Value<string>("imageId") ?? "Migration-mob")" />
+                    <div class=" px-3">
+                        <h4 class="  text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service1?.Value<string>("title") ?? "Cloud Migration & Integration")</h4>
+                        <p class="  text-lg-start  sub-title  mt-lg-1   pe-lg-1">
+                            @(service1?.Value<string>("description") ?? "Experience a smooth cloud transition and move workloads to the cloud while minimizing disruption to core business functions.")
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row justify-content-around mt-lg-1">
+
+                <div class="@(service2?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30")" data-aos="fade-left" id="@(service2?.Value<string>("sectionId") ?? "CybersecurityServices")">
+                    <img src="@(service2?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/cuber.jpg")" class="servicesImgs radius-5" id="@(service2?.Value<string>("imageId") ?? "CybersecurityServices-mob")" />
+                    <div class=" px-3">
+                        <h4 class="  text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service2?.Value<string>("title") ?? "Cybersecurity Services")</h4>
+                        <p class="  text-lg-start  sub-title mt-lg-1    pe-lg-2">
+                            @(service2?.Value<string>("description") ?? "Leveraging our extensive cybersecurity experience for enhanced protection. Safeguard your digital assets and operations against evolving threats.")
+                        </p>
+                    </div>
+
+
+                </div>
+                <div class="@(service3?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 mt-lg-4 md-pt-30")" data-aos="fade-left" id="@(service3?.Value<string>("sectionId") ?? "Project")">
+                    <img src="@(service3?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/project.jpg")" class="servicesImgs radius-5" id="@(service3?.Value<string>("imageId") ?? "Project-mob")" />
+                    <div class=" px-3">
+                        <h4 class="  text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service3?.Value<string>("title") ?? "Project Planning & Deployment")</h4>
+                        <p class="  text-lg-start sub-title mt-lg-1   pe-lg-3">
+                            @(service3?.Value<string>("description") ?? "Our agile approach ensures efficient implementation of digital transformation plans, boosting your business forward with precision, speed & security.")
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="row justify-content-around">
+
+                <div class="@(service4?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30  mt-lg-1")" data-aos="fade-left" id="@(service4?.Value<string>("sectionId") ?? "Support")">
+                    <img src="@(service4?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/supportAndOptimization.png")" class="servicesImgs radius-5" id="@(service4?.Value<string>("imageId") ?? "Support-mob")" />
+                    <div class=" px-3">
+                        <h4 class="  text-lg-start md-pt-30 bold  pb-1 mt-lg-1 mb-1 title ">@(service4?.Value<string>("title") ?? "Support & Optimization")</h4>
+
+                        <p class="  text-lg-start  sub-title mt-lg-1   pe-lg-3">
+                            @(service4?.Value<string>("description") ?? "Experience reliable Support & Optimization services. Our certified support engineers are available round the clock to help you get the most out of your technology investment.")
+                        </p>
+                    </div>
+                </div>
+                <div class="@(service5?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30 mt-lg-4")" data-aos="fade-left" id="@(service5?.Value<string>("sectionId") ?? "Training")">
+                    <img src="@(service5?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/training.jpeg")" class="servicesImgs radius-5" id="@(service5?.Value<string>("imageId") ?? "Training-mob")" />
+                    <div class=" px-3">
+                        <h4 class="  text-lg-start md-pt-30 bold  pb-1 mt-lg-1 mb-1 title ">@(service5?.Value<string>("title") ?? "Training & Awareness")</h4>
+
+                        <p class="  text-lg-start  sub-title mt-lg-1  pe-lg-3">
+                            @(service5?.Value<string>("description") ?? "Empower your team through our Training and Awareness programs. Equip them with the knowledge to navigate the digital landscape efficiently & securely.")
+                        </p>
+
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="fancy-feature-eighteen position-relative mt-lg-2 ">
+    <div class="container">
+        <div class="row justify-content-end">
+            <div class="col-xl-2 col-lg-2 col-md-2  line-position">
+                <img src="@(lineDarkYellowImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+            </div>
+        </div>
+        <div class="row bg-yellow p-4 justify-content-center">
+
+            <div class="col-xl-2 col-lg-2 col-md-2  contact-sec " data-aos="fade-right">
+                <img src="@(ctaIconImage?.Url() ?? "/images/ItImages/ohoncomment.png")" />
+            </div>
+            <div class="col-xl-6 col-lg-6 col-sm-12 col-md-6 d-flex flex-column align-items-center">
+
+                <h4 class="m0  text-center  md-pt-30 bold pb-2 title">@ctaTitleLine1 <span class="question3">?</span></h4>
+                <h4 class="m0  text-center bold pb-2 title">  @ctaTitleLine2</h4>
+
+                <a class="btn btn-style mt-3" href="@ctaButtonLink">@ctaButtonText</a>
+
+            </div>
+        </div>
+    </div> <!-- /.container -->
+    <div class="line-dotted m-3">
+        - - - - - - - -
+    </div>
+</div>
