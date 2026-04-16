@@ -1,0 +1,270 @@
+﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+
+    var siteRoot = Model.Root();
+    var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "careers");
+
+    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle") ?? "Time to apply!";
+    var heroTopImage = dataNode?.Value<IPublishedContent>("heroTopImage") ?? Model.Value<IPublishedContent>("heroTopImage");
+    var heroBottomImage = dataNode?.Value<IPublishedContent>("heroBottomImage") ?? Model.Value<IPublishedContent>("heroBottomImage");
+    var heroSubTitle = dataNode?.Value<string>("heroSubTitle") ?? Model.Value<string>("heroSubTitle") ?? "Come work with us, you’ll love it!";
+    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription") ?? "At IT-Supporters, we don’t just support technology, We support you. Each day we strive to create a teamwork-led environment that fosters the success of not only our clients and our business but also our employees.";
+    var applyImage = dataNode?.Value<IPublishedContent>("applyImage") ?? Model.Value<IPublishedContent>("applyImage");
+
+    var joinUsTitle = dataNode?.Value<string>("joinUsTitle") ?? Model.Value<string>("joinUsTitle") ?? "Join Us";
+    var openVacanciesTitle = dataNode?.Value<string>("openVacanciesTitle") ?? Model.Value<string>("openVacanciesTitle") ?? "Open Vacancies";
+    var vacancyItems = (dataNode?.Value<IEnumerable<BlockListItem>>("vacancyItems") ?? Model.Value<IEnumerable<BlockListItem>>("vacancyItems") ?? Enumerable.Empty<BlockListItem>()).ToList();
+
+    var applySectionTitle = dataNode?.Value<string>("applySectionTitle") ?? Model.Value<string>("applySectionTitle") ?? "Time to Apply!";
+    var formActionUrl = dataNode?.Value<string>("formActionUrl") ?? Model.Value<string>("formActionUrl") ?? "/Careers?handler=Careers";
+    var nameLabel = dataNode?.Value<string>("nameLabel") ?? Model.Value<string>("nameLabel") ?? "Name";
+    var emailLabel = dataNode?.Value<string>("emailLabel") ?? Model.Value<string>("emailLabel") ?? "E-mail address";
+    var titleLabel = dataNode?.Value<string>("titleLabel") ?? Model.Value<string>("titleLabel") ?? "Title";
+    var departmentLabel = dataNode?.Value<string>("departmentLabel") ?? Model.Value<string>("departmentLabel") ?? "Department";
+    var uploadCvLabel = dataNode?.Value<string>("uploadCvLabel") ?? Model.Value<string>("uploadCvLabel") ?? "Upload your CV";
+    var uploadCvHelp = dataNode?.Value<string>("uploadCvHelp") ?? Model.Value<string>("uploadCvHelp") ?? "Upload your CV in a pdf,doc,or docx form";
+    var submitApplicationText = dataNode?.Value<string>("submitApplicationText") ?? Model.Value<string>("submitApplicationText") ?? "Submit Application";
+
+    var thankYouTitle = dataNode?.Value<string>("thankYouTitle") ?? Model.Value<string>("thankYouTitle") ?? "Thank You!";
+    var thankYouMessage = dataNode?.Value<string>("thankYouMessage") ?? Model.Value<string>("thankYouMessage") ?? "Your submission has been received.";
+    var oooopsTitle = dataNode?.Value<string>("oooopsTitle") ?? Model.Value<string>("oooopsTitle") ?? "Oooops!";
+    var failedMessage = dataNode?.Value<string>("failedMessage") ?? Model.Value<string>("failedMessage") ?? "Your submission has been failed.";
+
+    var vacancy0 = vacancyItems.ElementAtOrDefault(0)?.Content;
+    var vacancy1 = vacancyItems.ElementAtOrDefault(1)?.Content;
+}
+
+<div class="fancy-feature-seventeen position-relative mt-160 xl-mt-50">
+
+    <div class="row  px-sm-2  justify-content-evenly ">
+        <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100">
+
+            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/come1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/come2.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+
+        </div>
+        <div class="col-xl-5 col-lg-5  mt-responsive" data-aos="fade-left">
+
+            <h4 class="m0 text-lg-start  bold pb-2 title title-font">
+                @heroTitle<br />
+
+            </h4>
+            <div class="line-transpare-big-thin49"></div>
+            <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
+
+                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/come1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/come2.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+
+            </div>
+            <p class="m0  text-lg-start  subTitle-first">
+                @heroSubTitle
+            </p>
+            <p class="m0 text-lg-start section-first ">
+                @heroDescription
+            </p>
+
+
+        </div>
+
+
+    </div>
+
+    <div class="row justify-content-end p-0 ">
+        <div class="col-xl-3 col-lg-3"></div>
+        <div class="col-xl-6 col-lg-6 d-flex justify-content-end p-0 applyImg" data-aos="fade-right">
+            <img src="@(applyImage?.Url() ?? "/images/sysImage/applyImg.png")">
+        </div>
+    </div>
+</div>
+
+
+
+<div class="fancy-feature-nineteen position-relative mt-neg  theme-basic-footer footer-industries contact-footer">
+
+
+
+
+    <div class="row justify-content-center px-sm-2 px-lg-4">
+
+        <div class="col-xxl-11 col-xl-11 col-lg-11 col-sm-12  mt-10" data-aos="fade-left">
+
+            <h4 class="m0 text-lg-start md-pt-10 bold pb-2 title title-font">
+                @joinUsTitle
+            </h4>
+
+            <h4 class="m0 text-lg-start md-pt-10 bold pb-2 title vacation-font">
+                @openVacanciesTitle
+            </h4>
+            <div class="line-transpare-big-thin43"></div>
+            <div class="border-style d-flex justify-content-between align-items-center col-xl-12 col-lg-12 col-sm-12 visible-sm">
+                <p class="footer-title mb-1 ">
+                    @(vacancy0?.Value<string>("title") ?? "Senior Account Manager (2-4 Years)")
+                </p>
+                <div class="my-lg-2 my-sm-1  col-xl-4 col-lg-4 col-sm-12 col-md-2 d-flex justify-content-between">
+
+                    <p class="career-title-sub mb-1">
+                        @(vacancy0?.Value<string>("location") ?? "Maadi, Cairo, Egypt")
+                    </p>
+                    <div class="career-title-sub col-xl-2 col-lg-2 col-sm-12 col-md-2 px-sm-1 apply-button">  <a href="@(vacancy0?.Value<string>("applyLink") ?? "#career-sec")">@(vacancy0?.Value<string>("applyText") ?? "Apply Now")</a></div>
+                </div>
+            </div>
+
+            <div class="border-style d-flex justify-content-between align-items-center col-xl-12 col-lg-12 col-sm-12 hidden-flex-sm">
+
+                <div class="my-lg-2 my-sm-1  col-xl-4 col-lg-4 col-sm-12 col-md-2">
+                    <p class="footer-title mb-1 hidden-sm">
+                        @(vacancy0?.Value<string>("title") ?? "Senior Account Manager (2-4 Years)")
+                    </p>
+                    <p class="career-title-sub mb-1">
+                        @(vacancy0?.Value<string>("location") ?? "Maadi, Cairo, Egypt")
+                    </p>
+                </div>
+                <div class="career-title-sub col-xl-2 col-lg-2 col-sm-12 col-md-2 px-sm-1 apply-button">  <a href="@(vacancy0?.Value<string>("applyLink") ?? "#career-sec")">@(vacancy0?.Value<string>("applyText") ?? "Apply Now")</a></div>
+            </div>
+
+            <div class="border-style d-flex justify-content-between align-items-center col-xl-12 col-lg-12 col-sm-12 visible-sm  mb-sm-1">
+                <p class="footer-title mb-1 ">
+                    @(vacancy1?.Value<string>("title") ?? "Cybersecurity Engineer (2-4 Years)")
+                </p>
+                <div class="my-lg-2 my-sm-1  col-xl-4 col-lg-4 col-sm-12 col-md-2 d-flex justify-content-between">
+
+                    <p class="career-title-sub mb-1">
+                        @(vacancy1?.Value<string>("location") ?? "Maadi, Cairo, Egypt")
+                    </p>
+                    <div class="career-title-sub col-xl-2 col-lg-2 col-sm-12 col-md-2 px-sm-1 apply-button">  <a href="@(vacancy1?.Value<string>("applyLink") ?? "#career-sec")">@(vacancy1?.Value<string>("applyText") ?? "Apply Now")</a></div>
+                </div>
+            </div>
+
+            <div class="border-style d-flex justify-content-between align-items-center col-xl-12 col-lg-12 col-sm-12 mb-lg-2  hidden-flex-sm">
+                <p class="footer-title mb-1 visible-sm">
+                    @(vacancy1?.Value<string>("title") ?? "Cybersecurity Engineer (2-4 Years)")
+                </p>
+                <div class="my-lg-2 my-sm-1 col-xl-4 col-lg-4 col-sm-12 col-md-2">
+                    <p class="footer-title mb-1 hidden-sm">
+                        @(vacancy1?.Value<string>("title") ?? "Cybersecurity Engineer (2-4 Years)")
+                    </p>
+                    <p class="career-title-sub mb-1">
+                        @(vacancy1?.Value<string>("location") ?? "Maadi, Cairo, Egypt")
+                    </p>
+                </div>
+                <div class="career-title-sub  px-sm-1 col-xl-2 col-lg-2 col-sm-12 col-md-2 apply-button">
+                    <a href="@(vacancy1?.Value<string>("applyLink") ?? "#career-sec")">@(vacancy1?.Value<string>("applyText") ?? "Apply Now")</a>
+                </div>
+            </div>
+
+
+
+
+
+        </div>
+
+
+
+    </div>
+
+
+
+</div>
+<div id="career-sec">
+    <div class="fancy-feature-nineteen position-relative contactDivBg pt-30 pb-60 lg-pt-30 careerTimeBg">
+        <div class="container">
+
+            <div class="row justify-content-center mt-20">
+
+                <h4 class="m0 text-center md-pt-30 bold pb-2 title">@applySectionTitle</h4>
+                <div class="line-transpare-big-thin11"></div>
+
+            </div>
+            <form method="post" enctype="multipart/form-data" onsubmit="false" action="@formActionUrl">
+                <div class="row mt-3 justify-content-center">
+                    <div class="col-lg-8 col-sm-12 d-lg-flex flex-lg-wrap" data-aos="fade-right">
+                        <div class="col-lg-6 col-sm-12 px-4">
+                            <label class="form-label">@nameLabel</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="Name should be between 2-60 charchters" data-val-length-max="60" data-val-length-min="2" data-val-regex="Numbers and special charchter are not allowed" data-val-regex-pattern="^[a-zA-Z ]*$" data-val-required="This is a required field" id="careersmodel_Name" maxlength="60" name="careersmodel.Name" value="">
+                                <span class="font-red field-validation-valid" data-valmsg-for="careersmodel.Name" data-valmsg-replace="true"></span>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-sm-12 px-4" data-aos="fade-right">
+                            <label class="form-label">@emailLabel</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-email="This is not a valid Email address" data-val-required="This is a required field" id="careersmodel_Email" name="careersmodel.Email" value="">
+                                <span class="font-red field-validation-valid" data-valmsg-for="careersmodel.Email" data-valmsg-replace="true"></span>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-sm-12 px-4" data-aos="fade-right">
+                            <label class="form-label">@titleLabel</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="Tittle should be between 2-60 charchters" data-val-length-max="60" data-val-length-min="2" data-val-regex="Title must contain an alphabetic letter" data-val-regex-pattern=".*[a-zA-Z ].*" data-val-required="This is a required field" id="careersmodel_Title" maxlength="60" name="careersmodel.Title" value="">
+                                <span class="font-red field-validation-valid" data-valmsg-for="careersmodel.Title" data-valmsg-replace="true"></span>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-sm-12 px-4" data-aos="fade-right">
+                            <label class="form-label">@departmentLabel</label>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" style="min-width:fit-content" data-val="true" data-val-length="Department should be between 2-60 charchters" data-val-length-max="60" data-val-length-min="2" data-val-regex="Department must contain an alphabetic letter" data-val-regex-pattern=".*[a-zA-Z  ].*" data-val-required="This is a required field" id="careersmodel_Department" maxlength="60" name="careersmodel.Department" value="">
+                                <span class="font-red field-validation-valid" data-valmsg-for="careersmodel.Department" data-valmsg-replace="true"></span>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6 col-sm-12 px-4" data-aos="fade-right">
+                            <label class="form-label">@uploadCvLabel</label>
+                            <div class="input-group mb-3">
+                                <input type="file" class="form-control input-end-icon" style="min-width:50px" accept=".pdf,.doc,.docx" onsubmit="false" data-val="true" data-val-required="This is a required field" id="careersmodel_CV" name="careersmodel.CV">
+
+                                <span class="font-blue">@uploadCvHelp</span>
+                                <span class="font-red field-validation-valid" data-valmsg-for="careersmodel.CV" data-valmsg-replace="true"></span>
+
+                            </div>
+                        </div>
+
+
+                        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 text-center mt-50" data-aos="fade-left">
+                            <button type="submit" class="btn btn-style" onreset="">@submitApplicationText</button>
+                        </div>
+
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="toastContent">
+    <div class="toast" id="toast-success" role="alert" aria-live="polite" aria-atomic="true" data-delay="10000">
+        <div role="alert" aria-live="assertive" aria-atomic="true">
+
+            <div class="toast-body d-flex flex-column align-items-center">
+                <i class="fas fa-check-circle fa-5x text-success mt-2 mb-1"></i>
+
+                <p class="mt-1 mb-0">@thankYouTitle</p>
+                <p class="mb-2"> @thankYouMessage</p>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+<div class="toastContent">
+
+    <div class="toast" id="toast-failed" role="alert" aria-live="polite" aria-atomic="true" data-delay="10000">
+        <div role="alert" aria-live="assertive" aria-atomic="true">
+
+            <div class="toast-body d-flex flex-column align-items-center">
+                <i class="fas fa-times-circle fa-5x text-danger mt-2 mb-1"></i>
+
+                <p class="mt-1 mb-0"> @oooopsTitle</p>
+                <p class="mb-2">@failedMessage</p>
+
+            </div>
+
+        </div>
+    </div>
+</div>
