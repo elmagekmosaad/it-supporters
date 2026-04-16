@@ -5,13 +5,14 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     var siteRoot = Model.Root();
+    var homeNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "home");
     var headerNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "header");
 
     var logo = siteRoot?.Value<IPublishedContent>("logo");
     var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
 
     var headerMenu = headerNode?.Value<BlockListModel>("headerMenu");
-    var currentUrl = Model.Url();
+    var currentUrl = Model.Url(culture: System.Globalization.CultureInfo.CurrentUICulture.Name) ?? Model.Url();
     var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
     var isArabicCulture = currentCulture.Equals("ar-EG", StringComparison.OrdinalIgnoreCase);
     var targetCulture = isArabicCulture ? "en-US" : "ar-EG";
@@ -19,10 +20,36 @@
     var switchToEnglishText = siteRoot?.Value<string>("languageSwitchToEnglishText") ?? "EN";
     var languageButtonText = isArabicCulture ? switchToEnglishText : switchToArabicText;
     var languageUrl = Model.Url(culture: targetCulture);
-    var homeUrl = siteRoot?.Url(culture: currentCulture) ?? "/";
+    var homeUrl = homeNode?.Url(culture: currentCulture) ?? siteRoot?.Url(culture: currentCulture) ?? "/";
     if (string.IsNullOrWhiteSpace(languageUrl))
     {
         languageUrl = siteRoot?.Url(culture: targetCulture) ?? "/";
+    }
+
+    string NormalizePath(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return "/";
+        var path = url;
+
+        if (Uri.TryCreate(url, UriKind.Absolute, out var abs))
+        {
+            path = abs.PathAndQuery;
+        }
+
+        var q = path.IndexOf('?');
+        if (q >= 0) path = path[..q];
+        if (!path.StartsWith('/')) path = "/" + path;
+        if (path.Length > 1) path = path.TrimEnd('/');
+        return path.ToLowerInvariant();
+    }
+
+    bool IsActiveLink(string? candidateUrl)
+    {
+        var currentPath = NormalizePath(currentUrl);
+        var candidatePath = NormalizePath(candidateUrl);
+
+        if (candidatePath == "/") return currentPath == "/";
+        return currentPath == candidatePath || currentPath.StartsWith(candidatePath + "/", StringComparison.OrdinalIgnoreCase);
     }
 }
 <header class="theme-main-menu sticky-menu theme-menu-four">
@@ -61,7 +88,7 @@
                                 }
 
                                 var linkTitle = string.IsNullOrEmpty(title) ? link.Name : title;
-                                var topActive = currentUrl == link.Url;
+                                var topActive = IsActiveLink(link.Url);
 
                                 <li class="nav-item @(hasChildren ? "dropdown" : "")">
                                     @if (hasChildren)
@@ -81,7 +108,7 @@
                                                 }
 
                                                 var subLinkTitle = string.IsNullOrEmpty(subTitle) ? subLink.Name : subTitle;
-                                                var subActive = currentUrl == subLink.Url;
+                                                var subActive = IsActiveLink(subLink.Url);
 
                                                 <li class="@(hasSubChildren ? "nav-item dropdown" : "")">
                                                     @if (hasSubChildren)
@@ -101,7 +128,7 @@
                                                                 }
 
                                                                 var subSubLinkTitle = string.IsNullOrEmpty(subSubTitle) ? subSubLink.Name : subSubTitle;
-                                                                var subSubActive = currentUrl == subSubLink.Url;
+                                                                var subSubActive = IsActiveLink(subSubLink.Url);
 
                                                                 <li><a class="dropdown-item @(subSubActive ? "active" : "")" href="@subSubLink.Url">@subSubLinkTitle</a></li>
                                                             }

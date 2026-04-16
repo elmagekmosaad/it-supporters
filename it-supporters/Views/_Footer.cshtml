@@ -5,10 +5,14 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     var siteRoot = Model.Root();
+    var homeNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "home");
     var footerNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "footer");
     
     var logo = siteRoot?.Value<IPublishedContent>("logo");
     var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+    var currentUrl = Model.Url(culture: currentCulture) ?? Model.Url();
+    var homeUrl = homeNode?.Url(culture: currentCulture) ?? siteRoot?.Url(culture: currentCulture) ?? "/";
     
     var aboutText = footerNode?.Value<string>("aboutText") ?? string.Empty;
     var copyrightText = footerNode?.Value<string>("copyrightText") ?? string.Empty;
@@ -19,13 +23,44 @@
     var socialLinks = footerNode?.Value<BlockListModel>("socialLinks");
     var solutionsMenu = footerNode?.Value<BlockListModel>("solutionsMenu");
     var companyMenu = footerNode?.Value<BlockListModel>("companyMenu");
+    var contactImage = footerNode?.Value<IPublishedContent>("contactImage");
+    var contactImageUrl = contactImage?.Url();
+
+    string NormalizePath(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return "/";
+        var path = url;
+
+        if (Uri.TryCreate(url, UriKind.Absolute, out var abs))
+        {
+            path = abs.PathAndQuery;
+        }
+
+        var q = path.IndexOf('?');
+        if (q >= 0) path = path[..q];
+        if (!path.StartsWith('/')) path = "/" + path;
+        if (path.Length > 1) path = path.TrimEnd('/');
+        return path.ToLowerInvariant();
+    }
+
+    bool IsActiveLink(string? candidateUrl)
+    {
+        var currentPath = NormalizePath(currentUrl);
+        var candidatePath = NormalizePath(candidateUrl);
+
+        if (candidatePath == "/") return currentPath == "/";
+        return currentPath == candidatePath || currentPath.StartsWith(candidatePath + "/", StringComparison.OrdinalIgnoreCase);
+    }
 }
 <div class="footer-style-four theme-basic-footer">
-    <img src="~/images/sysImage/contact.png" alt="" class="footerImg hidden-sm" />
+    @if (!string.IsNullOrWhiteSpace(contactImageUrl))
+    {
+        <img src="@contactImageUrl" alt="" class="footerImg hidden-sm" />
+    }
     <div class="mb-20 px-3 justify-content-between hidden-flex-sm">
         <div class="col-lg-4 footer-intro">
             <div class="logo">
-                <a href="/">
+                <a href="@homeUrl">
                     <img src="@logoUrl" alt="" class="its-footer" width="200" />
                 </a>
             </div>
@@ -42,7 +77,7 @@
                             var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
                             if (link != null)
                             {
-                                <li><a href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
+                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
                             }
                         }
                     }
@@ -59,7 +94,7 @@
                             var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
                             if (link != null)
                             {
-                                <li><a href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
+                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
                             }
                         }
                     }
@@ -93,14 +128,17 @@
             </div>
         </div>
         <div class="row mt-4 visible-sm">
-            <img src="~/images/sysImage/contact.png" alt="" class="footerImg" />
+            @if (!string.IsNullOrWhiteSpace(contactImageUrl))
+            {
+                <img src="@contactImageUrl" alt="" class="footerImg" />
+            }
         </div>
     </div>
     <nav class="navbar ms-auto px-sm-2 visible-sm mt-60">
         <ul class="navbar-nav d-flex">
             <li class="col-sm-12 d-block d-lg-none">
                 <div class="logo">
-                    <a href="/">
+                    <a href="@homeUrl">
                         <img src="@logoUrl" alt="" width="130" />
                     </a>
                 </div>
@@ -119,7 +157,7 @@
                             var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
                             if (link != null)
                             {
-                                <li><a href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
+                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
                             }
                         }
                     }
@@ -136,7 +174,7 @@
                             var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
                             if (link != null)
                             {
-                                <li><a href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
+                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
                             }
                         }
                     }

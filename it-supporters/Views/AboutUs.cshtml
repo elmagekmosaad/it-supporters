@@ -1,0 +1,191 @@
+﻿@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
+@{
+    Layout = "master.cshtml";
+
+    var siteRoot = Model.Root();
+    var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "aboutUs");
+
+    var whoTitle = dataNode?.Value<string>("whoTitle") ?? Model.Value<string>("whoTitle") ?? "Who We Are";
+    var whoDescription = dataNode?.Value<string>("whoDescription") ?? Model.Value<string>("whoDescription") ?? "Full-service technology company founded in 2017 to drive digital transformation and deliver cutting-edge cloud-based and cybersecurity solutions.";
+    var whoTopImage = dataNode?.Value<IPublishedContent>("whoTopImage") ?? Model.Value<IPublishedContent>("whoTopImage");
+    var whoBottomImage = dataNode?.Value<IPublishedContent>("whoBottomImage") ?? Model.Value<IPublishedContent>("whoBottomImage");
+    var transformationImage = dataNode?.Value<IPublishedContent>("transformationImage") ?? Model.Value<IPublishedContent>("transformationImage");
+
+    var whatWeDoTitle = dataNode?.Value<string>("whatWeDoTitle") ?? Model.Value<string>("whatWeDoTitle") ?? "What We Do";
+    var whatWeDoDescription = dataNode?.Value<string>("whatWeDoDescription") ?? Model.Value<string>("whatWeDoDescription") ?? "We strive to provide our clients with the peace of mind they deserve.";
+    var whatWeDoImage = dataNode?.Value<IPublishedContent>("whatWeDoImage") ?? Model.Value<IPublishedContent>("whatWeDoImage");
+
+    var whyChooseTitle = dataNode?.Value<string>("whyChooseTitle") ?? Model.Value<string>("whyChooseTitle") ?? "Why Choose Us";
+    var whyChooseItems = dataNode?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("whyChooseItems")
+        ?? Model.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("whyChooseItems")
+        ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+    var expertiseImage = dataNode?.Value<IPublishedContent>("expertiseImage") ?? Model.Value<IPublishedContent>("expertiseImage");
+
+    var visionMissionTitle = dataNode?.Value<string>("visionMissionTitle") ?? Model.Value<string>("visionMissionTitle") ?? "Our Vision & Mission";
+    var visionTitle = dataNode?.Value<string>("visionTitle") ?? Model.Value<string>("visionTitle") ?? "Vision";
+    var visionDescription = dataNode?.Value<string>("visionDescription") ?? Model.Value<string>("visionDescription") ?? "To drive a new era of digital transformation in the MEA region.";
+    var missionTitle = dataNode?.Value<string>("missionTitle") ?? Model.Value<string>("missionTitle") ?? "Mission";
+    var missionDescription = dataNode?.Value<string>("missionDescription") ?? Model.Value<string>("missionDescription") ?? "Translating business needs into technology requirements that accelerate companies’ business growth.";
+    var visionImage = dataNode?.Value<IPublishedContent>("visionImage") ?? Model.Value<IPublishedContent>("visionImage");
+
+    var valuesTitle = dataNode?.Value<string>("valuesTitle") ?? Model.Value<string>("valuesTitle") ?? "Our Values";
+    var valuesItems = dataNode?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("valuesItems")
+        ?? Model.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("valuesItems")
+        ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+}
+
+<div class="fancy-feature-seventeen position-relative mt-160 xl-mt-50">
+    <div class="row px-sm-2 justify-content-evenly">
+        <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100">
+            @if (whoTopImage != null)
+            {
+                <img src="@whoTopImage.Url()" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            }
+            @if (whoBottomImage != null)
+            {
+                <img src="@whoBottomImage.Url()" class="whoImgBottom radius-5" data-aos="fade-up" />
+            }
+        </div>
+        <div class="col-xl-5 col-lg-5 mt-responsive" data-aos="fade-left">
+            <h4 class="m0 text-lg-start bold pb-2 title title-font">@whoTitle</h4>
+            <div class="line-transpare-big-thin4"></div>
+            <div class="col-xl-5 col-lg-5 position-relative visible-sm mb-50">
+                @if (whoTopImage != null)
+                {
+                    <img src="@whoTopImage.Url()" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                }
+                @if (whoBottomImage != null)
+                {
+                    <img src="@whoBottomImage.Url()" class="whoImgBottom radius-5" data-aos="fade-up" />
+                }
+            </div>
+            <p class="m0 text-lg-start section-first pe-lg-3">@Html.Raw(whoDescription)</p>
+        </div>
+    </div>
+    <div class="row mt-10">
+        <div class="d-flex justify-content-center offset-xl-6 offset-lg-6 col-xl-6 col-lg-6 col-sm-12" data-aos="fade-left">
+            @if (transformationImage != null)
+            {
+                <img src="@transformationImage.Url()" class="trasImg" />
+            }
+        </div>
+    </div>
+</div>
+
+<div class="fancy-feature-nineteen position-relative mt-lg-4 lg-pt-10">
+    <div class="row px-sm-2 justify-content-center align-items-center">
+        <div class="col-xl-6 col-lg-6" data-aos="fade-right">
+            <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@whatWeDoTitle</h4>
+            <div class="line-transpare-big-thin4"></div>
+            <p class="text-justify pe-lg-5">@Html.Raw(whatWeDoDescription)</p>
+        </div>
+        <div class="col-xl-5 col-lg-5 hideen-sm" data-aos="fade-left">
+            @if (whatWeDoImage != null)
+            {
+                <img src="@whatWeDoImage.Url()" class="whatbg radius-5" />
+            }
+        </div>
+    </div>
+</div>
+
+<div class="fancy-feature-nineteen position-relative pt-50 lg-pt-10 num-sec-m">
+    <div class="row px-sm-2 justify-content-center">
+        <div class="col-xl-11 col-lg-11">
+            <div class="row align-items-center">
+                <div class="col-xl-12 col-lg-12" data-aos="fade-right">
+                    <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@whyChooseTitle</h4>
+                    <div class="line-transpare-big-thin-why"></div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-md-11">
+                    <div class="row mt-50">
+                        @foreach (var item in whyChooseItems)
+                        {
+                            var content = item.Content;
+                            var title = content.Value<string>("title");
+                            var description = content.Value<string>("description");
+                            var badgeImage = content.Value<IPublishedContent>("badgeImage");
+                            var badgeClass = content.Value<string>("badgeClass") ?? "num";
+
+                            <div class="col-xl-6 col-lg-6 mt-lg-3" data-aos="fade-right">
+                                @if (badgeImage != null)
+                                {
+                                    <img src="@badgeImage.Url()" class="@badgeClass" />
+                                }
+                                <h5 class="text-secondary">@title</h5>
+                                <p class="sub-title pe-lg-5">@description</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row justify-content-end sideImg" data-aos="fade-right">
+        @if (expertiseImage != null)
+        {
+            <img src="@expertiseImage.Url()" class="expertImg" />
+        }
+    </div>
+</div>
+
+<div class="fancy-feature-nineteen position-relative mt-negative vision-sec lg-pt-50">
+    <div class="row px-sm-2 justify-content-center align-items-center">
+        <div class="col-xl-11 order-first">
+            <div class="col-xl-4 col-lg-4" data-aos="fade-right">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@visionMissionTitle</h4>
+                <div class="line-transpare-big-thin21"></div>
+            </div>
+        </div>
+        <div class="col-xl-5 col-lg-5 mt-sm-1" data-aos="fade-right">
+            @if (visionImage != null)
+            {
+                <img src="@visionImage.Url()" class="whatbg radius-5" />
+            }
+        </div>
+        <div class="col-xl-6 col-lg-6" data-aos="fade-left">
+            <div>
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title">@visionTitle</h4>
+                <p>@visionDescription</p>
+            </div>
+            <div class="mt-lg-3">
+                <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title">@missionTitle</h4>
+                <p>@missionDescription</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="fancy-feature-nineteen position-relative pt-50 lg-pt-10">
+    <div class="row px-sm-2 justify-content-center align-items-center">
+        <div class="col-xl-11 col-lg-11 col-sm-11 mt-sm-1">
+            <div class="row align-items-center mb-4">
+                <div class="col-xl-4 col-lg-4" data-aos="fade-right">
+                    <h4 class="m0 text-lg-start md-pt-30 bold pb-2 title title-font">@valuesTitle</h4>
+                    <div class="line-transpare-big-thin5"></div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                @foreach (var item in valuesItems)
+                {
+                    var content = item.Content;
+                    var title = content.Value<string>("title");
+                    var description = content.Value<string>("description");
+                    var icon = content.Value<IPublishedContent>("icon");
+                    var iconWidth = content.Value<string>("iconWidth") ?? "16%";
+
+                    <div class="col-xl-4 col-lg-4 col-sm-12 d-flex flex-column align-items-center" data-aos="fade-right">
+                        @if (icon != null)
+                        {
+                            <img src="@icon.Url()" class="mb-2" width="@iconWidth" />
+                        }
+                        <h4 class="m0 text-center text-lg-start bold pb-2 title">@title</h4>
+                        <p class="sub-title text-center px-lg-3">@description</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
