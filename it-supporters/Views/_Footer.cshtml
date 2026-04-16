@@ -5,205 +5,152 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
     var siteRoot = Model.Root();
-    var homeNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "home");
     var footerNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "footer");
-    
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+
     var logo = siteRoot?.Value<IPublishedContent>("logo");
     var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
-    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
-    var currentUrl = Model.Url(culture: currentCulture) ?? Model.Url();
-    var homeUrl = homeNode?.Url(culture: currentCulture) ?? siteRoot?.Url(culture: currentCulture) ?? "/";
-    
-    var aboutText = footerNode?.Value<string>("aboutText") ?? string.Empty;
-    var copyrightText = footerNode?.Value<string>("copyrightText") ?? string.Empty;
+    var homeUrl = siteRoot?.Children().FirstOrDefault(x => x.ContentType.Alias == "home")?.Url(culture: currentCulture) ?? "Home";
+
+    var contactImage = footerNode?.Value<IPublishedContent>("contactImage");
+    var contactImageUrl = contactImage?.Url() ?? "/images/sysImage/contact.png";
+
+    var aboutText = footerNode?.Value<string>("aboutText") ?? "IT-Supporters accelerates the business growth of SMBs and large enterprises through the adoption of Digital Transformation. Shop Cloud & Cybersecurity Solutions and related Services tailored for your business.";
     var solutionsTitle = footerNode?.Value<string>("solutionsTitle") ?? "Solutions & Services";
     var companyTitle = footerNode?.Value<string>("companyTitle") ?? "Company";
     var followUsTitle = footerNode?.Value<string>("followUsTitle") ?? "Follow Us";
-    
-    var socialLinks = footerNode?.Value<BlockListModel>("socialLinks");
-    var solutionsMenu = footerNode?.Value<BlockListModel>("solutionsMenu");
-    var companyMenu = footerNode?.Value<BlockListModel>("companyMenu");
-    var contactImage = footerNode?.Value<IPublishedContent>("contactImage");
-    var contactImageUrl = contactImage?.Url();
+    var copyrightText = footerNode?.Value<string>("copyrightText") ?? "© 2026 IT-Supporters | All Rights Reserved.";
 
-    string NormalizePath(string? url)
+    var solutionsMenu = footerNode?.Value<BlockListModel>("solutionsMenu")?.ToList() ?? [];
+    var companyMenu = footerNode?.Value<BlockListModel>("companyMenu")?.ToList() ?? [];
+    var socialLinks = footerNode?.Value<BlockListModel>("socialLinks")?.ToList() ?? [];
+
+    (string title, string url) MenuItem(List<BlockListItem> list, int index, string fallbackTitle, string fallbackUrl)
     {
-        if (string.IsNullOrWhiteSpace(url)) return "/";
-        var path = url;
-
-        if (Uri.TryCreate(url, UriKind.Absolute, out var abs))
-        {
-            path = abs.PathAndQuery;
-        }
-
-        var q = path.IndexOf('?');
-        if (q >= 0) path = path[..q];
-        if (!path.StartsWith('/')) path = "/" + path;
-        if (path.Length > 1) path = path.TrimEnd('/');
-        return path.ToLowerInvariant();
+        var item = list.ElementAtOrDefault(index)?.Content;
+        var title = item?.Value<string>("title") ?? fallbackTitle;
+        var link = item?.Value<IList<Link>>("link")?.FirstOrDefault();
+        var url = link?.Url ?? fallbackUrl;
+        return (title, url);
     }
 
-    bool IsActiveLink(string? candidateUrl)
+    (string platform, string url, string target, string iconUrl) SocialItem(List<BlockListItem> list, int index, string fallbackPlatform, string fallbackUrl, string fallbackIcon)
     {
-        var currentPath = NormalizePath(currentUrl);
-        var candidatePath = NormalizePath(candidateUrl);
-
-        if (candidatePath == "/") return currentPath == "/";
-        return currentPath == candidatePath || currentPath.StartsWith(candidatePath + "/", StringComparison.OrdinalIgnoreCase);
+        var item = list.ElementAtOrDefault(index)?.Content;
+        var platform = item?.Value<string>("platform") ?? fallbackPlatform;
+        var link = item?.Value<IList<Link>>("link")?.FirstOrDefault();
+        var icon = item?.Value<IPublishedContent>("icon");
+        return (platform, link?.Url ?? fallbackUrl, link?.Target ?? "_blank", icon?.Url() ?? fallbackIcon);
     }
+
+    var sol0 = MenuItem(solutionsMenu, 0, "Cloud Solutions", "CloudSolutions");
+    var sol1 = MenuItem(solutionsMenu, 1, "Email & Productivity", "EmailAndProductivity");
+    var sol2 = MenuItem(solutionsMenu, 2, "Business Applications", "BusinessApplications");
+    var sol3 = MenuItem(solutionsMenu, 3, "Cloud Infrastructure", "CloudInfrastructure");
+    var sol4 = MenuItem(solutionsMenu, 4, "Cybersecurity", "Cybersecurity");
+    var sol5 = MenuItem(solutionsMenu, 5, "Professional Services", "professionalServices");
+
+    var comp0 = MenuItem(companyMenu, 0, "Contact Us", "ContactUs");
+    var comp1 = MenuItem(companyMenu, 1, "About us", "AboutUs");
+    var comp2 = MenuItem(companyMenu, 2, "Partners", "Home#ourPartnersSection");
+    var comp3 = MenuItem(companyMenu, 3, "Testimonials", "Testimonials");
+    var comp4 = MenuItem(companyMenu, 4, "Careers", "Careers");
+
+    var soc0 = SocialItem(socialLinks, 0, "Facebook", "https://www.facebook.com/profile.php?id=100090005437041", "/images/sysImage/facebook.png");
+    var soc1 = SocialItem(socialLinks, 1, "LinkedIn", "https://www.linkedin.com/company/it-supporters/?viewAsMember=true", "/images/sysImage/LinkedIn.png");
+    var soc2 = SocialItem(socialLinks, 2, "Twitter", "#", "/images/sysImage/twitter.png");
+    var soc3 = SocialItem(socialLinks, 3, "Instagram", "https://www.instagram.com/itsupportersmea/", "/images/sysImage/Instagram.png");
 }
 <div class="footer-style-four theme-basic-footer">
-    @if (!string.IsNullOrWhiteSpace(contactImageUrl))
-    {
-        <img src="@contactImageUrl" alt="" class="footerImg hidden-sm" />
-    }
-    <div class="mb-20 px-3 justify-content-between hidden-flex-sm">
-        <div class="col-lg-4 footer-intro">
-            <div class="logo">
-                <a href="@homeUrl">
-                    <img src="@logoUrl" alt="" class="its-footer" width="200" />
-                </a>
-            </div>
+
+    <img src="@contactImageUrl" class="footerImg hidden-sm" alt="">
+
+
+    <div class=" mb-20  px-3 justify-content-between hidden-flex-sm">
+        <div class="col-lg-4 footer-intro ">
+            <div class="logo"><a href="@homeUrl"><img class="its-footer" src="@logoUrl" alt="" width="200"></a></div>
+
         </div>
         <div class="col-lg-8 d-flex flex-wrap ps-lg-5 dev-50">
-            <div class="col-lg-4 col-sm-6 pe-sm-1 mt-3">
+            <div class="col-lg-4 col-sm-6 pe-sm-1  mt-3">
                 <h5 class="footer-title">@solutionsTitle</h5>
                 <ul class="footer-nav-link style-none">
-                    @if (solutionsMenu != null)
-                    {
-                        foreach (var item in solutionsMenu)
-                        {
-                            var title = item.Content.Value<string>("title");
-                            var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                            if (link != null)
-                            {
-                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
-                            }
-                        }
-                    }
+                    <li><a id="cloudFooter" href="@sol0.url">@sol0.title</a></li>
+                    <li><a id="emailFooter" href="@sol1.url">@sol1.title</a></li>
+                    <li><a id="solutionFooter" href="@sol2.url">@sol2.title</a></li>
+                    <li><a id="infraFooter" href="@sol3.url">@sol3.title</a></li>
+                    <li><a id="cyberFooter" href="@sol4.url">@sol4.title</a></li>
+                    <li><a id="professionalFooter" href="@sol5.url">@sol5.title</a></li>
                 </ul>
             </div>
             <div class="col-lg-4 ps-lg-4 col-sm-6 pe-sm-1 mt-3">
                 <h5 class="footer-title">@companyTitle</h5>
                 <ul class="footer-nav-link style-none">
-                    @if (companyMenu != null)
-                    {
-                        foreach (var item in companyMenu)
-                        {
-                            var title = item.Content.Value<string>("title");
-                            var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                            if (link != null)
-                            {
-                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
-                            }
-                        }
-                    }
+                    <li><a id="contactFooter" href="@comp0.url">@comp0.title</a></li>
+                    <li><a id="aboutUsFooter" href="@comp1.url">@comp1.title</a></li>
+                    <li><a href="@comp2.url">@comp2.title</a></li>
+                    <li><a id="testiFooter" href="@comp3.url">@comp3.title</a></li>
+                    <li><a id="careerFooter" href="@comp4.url">@comp4.title</a></li>
                 </ul>
             </div>
-            <div class="col-lg-4 col-sm-6 pe-sm-1 mt-3">
+            <div class="col-lg-4 col-sm-6 pe-sm-1 mt-3  ">
                 <h5 class="footer-title">@followUsTitle</h5>
-                <ul class="footer-nav-link style-none">
-                    @if (socialLinks != null)
-                    {
-                        foreach (var item in socialLinks)
-                        {
-                            var platform = item.Content.Value<string>("platform");
-                            var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                            var icon = item.Content.Value<IPublishedContent>("icon");
-                            if (link != null)
-                            {
-                                <li>
-                                    <a href="@link.Url" target="@(link.Target ?? "_blank")" rel="noopener noreferrer" class="d-flex align-items-center">
-                                        @if (icon != null)
-                                        {
-                                            <div><img src="@icon.Url()" width="20px" alt="@platform" /></div>
-                                        }
-                                        <p class="ms-2">@platform</p>
-                                    </a>
-                                </li>
-                            }
-                        }
-                    }
+                <ul class="footer-nav-link style-none ">
+                    <li><a class="d-flex align-items-center" href="@soc0.url" target="@soc0.target" rel="noopener noreferrer"><div><img src="@soc0.iconUrl" width="20px" /></div><p class="ms-2">@soc0.platform</p></a></li>
+                    <li><a class="d-flex align-items-center" href="@soc1.url" target="@soc1.target" rel="noopener noreferrer"><div><img src="@soc1.iconUrl" width="20px" /></div>  <p class="ms-2">@soc1.platform</p></a></li>
+                    <li class="d-flex align-items-center"> <img src="@soc2.iconUrl" width="20px" /><p class="ms-2">@soc2.platform</p></li>
+                    <li><a class="d-flex align-items-center" target="@soc3.target" href="@soc3.url" rel="noopener noreferrer"> <div><img src="@soc3.iconUrl" width="20px" /></div>  <p class="ms-2">@soc3.platform</p></a> </li>
                 </ul>
             </div>
         </div>
         <div class="row mt-4 visible-sm">
-            @if (!string.IsNullOrWhiteSpace(contactImageUrl))
-            {
-                <img src="@contactImageUrl" alt="" class="footerImg" />
-            }
+            <img src="@contactImageUrl" class="footerImg " alt="">
         </div>
     </div>
-    <nav class="navbar ms-auto px-sm-2 visible-sm mt-60">
+    <nav class="navbar ms-auto px-sm-2 visible-sm  mt-60">
         <ul class="navbar-nav d-flex">
-            <li class="col-sm-12 d-block d-lg-none">
-                <div class="logo">
-                    <a href="@homeUrl">
-                        <img src="@logoUrl" alt="" width="130" />
-                    </a>
-                </div>
-            </li>
+            <li class="col-sm-12 d-block d-lg-none"><div class="logo"><a href="@homeUrl"><img src="@logoUrl" alt="" width="130"></a></div></li>
+
             <li class="footer-parag">
                 @aboutText
             </li>
             <li class="col-sm-6 nav-item dropdown">
                 <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">@solutionsTitle</a>
                 <ul class="dropdown-menu company-sec">
-                    @if (solutionsMenu != null)
-                    {
-                        foreach (var item in solutionsMenu)
-                        {
-                            var title = item.Content.Value<string>("title");
-                            var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                            if (link != null)
-                            {
-                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
-                            }
-                        }
-                    }
+                    <li><a id="cloudFooter" href="@sol0.url">@sol0.title</a></li>
+                    <li><a id="emailFooter" href="@sol1.url">@sol1.title</a></li>
+                    <li><a id="solutionFooter" href="@sol2.url">@sol2.title</a></li>
+                    <li><a id="infraFooter" href="@sol3.url">@sol3.title</a></li>
+                    <li><a id="cyberFooter" href="@sol4.url">@sol4.title</a></li>
+                    <li><a id="professionalFooter" href="@sol5.url">@sol5.title</a></li>
                 </ul>
             </li>
             <li class="col-sm-6 nav-item dropdown">
                 <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">@companyTitle</a>
                 <ul class="dropdown-menu company-sec">
-                    @if (companyMenu != null)
-                    {
-                        foreach (var item in companyMenu)
-                        {
-                            var title = item.Content.Value<string>("title");
-                            var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                            if (link != null)
-                            {
-                                <li><a class="@(IsActiveLink(link.Url) ? "active" : "")" href="@link.Url">@(string.IsNullOrEmpty(title) ? link.Name : title)</a></li>
-                            }
-                        }
-                    }
+                    <li><a id="contactFooter" href="@comp0.url">@comp0.title</a></li>
+                    <li><a id="aboutUsFooter" href="@comp1.url">@comp1.title</a></li>
+                    <li><a href="@comp2.url">@comp2.title</a></li>
+                    <li><a id="testiFooter" href="@comp3.url">@comp3.title</a></li>
+                    <li><a id="careerFooter" href="@comp4.url">@comp4.title</a></li>
                 </ul>
             </li>
         </ul>
-        <div class="my-3 d-flex">
+
+
+        <div class=" my-3  d-flex">
             <h5 class="footer-title col-sm-6 w-50">@followUsTitle</h5>
-            <div class="footer-nav-link d-flex w-50">
-                @if (socialLinks != null)
-                {
-                    foreach (var item in socialLinks)
-                    {
-                        var link = item.Content.Value<IList<Link>>("link")?.FirstOrDefault();
-                        var icon = item.Content.Value<IPublishedContent>("icon");
-                        if (link != null && icon != null)
-                        {
-                            <a href="@link.Url" target="@(link.Target ?? "_blank")" rel="noopener noreferrer" class="col-sm-3 w-25">
-                                <img src="@icon.Url()" width="25px" alt="" />
-                            </a>
-                        }
-                    }
-                }
+            <div class="footer-nav-link  d-flex w-50">
+                <a class="col-sm-3 w-25" target="@soc0.target" href="@soc0.url" rel="noopener noreferrer"><img src="@soc0.iconUrl" width="25px" /></a>
+                <a class="col-sm-3 w-25" target="@soc1.target" href="@soc1.url" rel="noopener noreferrer"><img src="@soc1.iconUrl" width="25px" /></a>
+                <a class="col-sm-3 w-25" href="@soc2.url"><img src="@soc2.iconUrl" width="25px" /></a>
+                <a class="col-sm-3 w-25" target="@soc3.target" href="@soc3.url" rel="noopener noreferrer"><img src="@soc3.iconUrl" width="25px" /></a>
             </div>
         </div>
     </nav>
     <div class="bottom-footer">
-        <div class="justify-content-center">
-            <p class="copyright text-center order-lg-0 pb-15">© @DateTime.UtcNow.Year @copyrightText</p>
+        <div class=" justify-content-center">
+            <p class="copyright text-center order-lg-0 pb-15">@copyrightText</p>
         </div>
     </div>
 </div>
