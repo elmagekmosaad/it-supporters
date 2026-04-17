@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
@@ -36,8 +36,8 @@
     <div class="row px-sm-2 justify-content-evenly">
         <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100 " data-aos="fade-right">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/professional1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/professional2.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-5  mt-responsive" data-aos="fade-left">
@@ -46,8 +46,8 @@
             <div class="line-transpare-big-thin45"></div>
             <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
 
-                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/professional1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/professional2.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+                <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
             </div>
             <p class="m0 text-lg-start subTitle-first">
@@ -74,7 +74,7 @@
             <div class="row justify-content-around mt-lg-1">
 
                 <div class="@(service0?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30")" data-aos="fade-left" id="@(service0?.Value<string>("sectionId") ?? "Consultancy")">
-                    <img src="@(service0?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/consultancy.jpg")" class="servicesImgs radius-5" id="@(service0?.Value<string>("imageId") ?? "Consultancy-mob")" />
+                    <img src="@(service0?.Value<IPublishedContent>("image")?.Url())" class="servicesImgs radius-5" id="@(service0?.Value<string>("imageId") ?? "Consultancy-mob")" />
                     <div class=" px-3">
                         <h4 class=" text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service0?.Value<string>("title") ?? "Consultancy & SLA")</h4>
                         <p class=" text-lg-start  sub-title mt-lg-1   pe-lg-2">
@@ -85,7 +85,7 @@
 
                 </div>
                 <div class="@(service1?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 mt-lg-4 md-pt-30")" data-aos="fade-left" id="@(service1?.Value<string>("sectionId") ?? "Migration")">
-                    <img src="@(service1?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/cloud.png")" class="servicesImgs radius-5" id="@(service1?.Value<string>("imageId") ?? "Migration-mob")" />
+                    <img src="@(service1?.Value<IPublishedContent>("image")?.Url())" class="servicesImgs radius-5" id="@(service1?.Value<string>("imageId") ?? "Migration-mob")" />
                     <div class=" px-3">
                         <h4 class="  text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service1?.Value<string>("title") ?? "Cloud Migration & Integration")</h4>
                         <p class="  text-lg-start  sub-title  mt-lg-1   pe-lg-1">
@@ -100,7 +100,7 @@
             <div class="row justify-content-around mt-lg-1">
 
                 <div class="@(service2?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30")" data-aos="fade-left" id="@(service2?.Value<string>("sectionId") ?? "CybersecurityServices")">
-                    <img src="@(service2?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/cuber.jpg")" class="servicesImgs radius-5" id="@(service2?.Value<string>("imageId") ?? "CybersecurityServices-mob")" />
+                    <img src="@(service2?.Value<IPublishedContent>("image")?.Url())" class="servicesImgs radius-5" id="@(service2?.Value<string>("imageId") ?? "CybersecurityServices-mob")" />
                     <div class=" px-3">
                         <h4 class="  text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service2?.Value<string>("title") ?? "Cybersecurity Services")</h4>
                         <p class="  text-lg-start  sub-title mt-lg-1    pe-lg-2">
@@ -111,7 +111,7 @@
 
                 </div>
                 <div class="@(service3?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 mt-lg-4 md-pt-30")" data-aos="fade-left" id="@(service3?.Value<string>("sectionId") ?? "Project")">
-                    <img src="@(service3?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/project.jpg")" class="servicesImgs radius-5" id="@(service3?.Value<string>("imageId") ?? "Project-mob")" />
+                    <img src="@(service3?.Value<IPublishedContent>("image")?.Url())" class="servicesImgs radius-5" id="@(service3?.Value<string>("imageId") ?? "Project-mob")" />
                     <div class=" px-3">
                         <h4 class="  text-lg-start md-pt-30 bold pb-1 mt-lg-1 mb-1 title">@(service3?.Value<string>("title") ?? "Project Planning & Deployment")</h4>
                         <p class="  text-lg-start sub-title mt-lg-1   pe-lg-3">
@@ -127,7 +127,7 @@
             <div class="row justify-content-around">
 
                 <div class="@(service4?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30  mt-lg-1")" data-aos="fade-left" id="@(service4?.Value<string>("sectionId") ?? "Support")">
-                    <img src="@(service4?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/supportAndOptimization.png")" class="servicesImgs radius-5" id="@(service4?.Value<string>("imageId") ?? "Support-mob")" />
+                    <img src="@(service4?.Value<IPublishedContent>("image")?.Url())" class="servicesImgs radius-5" id="@(service4?.Value<string>("imageId") ?? "Support-mob")" />
                     <div class=" px-3">
                         <h4 class="  text-lg-start md-pt-30 bold  pb-1 mt-lg-1 mb-1 title ">@(service4?.Value<string>("title") ?? "Support & Optimization")</h4>
 
@@ -137,7 +137,7 @@
                     </div>
                 </div>
                 <div class="@(service5?.Value<string>("columnClass") ?? "col-xl-5 col-lg-5 md-pt-30 mt-lg-4")" data-aos="fade-left" id="@(service5?.Value<string>("sectionId") ?? "Training")">
-                    <img src="@(service5?.Value<IPublishedContent>("image")?.Url() ?? "/images/sysImage/training.jpeg")" class="servicesImgs radius-5" id="@(service5?.Value<string>("imageId") ?? "Training-mob")" />
+                    <img src="@(service5?.Value<IPublishedContent>("image")?.Url())" class="servicesImgs radius-5" id="@(service5?.Value<string>("imageId") ?? "Training-mob")" />
                     <div class=" px-3">
                         <h4 class="  text-lg-start md-pt-30 bold  pb-1 mt-lg-1 mb-1 title ">@(service5?.Value<string>("title") ?? "Training & Awareness")</h4>
 
@@ -158,13 +158,13 @@
     <div class="container">
         <div class="row justify-content-end">
             <div class="col-xl-2 col-lg-2 col-md-2  line-position">
-                <img src="@(lineDarkYellowImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+                <img src="@(lineDarkYellowImage?.Url())" />
             </div>
         </div>
         <div class="row bg-yellow p-4 justify-content-center">
 
             <div class="col-xl-2 col-lg-2 col-md-2  contact-sec " data-aos="fade-right">
-                <img src="@(ctaIconImage?.Url() ?? "/images/ItImages/ohoncomment.png")" />
+                <img src="@(ctaIconImage?.Url())" />
             </div>
             <div class="col-xl-6 col-lg-6 col-sm-12 col-md-6 d-flex flex-column align-items-center">
 

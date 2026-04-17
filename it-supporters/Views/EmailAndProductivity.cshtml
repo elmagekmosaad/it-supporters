@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Cms.Core.Models.PublishedContent
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
@@ -44,8 +44,8 @@
     <div class="row px-sm-2 justify-content-evenly">
         <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/email2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/email1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-5 mt-responsive" data-aos="fade-left">
@@ -54,8 +54,8 @@
             <div class="line-transpare-big-thin46"></div>
               <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/email2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/email1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
             <p class="m0 text-lg-start subTitle-first ">
@@ -82,7 +82,7 @@
                         var text = content.Value<string>("text") ?? string.Empty;
 
                         <li class="@liClass">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                            <img src="@(dashIconImage?.Url())" width="32px" class="@iconClass" />
                             <p class="@paragraphClass">@text</p>
                         </li>
                     }
@@ -90,19 +90,19 @@
                 else
                 {
                     <li class="d-flex align-items-start ">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                        <img src="@(dashIconImage?.Url())" width="32px" class="mt-3" />
                         <p class="ms-2 mb-0">High level of professionalism in conducting business.</p>
                     </li>
                     <li class="d-flex dash">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2  pe-sm-3 pe-email-resp mb-0">Efficient collaboration & boosted productivity.</p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Enhanced security.</p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Cost savings.</p>
                     </li>
                 }
@@ -137,7 +137,7 @@
                             var text = content.Value<string>("text") ?? string.Empty;
 
                             <li class="@liClass">
-                                <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                                <img src="@(dashIconImage?.Url())" width="32px" class="@iconClass" />
                                 <p class="@paragraphClass">
                                     @text
                                 </p>
@@ -147,26 +147,26 @@
                     else
                     {
                         <li class="d-flex dash">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                            <img src="@(dashIconImage?.Url())" width="32px" class="mt-3" />
                             <p class="ms-2 mb-0">
                                 Google Workspace (formerly G-Suite)
                             </p>
                         </li>
                         <li class="d-flex align-items-center">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">
                                 Microsoft 365
                             </p>
                         </li>
                         <li class="d-flex align-items-center">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">
                                 Office 365&nbsp;
                             </p>
                         </li>
 
                         <li class="d-flex align-items-center">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">Zoho Workplace </p>
                         </li>
                     }
@@ -177,7 +177,7 @@
             </p>
         </div>
         <div class="col-xl-5 col-lg-5" data-aos="fade-left">
-            <img src="@(hostingImage?.Url() ?? "/images/sysImage/office.png")" class="whatbg radius-5">
+            <img src="@(hostingImage?.Url())" class="whatbg radius-5">
 
         </div>
     </div> <!-- /.container -->
@@ -187,13 +187,13 @@
     <div class="container">
         <div class="row justify-content-end">
             <div class="col-xl-2 col-lg-2 col-md-2 line-position">
-                <img src="@(ctaLineImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+                <img src="@(ctaLineImage?.Url())" />
             </div>
         </div>
         <div class="row bg-yellow p-4 justify-content-center">
 
             <div class="col-xl-2 col-lg-2 col-md-2 contact-sec " data-aos="fade-right">
-                <img src="@(ctaIconImage?.Url() ?? "/images/sysImage/emailIcon.png")" width="110px" />
+                <img src="@(ctaIconImage?.Url())" width="110px" />
             </div>
             <div class="col-xl-5 col-lg-5 col-md-5  d-flex flex-column align-items-center">
                 <h4 class="m0 text-center   md-pt-30 bold pb-2 title ">@ctaTitle</h4>
@@ -227,7 +227,7 @@
                         var text = content.Value<string>("text") ?? string.Empty;
 
                         <li class="@liClass">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                            <img src="@(dashIconImage?.Url())" width="32px" class="@iconClass" />
                             <p class="@paragraphClass">
                                 @text
                             </p>
@@ -237,32 +237,32 @@
                 else
                 {
                     <li class="d-flex dash">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                        <img src="@(dashIconImage?.Url())" width="32px" class="mt-3" />
                         <p class="ms-2 mb-0">
                             Get the right email solution that best suits your working environment.
                         </p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">
                             Hassle-free Migration.
 
                         </p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Expert Support.</p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Extensive Integration.</p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Enhanced Security.</p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Cost Effectiveness.</p>
                     </li>
                 }
@@ -273,7 +273,7 @@
 
         </div>
         <div class="col-xl-5 col-lg-5 mb-sm-1" data-aos="fade-left">
-            <img src="@(whyItsImage?.Url() ?? "/images/sysImage/why_it_supporters.jpg")" class="whatbg radius-5">
+            <img src="@(whyItsImage?.Url())" class="whatbg radius-5">
 
         </div>
     </div> <!-- /.container -->

@@ -201,7 +201,7 @@
 	.navbar-collapse.show {
 		transform: translateX(0);
 		box-shadow: 15px 0 25px rgba(35,35,35,0.1);
-		background-image: url("../images/sysImage/menu.png");
+		background-image: var(--mobile-menu-bg-image, none);
 		background-position-y: 67px;
 		background-repeat: no-repeat;
 	}

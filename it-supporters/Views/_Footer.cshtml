@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models
+@using Umbraco.Cms.Core.Models
 @using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Cms.Core.Models.PublishedContent
 @using Umbraco.Extensions
@@ -9,11 +9,11 @@
     var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
 
     var logo = siteRoot?.Value<IPublishedContent>("logo");
-    var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
+    var logoUrl = logo?.Url();
     var homeUrl = siteRoot?.Children().FirstOrDefault(x => x.ContentType.Alias == "home")?.Url(culture: currentCulture) ?? "Home";
 
     var contactImage = footerNode?.Value<IPublishedContent>("contactImage");
-    var contactImageUrl = contactImage?.Url() ?? "/images/sysImage/contact.png";
+    var contactImageUrl = contactImage?.Url();
 
     var aboutText = footerNode?.Value<string>("aboutText") ?? "IT-Supporters accelerates the business growth of SMBs and large enterprises through the adoption of Digital Transformation. Shop Cloud & Cybersecurity Solutions and related Services tailored for your business.";
     var solutionsTitle = footerNode?.Value<string>("solutionsTitle") ?? "Solutions & Services";
@@ -34,13 +34,13 @@
         return (title, url);
     }
 
-    (string platform, string url, string target, string iconUrl) SocialItem(List<BlockListItem> list, int index, string fallbackPlatform, string fallbackUrl, string fallbackIcon)
+    (string platform, string url, string target, string iconUrl) SocialItem(List<BlockListItem> list, int index, string fallbackPlatform, string fallbackUrl)
     {
         var item = list.ElementAtOrDefault(index)?.Content;
         var platform = item?.Value<string>("platform") ?? fallbackPlatform;
         var link = item?.Value<IList<Link>>("link")?.FirstOrDefault();
         var icon = item?.Value<IPublishedContent>("icon");
-        return (platform, link?.Url ?? fallbackUrl, link?.Target ?? "_blank", icon?.Url() ?? fallbackIcon);
+        return (platform, link?.Url ?? fallbackUrl, link?.Target ?? "_blank", icon?.Url());
     }
 
     var sol0 = MenuItem(solutionsMenu, 0, "Cloud Solutions", "CloudSolutions");
@@ -56,10 +56,10 @@
     var comp3 = MenuItem(companyMenu, 3, "Testimonials", "Testimonials");
     var comp4 = MenuItem(companyMenu, 4, "Careers", "Careers");
 
-    var soc0 = SocialItem(socialLinks, 0, "Facebook", "https://www.facebook.com/profile.php?id=100090005437041", "/images/sysImage/facebook.png");
-    var soc1 = SocialItem(socialLinks, 1, "LinkedIn", "https://www.linkedin.com/company/it-supporters/?viewAsMember=true", "/images/sysImage/LinkedIn.png");
-    var soc2 = SocialItem(socialLinks, 2, "Twitter", "#", "/images/sysImage/twitter.png");
-    var soc3 = SocialItem(socialLinks, 3, "Instagram", "https://www.instagram.com/itsupportersmea/", "/images/sysImage/Instagram.png");
+    var soc0 = SocialItem(socialLinks, 0, "Facebook", "https://www.facebook.com/profile.php?id=100090005437041");
+    var soc1 = SocialItem(socialLinks, 1, "LinkedIn", "https://www.linkedin.com/company/it-supporters/?viewAsMember=true");
+    var soc2 = SocialItem(socialLinks, 2, "Twitter", "#");
+    var soc3 = SocialItem(socialLinks, 3, "Instagram", "https://www.instagram.com/itsupportersmea/");
 }
 <div class="footer-style-four theme-basic-footer">
 

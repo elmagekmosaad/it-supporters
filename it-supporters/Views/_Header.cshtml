@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models
+@using Umbraco.Cms.Core.Models
 @using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Cms.Core.Models.PublishedContent
 @using Umbraco.Extensions
@@ -20,7 +20,7 @@
     }
 
     var logo = siteRoot?.Value<IPublishedContent>("logo");
-    var logoUrl = logo?.Url() ?? "/images/sysImage/IT-supporters-logo.png";
+    var logoUrl = logo?.Url();
     var homeUrl = homeNode?.Url(culture: currentCulture) ?? siteRoot?.Url(culture: currentCulture) ?? "/";
 
     var headerMenu = headerNode?.Value<BlockListModel>("headerMenu")?.ToList() ?? [];

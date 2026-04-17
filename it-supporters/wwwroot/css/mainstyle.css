@@ -29,7 +29,7 @@
     position: relative;
     z-index: 2;
     padding: 173px 0 145px;
-    background-image: url("../images/itimages/bannerindex.png");
+
     background-size: cover;
 }
 
@@ -106,7 +106,6 @@
 }
 
 #watermark {
-    background-image: url(../images/itimages/watermark.png);
     bottom: 5px;
     top: 58%;
     right: 3px;
@@ -212,36 +211,27 @@
 }
 
 .paragConsultancy {
-    background-image: url("../images/sysImage/consultancy1.png");
 }
 
 .paragPlanning {
-    background-image: url("../images/sysImage/plannig.png");
 }
 
 .paragMigration {
-    background-image: url("../images/sysImage/migration.png");
 }
 
 .paragCyber {
-    background-image: url("../images/sysImage/cybersecurity.png");
 }
 
 .paragTraining {
-    background-image: url("../images/sysImage/training1.png");
 }
 
 .paragSupport {
-    background-image: url("../images/sysImage/support1.png");
 }
 .paragBusiness {
-    background-image: url("../images/sysImage/business-card.png");
 }
 .paragInfra {
-    background-image: url("../images/sysImage/infra-card.png");
 }
 .paragEmail {
-    background-image: url("../images/sysImage/email-card.png");
 }
 
 a:hover {
@@ -419,12 +409,10 @@ font-size:39px!important;
 
 
 .careerTimeBg {
-    background-image: url("../images/sysImage/timeApplyBg.png");
     background-size: cover;
 }
 
 .contactDivBg {
-    background-image: url("../images/sysImage/contact3.png");
     background-size: cover;
 }
 

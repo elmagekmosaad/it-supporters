@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models
+@using Umbraco.Cms.Core.Models
 @using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Cms.Core.Models.PublishedContent
 @using Umbraco.Extensions
@@ -16,6 +16,7 @@
     var heroIllustrationImage = dataNode?.Value<IPublishedContent>("heroIllustrationImage") ?? Model.Value<IPublishedContent>("heroIllustrationImage");
 
     var formTitle = dataNode?.Value<string>("formTitle") ?? Model.Value<string>("formTitle") ?? "Let’s connect";
+    var formSectionBackgroundImage = dataNode?.Value<IPublishedContent>("formSectionBackgroundImage") ?? Model.Value<IPublishedContent>("formSectionBackgroundImage");
     var formImage = dataNode?.Value<IPublishedContent>("formImage") ?? Model.Value<IPublishedContent>("formImage");
     var submitButtonText = dataNode?.Value<string>("submitButtonText") ?? Model.Value<string>("submitButtonText") ?? "Submit";
     var messagePlaceholder = dataNode?.Value<string>("messagePlaceholder") ?? Model.Value<string>("messagePlaceholder") ?? "To better assist you, please describe how we can help.";
@@ -88,8 +89,8 @@
     <div class="row  px-sm-2 justify-content-evenly ">
         <div class="col-xl-5 col-lg-5 position-relative  hidden-sm mt-60">
 
-            <img src="@(heroBackgroundImage?.Url() ?? "/images/sysImage/contact2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroIllustrationImage?.Url() ?? "/images/sysImage/contact1.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+            <img src="@(heroBackgroundImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroIllustrationImage?.Url())" class="whoImgBottom  radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-5  mt-lg-5" data-aos="fade-left">
@@ -99,8 +100,8 @@
             <div class="line-transpare-big-thin42"></div>
             <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
 
-                <img src="@(heroBackgroundImage?.Url() ?? "/images/sysImage/contact2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-                <img src="@(heroIllustrationImage?.Url() ?? "/images/sysImage/contact1.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+                <img src="@(heroBackgroundImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroIllustrationImage?.Url())" class="whoImgBottom  radius-5" data-aos="fade-up" />
 
             </div>
             <p class="m0  text-lg-start  subTitle-first">
@@ -118,14 +119,14 @@
     <div class="row justify-content-end p-0 ">
         <div class="col-xl-3 col-lg-3"></div>
         <div class="col-xl-6 col-lg-6 d-flex contactImg justify-content-end p-0" data-aos="fade-right">
-            <img src="@(formImage?.Url() ?? "/images/sysImage/contImg.png")">
+            <img src="@(formImage?.Url())">
         </div>
     </div>
 
 
 </div>
 
-<div class="fancy-feature-nineteen position-relative  pt-30 pb-60  contactDivBg" id="contactUs-sec">
+<div class="fancy-feature-nineteen position-relative  pt-30 pb-60  contactDivBg" id="contactUs-sec" style="@(formSectionBackgroundImage != null ? $"background-image:url('{formSectionBackgroundImage.Url()}')" : string.Empty)">
     <div class="container" >
 
         <div class="row justify-content-center mt-lg-1">

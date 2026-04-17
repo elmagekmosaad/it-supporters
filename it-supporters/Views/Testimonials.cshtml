@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
@@ -37,8 +37,8 @@
     <div class="row px-sm-2 justify-content-evenly ">
         <div class="col-xl-5 col-lg-5 position-relative  hidden-sm mt-100 ">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/OurCustomers2.png")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/OurCustomers1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-6 mt-responsive" data-aos="fade-left">
@@ -47,8 +47,8 @@
             <div class="line-transpare-big-thin33"></div>
             <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
 
-                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/OurCustomers2.png")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/OurCustomers1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+                <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
             </div>
             <p class="m0  text-lg-start md-pt-10 subTitle-first">
@@ -62,7 +62,7 @@
         <div class="col-xl-12 col-lg-12  digital-position mt-lg-1">
 
             <div class="col-xl-6 col-lg-6 offset-md-6 mt-lg-2">
-                <img src="@(feedbackImage?.Url() ?? "/images/sysImage/feedback.png")" class="m-feedback" />
+                <img src="@(feedbackImage?.Url())" class="m-feedback" />
             </div>
         </div>
     </div>
@@ -77,11 +77,11 @@
             <div class="col-md-12 offset-lg-1">
                 <div class="row justify-content-center mt-lg-3">
                     <div class="col-xl-6 col-lg-6 mt-sm-2" data-aos="fade-right">
-                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <img src="@(komaUpImage?.Url())" class="komaImgUp" />
                         <p class="sub-title ">
                             @(t0?.Value<string>("quote") ?? "I am thrilled to share my experience with IT-Supporters that has been providing exceptional services to my business. Their proactive approach & expertise in troubleshooting and resolving technical issues has been invaluable to our business operations. What sets its team apart is their commitment to customer service. They are always available to answer questions, provide guidance, and offer solutions tailored to our specific needs.")
 
-                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                            <img src="@(komaDownImage?.Url())" class="komaImgDown" />
                         </p>
                         <div class="row mt-30">
                             <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">
@@ -94,7 +94,7 @@
                         </div>
                     </div>
                     <div class="col-xl-5 col-lg-5 d-flex justify-content-center order-first order-md-2" data-aos="fade-right">
-                        <img src="@(t0?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/Edcs.png")" class="@(t0?.Value<string>("logoClass") ?? "edcsImg ")" />
+                        <img src="@(t0?.Value<IPublishedContent>("logoImage")?.Url())" class="@(t0?.Value<string>("logoClass") ?? "edcsImg ")" />
                     </div>
 
                 </div>
@@ -102,13 +102,13 @@
 
                 <div class="row justify-content-start  mt-sm-2 mt-lg-4">
                     <div class="col-xl-4 col-lg-4 d-flex justify-content-center" data-aos="fade-left">
-                        <img src="@(t1?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/hotel.png")" class="@(t1?.Value<string>("logoClass") ?? "corImg")" />
+                        <img src="@(t1?.Value<IPublishedContent>("logoImage")?.Url())" class="@(t1?.Value<string>("logoClass") ?? "corImg")" />
                     </div>
                     <div class="col-xl-6 col-lg-6 mt-sm-2" data-aos="fade-left">
-                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <img src="@(komaUpImage?.Url())" class="komaImgUp" />
                         <p class="sub-title ">
                             @(t1?.Value<string>("quote") ?? "Pleased to share my business experience with IT-Supporters. Their team displayed an unparalleled commitment to safeguarding our digital assets, They carefully analyzed our existing infrastructure, identified vulnerabilities, and developed a comprehensive security strategy tailored to our specific needs. Their support team is not only highly knowledgeable but also incredibly responsive. I highly recommend their services to any business seeking top-tier cybersecurity services.")
-                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                            <img src="@(komaDownImage?.Url())" class="komaImgDown" />
                         </p>
                         <div class="row mt-30">
                             <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">
@@ -125,10 +125,10 @@
 
                 <div class="row justify-content-center  mt-sm-2 mt-lg-4">
                     <div class="col-xl-6 col-lg-6 mt-sm-2" data-aos="fade-right">
-                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <img src="@(komaUpImage?.Url())" class="komaImgUp" />
                         <p class="sub-title ">
                             @(t2?.Value<string>("quote") ?? "Very excited to share our experience with IT Supporters, a true business partner in revolutionizing our operations and fortifying our digital environment. Their consultative approach underscores their unwavering dedication to help us get the most out of our technological investment. Their team truly demonstrates a unique combination of technical expertise and outstanding customer service.")
-                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                            <img src="@(komaDownImage?.Url())" class="komaImgDown" />
                         </p>
                         <div class="row mt-30">
                             <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">
@@ -141,7 +141,7 @@
                         </div>
                     </div>
                     <div class="col-xl-5 col-lg-5 d-flex justify-content-center order-first order-md-2" data-aos="fade-right">
-                        <img src="@(t2?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/amc.png")" class="@(t2?.Value<string>("logoClass") ?? "edcsImg")" />
+                        <img src="@(t2?.Value<IPublishedContent>("logoImage")?.Url())" class="@(t2?.Value<string>("logoClass") ?? "edcsImg")" />
                     </div>
 
                 </div>
@@ -150,13 +150,13 @@
 
                 <div class="row justify-content-start  mt-sm-2 mt-lg-4">
                     <div class="col-xl-4 col-lg-4 d-flex justify-content-center" data-aos="fade-left">
-                        <img src="@(t3?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/liptis.png")" class="@(t3?.Value<string>("logoClass") ?? "lipImg")" />
+                        <img src="@(t3?.Value<IPublishedContent>("logoImage")?.Url())" class="@(t3?.Value<string>("logoClass") ?? "lipImg")" />
                     </div>
                     <div class="col-xl-6 col-lg-6 mt-sm-3" data-aos="fade-left">
-                        <img src="@(komaUpImage?.Url() ?? "/images/sysImage/komaUpYellow.png")" class="komaImgUp" />
+                        <img src="@(komaUpImage?.Url())" class="komaImgUp" />
                         <p class="sub-title ">
                             @(t3?.Value<string>("quote") ?? "The staff is friendly, helpful and knowledgeable and make things easy for us, issues are going to get fixed in a timely matter, the dealing with staff through professional and polite way.")
-                            <img src="@(komaDownImage?.Url() ?? "/images/sysImage/komaDownYellow.png")" class="komaImgDown" />
+                            <img src="@(komaDownImage?.Url())" class="komaImgDown" />
                         </p>
                         <div class="row mt-30">
                             <div class="col-xxl-12 col-xl-12 col-lg-12 title cont-font bold  text-black ">

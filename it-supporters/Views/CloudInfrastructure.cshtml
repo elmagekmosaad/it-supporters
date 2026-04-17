@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
@@ -43,8 +43,8 @@
     <div class="row  px-sm-2 justify-content-evenly">
         <div class="col-xl-5 col-lg-5 position-relative hidden-sm  mt-100 ">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/cloudInf1.png")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/cloudInf2.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-5 mt-responsive" data-aos="fade-left">
@@ -53,8 +53,8 @@
             <div class="line-transpare-big-thin48"></div>
              <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/cloudInf1.png")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/cloudInf2.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
             <p class="m0  text-lg-start  subTitle-first">
@@ -81,7 +81,7 @@
                         var text = content.Value<string>("text") ?? string.Empty;
 
                         <li class="@liClass">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                            <img src="@(dashIconImage?.Url())" width="32px" class="@iconClass" />
                             <p class="@paragraphClass">@text</p>
                         </li>
                     }
@@ -89,21 +89,21 @@
                 else
                 {
                     <li class="d-flex dash">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                        <img src="@(dashIconImage?.Url())" width="32px" class="mt-3" />
                         <p class="ms-2 mb-0">On-demand scalability & flexibility.</p>
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Enhanced security. </p>
 
                     </li>
                     <li class="d-flex align-items-center">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Cost savings.</p>
                     </li>
 
                     <li class="d-flex dash">
-                        <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                        <img src="@(dashIconImage?.Url())" width="32px" />
                         <p class="ms-2 mb-0">Support for data recovery & business continuity.</p>
                     </li>
                 }
@@ -144,7 +144,7 @@
                             var text = content.Value<string>("text") ?? string.Empty;
 
                             <li class="@liClass">
-                                <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                                <img src="@(dashIconImage?.Url())" width="32px" class="@iconClass" />
                                 <p class="@paragraphClass">@text</p>
                             </li>
                         }
@@ -152,11 +152,11 @@
                     else
                     {
                         <li class="d-flex dash ">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                            <img src="@(dashIconImage?.Url())" width="32px" class="mt-3" />
                             <p class="ms-2 mb-0">Save on equipment and protect your confidential information from hacking and stealing.</p>
                         </li>
                         <li class="d-flex dash ">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">
                                 Get the freedom you deserve to build,
                                 manage and deploy applications on a global network using your favorite tools and frameworks.
@@ -172,7 +172,7 @@
 
         </div>
         <div class="col-xl-5 col-lg-5 col-sm-12  " data-aos="fade-right">
-            <img src="@(azureImage?.Url() ?? "/images/sysImage/azure.png")" class="cloudInfra zohoImg radius-5">
+            <img src="@(azureImage?.Url())" class="cloudInfra zohoImg radius-5">
 
         </div>
 
@@ -184,13 +184,13 @@
     <div class="container">
         <div class="row justify-content-end">
             <div class="col-xl-2 col-lg-2 col-md-2 line-position">
-                <img src="@(ctaLineImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+                <img src="@(ctaLineImage?.Url())" />
             </div>
         </div>
         <div class="row bg-yellow p-4 justify-content-center">
 
             <div class="col-xl-2 col-lg-2 col-md-2  contact-sec " data-aos="fade-right">
-                <img src="@(ctaIconImage?.Url() ?? "/images/sysImage/cloudIcon.png")" width="80%"/>
+                <img src="@(ctaIconImage?.Url())" width="80%"/>
             </div>
             <div class="col-xl-6 col-lg-6 col-md-6  d-flex flex-column align-items-center">
                 <h4 class="m0 text-center md-pt-30 bold pb-2 title ">
@@ -232,7 +232,7 @@
                             var text = content.Value<string>("text") ?? string.Empty;
 
                             <li class="@liClass">
-                                <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="@iconClass" />
+                                <img src="@(dashIconImage?.Url())" width="32px" class="@iconClass" />
                                 <p class="@paragraphClass">@text</p>
                             </li>
                         }
@@ -240,31 +240,31 @@
                     else
                     {
                         <li class="d-flex align-items-start">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" class="mt-3" />
+                            <img src="@(dashIconImage?.Url())" width="32px" class="mt-3" />
                             <p class="ms-2 mb-0">
                                 24/7 cloud support.
                             </p>
                         </li>
                         <li class="d-flex dash">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">
                                 A worldwide network of Microsoft data centers in 60+ regions around the globe.
                             </p>
                         </li>
                         <li class="d-flex align-items-center">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">Access to 200 Azure products.</p>
                         </li>
                         <li class="d-flex dash">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">Infrastructure as a Service cloud servers for storage and backup.</p>
                         </li>
                         <li class="d-flex align-items-center">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">Precise pay-as-you-go pricing.</p>
                         </li>
                         <li class="d-flex align-items-center">
-                            <img src="@(dashIconImage?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                            <img src="@(dashIconImage?.Url())" width="32px" />
                             <p class="ms-2 mb-0">Enhanced security.</p>
                         </li>
                     }
@@ -274,7 +274,7 @@
 
         </div>
         <div class="col-xl-5 col-lg-5 mb-sm-1" data-aos="fade-left">
-            <img src="@(whyItsImage?.Url() ?? "/images/sysImage/why_it_supporters.jpg")" class="whatbg radius-5">
+            <img src="@(whyItsImage?.Url())" class="whatbg radius-5">
 
         </div>
     </div> <!-- /.container -->

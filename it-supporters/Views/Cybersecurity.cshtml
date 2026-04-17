@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
@@ -85,8 +85,8 @@
     <div class="row px-sm-2 justify-content-evenly">
         <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100 ">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/Cybersecurity1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/Cybersecurity2.jpeg")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-5 pe-sm-2 mt-responsive" data-aos="fade-left">
@@ -95,8 +95,8 @@
             <div class="line-transpare-big-thin44"></div>
             <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50 ">
 
-                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/Cybersecurity1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/Cybersecurity2.jpeg")" class="whoImgBottom radius-5" data-aos="fade-up" />
+                <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
             </div>
             <p class="m0  text-lg-start  subTitle-first">
@@ -109,19 +109,19 @@
             <ul class=" sub-title list-unstyled lineHieght-1 mt-20 ProfUl ">
 
                 <li class="@(feature0?.Value<string>("itemClass") ?? "d-flex dash")">
-                    <img src="@(feature0?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature0?.Value<string>("iconWidth") ?? "32px")" class="@(feature0?.Value<string>("iconClass") ?? "mt-3")" />
+                    <img src="@(feature0?.Value<IPublishedContent>("icon")?.Url())" width="@(feature0?.Value<string>("iconWidth") ?? "32px")" class="@(feature0?.Value<string>("iconClass") ?? "mt-3")" />
                     <p class="@(feature0?.Value<string>("paragraphClass") ?? "ms-2 mb-0 pe-sm-5 ")">@(feature0?.Value<string>("text") ?? "Enhance the confidentiality of your organization’s sensitive data.")</p>
                 </li>
                 <li class="@(feature1?.Value<string>("itemClass") ?? "d-flex dash")">
-                    <img src="@(feature1?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature1?.Value<string>("iconWidth") ?? "32px")" />
+                    <img src="@(feature1?.Value<IPublishedContent>("icon")?.Url())" width="@(feature1?.Value<string>("iconWidth") ?? "32px")" />
                     <p class="@(feature1?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(feature1?.Value<string>("text") ?? "Secure devices across your workforce.")</p>
                 </li>
                 <li class="@(feature2?.Value<string>("itemClass") ?? "d-flex dash")">
-                    <img src="@(feature2?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature2?.Value<string>("iconWidth") ?? "32px")" />
+                    <img src="@(feature2?.Value<IPublishedContent>("icon")?.Url())" width="@(feature2?.Value<string>("iconWidth") ?? "32px")" />
                     <p class="@(feature2?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(feature2?.Value<string>("text") ?? "Identify threats and prevent breaches.")</p>
                 </li>
                 <li class="@(feature3?.Value<string>("itemClass") ?? "d-flex dash")">
-                    <img src="@(feature3?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(feature3?.Value<string>("iconWidth") ?? "32px")" />
+                    <img src="@(feature3?.Value<IPublishedContent>("icon")?.Url())" width="@(feature3?.Value<string>("iconWidth") ?? "32px")" />
                     <p class="@(feature3?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(feature3?.Value<string>("text") ?? "Navigate complex risks to your systems.")</p>
                 </li>
 
@@ -131,7 +131,7 @@
         <div class="col-xl-12 col-lg-12 digital-position">
 
             <div class="col-xl-6 col-lg-6  offset-md-6 ">
-                <img src="@(protectionImage?.Url() ?? "/images/sysImage/protection.png")" class="protImg" />
+                <img src="@(protectionImage?.Url())" class="protImg" />
             </div>
         </div>
     </div>
@@ -143,13 +143,13 @@
     <div class="container">
         <div class="row justify-content-end">
             <div class="col-xl-2 col-lg-2 col-md-2 line-position">
-                <img src="@(lineDarkYellowImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+                <img src="@(lineDarkYellowImage?.Url())" />
             </div>
         </div>
         <div class="row bg-yellow p-4 justify-content-center">
 
             <div class="col-xl-2 col-lg-2 col-md-2 d-lg-flex flex-column align-items-end  contact-sec" data-aos="fade-right">
-                <img src="@(ctaIconImage?.Url() ?? "/images/sysImage/protectIcon.png")" width="65%" />
+                <img src="@(ctaIconImage?.Url())" width="65%" />
             </div>
             <div class="col-xl-6 col-lg-6 col-sm-12 col-md-6 d-flex flex-column align-items-center">
                 <h4 class="m0 text-center  md-pt-30 bold pb-2 title ">@ctaTitleLine1</h4>
@@ -228,7 +228,7 @@
                     <h4 class="m0 text-lg-start bold pb-2 title title-font">@cyberServicesTitle</h4>
                     <div class="line-transpare-big-thin15"></div>
                     <div class="col-xxl-6 col-xl-5 col-lg-5 col-sm-12 visible-sm mb-2" data-aos="fade-right">
-                        <img src="@(cyberServicesImage?.Url() ?? "/images/sysImage/SecurityServices.png")" class="whatbg  radius-5">
+                        <img src="@(cyberServicesImage?.Url())" class="whatbg  radius-5">
 
                     </div>
                     <p>
@@ -240,20 +240,20 @@
                     <ul class=" sub-title list-unstyled mt-2 lineHieght-2 ProfUl">
 
                         <li class="@(service0?.Value<string>("itemClass") ?? "d-flex align-items-center")">
-                            <img src="@(service0?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service0?.Value<string>("iconWidth") ?? "32px")" />
+                            <img src="@(service0?.Value<IPublishedContent>("icon")?.Url())" width="@(service0?.Value<string>("iconWidth") ?? "32px")" />
                             <p class="@(service0?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service0?.Value<string>("text") ?? "Application security assessment.")</p>
                         </li>
                         <li class="@(service1?.Value<string>("itemClass") ?? "d-flex align-items-center")">
-                            <img src="@(service1?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service1?.Value<string>("iconWidth") ?? "32px")" />
+                            <img src="@(service1?.Value<IPublishedContent>("icon")?.Url())" width="@(service1?.Value<string>("iconWidth") ?? "32px")" />
                             <p class="@(service1?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service1?.Value<string>("text") ?? "Security Compliance.")</p>
                         </li>
 
                         <li class="@(service2?.Value<string>("itemClass") ?? "d-flex dash")">
-                            <img src="@(service2?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service2?.Value<string>("iconWidth") ?? "32px")" />
+                            <img src="@(service2?.Value<IPublishedContent>("icon")?.Url())" width="@(service2?.Value<string>("iconWidth") ?? "32px")" />
                             <p class="@(service2?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service2?.Value<string>("text") ?? "Comprehensive Vulnerability Scan & Pentesting.")</p>
                         </li>
                         <li class="@(service3?.Value<string>("itemClass") ?? "d-flex dash")">
-                            <img src="@(service3?.Value<IPublishedContent>("icon")?.Url() ?? "/images/sysImage/dash.png")" width="@(service3?.Value<string>("iconWidth") ?? "32px")" />
+                            <img src="@(service3?.Value<IPublishedContent>("icon")?.Url())" width="@(service3?.Value<string>("iconWidth") ?? "32px")" />
                             <p class="@(service3?.Value<string>("paragraphClass") ?? "ms-2 mb-0")">@(service3?.Value<string>("text") ?? "Information security training and awareness.")</p>
                         </li>
 
@@ -266,7 +266,7 @@
 
             </div>
             <div class="col-xxl-6 col-xl-5 col-lg-5 col-sm-12  hidden-sm" data-aos="fade-right">
-                <img src="@(cyberServicesImage?.Url() ?? "/images/sysImage/SecurityServices.png")" class="whatbg  radius-5">
+                <img src="@(cyberServicesImage?.Url())" class="whatbg  radius-5">
 
             </div>
         </div> <!-- /.container -->
@@ -292,7 +292,7 @@
                 <a href="@empoweringButtonLink" class="btn btn-style">@empoweringButtonText</a>
             </div>
             <div class="col-xl-6 col-lg-6 " data-aos="fade-left">
-                <img src="@(supportImage?.Url() ?? "/images/itimages/supportbg.png")" class="supportbg" />
+                <img src="@(supportImage?.Url())" class="supportbg" />
 
             </div>
         </div>
@@ -312,7 +312,7 @@
             <div class="col-md-11">
                 <div class="row mt-sm-3  mt-lg-3">
                     <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                        <img src="@(why0?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/1.png")" class="@(why0?.Value<string>("badgeClass") ?? "num")" />
+                        <img src="@(why0?.Value<IPublishedContent>("badgeImage")?.Url())" class="@(why0?.Value<string>("badgeClass") ?? "num")" />
                         <h5 class="text-secondary">@(why0?.Value<string>("title") ?? "Around-the-clock Support")</h5>
                         <p class="@(why0?.Value<string>("descriptionClass") ?? "sub-title  pe-lg-5")">
                             @(why0?.Value<string>("description") ?? "We are committed to providing 24/7/365 support for your business-critical applications to keep your environments secure.")
@@ -320,7 +320,7 @@
                         </p>
                     </div>
                     <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                        <img src="@(why1?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/2.png")" class="@(why1?.Value<string>("badgeClass") ?? "num")" />
+                        <img src="@(why1?.Value<IPublishedContent>("badgeImage")?.Url())" class="@(why1?.Value<string>("badgeClass") ?? "num")" />
                         <h5 class="text-secondary">@(why1?.Value<string>("title") ?? "Cybersecurity Expertise")</h5>
                         <p class="@(why1?.Value<string>("descriptionClass") ?? "sub-title pe-lg-5 ")">
                             @(why1?.Value<string>("description") ?? "We have more than 6 years of experience supplying cybersecurity services to industries of all kinds. We provide you with the peace of mind that comes with a professionally tailored cybersecurity plan.")
@@ -331,7 +331,7 @@
                 </div>
                 <div class="row   mt-lg-3">
                     <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                        <img src="@(why2?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/3.png")" class="@(why2?.Value<string>("badgeClass") ?? "num")" />
+                        <img src="@(why2?.Value<IPublishedContent>("badgeImage")?.Url())" class="@(why2?.Value<string>("badgeClass") ?? "num")" />
                         <h5 class="text-secondary">@(why2?.Value<string>("title") ?? "Valued Global Partnerships")</h5>
                         <p class="@(why2?.Value<string>("descriptionClass") ?? "sub-title  pe-lg-5")">
                             @(why2?.Value<string>("description") ?? "We’re a preferred SOPHOS, WatchGuard & Kaspersky partner, we also work with many top-tier security vendors.")
@@ -339,7 +339,7 @@
                         </p>
                     </div>
                     <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                        <img src="@(why3?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/4.png")" class="@(why3?.Value<string>("badgeClass") ?? "num")" />
+                        <img src="@(why3?.Value<IPublishedContent>("badgeImage")?.Url())" class="@(why3?.Value<string>("badgeClass") ?? "num")" />
                         <h5 class="text-secondary ">@(why3?.Value<string>("title") ?? "Solution Agnostic")</h5>
                         <p class="@(why3?.Value<string>("descriptionClass") ?? "sub-title pe-lg-5 ")">
                             @(why3?.Value<string>("description") ?? "We don’t limit your options to one technology brand or suite of products. Instead, we craft the ideal solutions & services for your needs.")
@@ -349,7 +349,7 @@
                 </div>
                 <div class="row  mt-lg-3">
                     <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                        <img src="@(why4?.Value<IPublishedContent>("badgeImage")?.Url() ?? "/images/itimages/5.png")" class="@(why4?.Value<string>("badgeClass") ?? "num")" />
+                        <img src="@(why4?.Value<IPublishedContent>("badgeImage")?.Url())" class="@(why4?.Value<string>("badgeClass") ?? "num")" />
                         <h5 class="text-secondary">@(why4?.Value<string>("title") ?? "Physical and Virtual Protection")</h5>
                         <p class="@(why4?.Value<string>("descriptionClass") ?? "sub-title  pe-lg-5")">
                             @(why4?.Value<string>("description") ?? "We provide a full stack of security solutions that covers operating systems, apps, network and storage.")
@@ -368,7 +368,7 @@
 
     </div>
     <div class="row chooseImg1 justify-content-end" data-aos="fade-left">
-        <img src="@(chooseUsImage?.Url() ?? "/images/sysImage/chooseUs.png")">
+        <img src="@(chooseUsImage?.Url())">
 
     </div>
 </div>
@@ -441,14 +441,14 @@
                                 @partnersTitle
                             </div>
                             <div class="col-xxl-4 col-xl-4 col-lg-4 col-sm-6 mb-sm-1">
-                                <img src="@(logo0?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/sophos.png")" width="@(logo0?.Value<string>("width") ?? "120px")" />
+                                <img src="@(logo0?.Value<IPublishedContent>("logoImage")?.Url())" width="@(logo0?.Value<string>("width") ?? "120px")" />
                             </div>
 
                             <div class="col-xxl-4 col-xl-4 col-lg-4  col-sm-6 mb-sm-1">
-                                <img src="@(logo1?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/watch.png")" width="@(logo1?.Value<string>("width") ?? "150px")" />
+                                <img src="@(logo1?.Value<IPublishedContent>("logoImage")?.Url())" width="@(logo1?.Value<string>("width") ?? "150px")" />
                             </div>
                             <div class="col-xxl-4 col-xl-4 col-lg-4  col-sm-6 mb-sm-1">
-                                <img src="@(logo2?.Value<IPublishedContent>("logoImage")?.Url() ?? "/images/sysImage/kaspersky.png")" width="@(logo2?.Value<string>("width") ?? "150px")" />
+                                <img src="@(logo2?.Value<IPublishedContent>("logoImage")?.Url())" width="@(logo2?.Value<string>("width") ?? "150px")" />
                             </div>
 
                         </div>

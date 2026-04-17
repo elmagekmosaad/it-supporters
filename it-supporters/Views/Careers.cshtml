@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
@@ -19,6 +19,8 @@
     var vacancyItems = (dataNode?.Value<IEnumerable<BlockListItem>>("vacancyItems") ?? Model.Value<IEnumerable<BlockListItem>>("vacancyItems") ?? Enumerable.Empty<BlockListItem>()).ToList();
 
     var applySectionTitle = dataNode?.Value<string>("applySectionTitle") ?? Model.Value<string>("applySectionTitle") ?? "Time to Apply!";
+    var applySectionBackgroundImage = dataNode?.Value<IPublishedContent>("applySectionBackgroundImage") ?? Model.Value<IPublishedContent>("applySectionBackgroundImage");
+    var applySectionOverlayImage = dataNode?.Value<IPublishedContent>("applySectionOverlayImage") ?? Model.Value<IPublishedContent>("applySectionOverlayImage");
     var formActionUrl = dataNode?.Value<string>("formActionUrl") ?? Model.Value<string>("formActionUrl") ?? "/Careers?handler=Careers";
     var nameLabel = dataNode?.Value<string>("nameLabel") ?? Model.Value<string>("nameLabel") ?? "Name";
     var emailLabel = dataNode?.Value<string>("emailLabel") ?? Model.Value<string>("emailLabel") ?? "E-mail address";
@@ -42,8 +44,8 @@
     <div class="row  px-sm-2  justify-content-evenly ">
         <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/come1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/come2.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom  radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-5  mt-responsive" data-aos="fade-left">
@@ -55,8 +57,8 @@
             <div class="line-transpare-big-thin49"></div>
             <div class="col-xl-5 col-lg-5 position-relative visible-sm  mb-50">
 
-                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/come1.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/come2.png")" class="whoImgBottom  radius-5" data-aos="fade-up" />
+                <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url())" class="whoImgBottom  radius-5" data-aos="fade-up" />
 
             </div>
             <p class="m0  text-lg-start  subTitle-first">
@@ -75,7 +77,7 @@
     <div class="row justify-content-end p-0 ">
         <div class="col-xl-3 col-lg-3"></div>
         <div class="col-xl-6 col-lg-6 d-flex justify-content-end p-0 applyImg" data-aos="fade-right">
-            <img src="@(applyImage?.Url() ?? "/images/sysImage/applyImg.png")">
+            <img src="@(applyImage?.Url())">
         </div>
     </div>
 </div>
@@ -169,7 +171,7 @@
 
 </div>
 <div id="career-sec">
-    <div class="fancy-feature-nineteen position-relative contactDivBg pt-30 pb-60 lg-pt-30 careerTimeBg">
+    <div class="fancy-feature-nineteen position-relative contactDivBg pt-30 pb-60 lg-pt-30 careerTimeBg" style="@($"{(applySectionOverlayImage != null && applySectionBackgroundImage != null ? $"background-image:url('{applySectionOverlayImage.Url()}'),url('{applySectionBackgroundImage.Url()}');" : string.Empty)}{(applySectionBackgroundImage != null && applySectionOverlayImage == null ? $"background-image:url('{applySectionBackgroundImage.Url()}');" : string.Empty)}{(applySectionOverlayImage != null && applySectionBackgroundImage == null ? $"background-image:url('{applySectionOverlayImage.Url()}');" : string.Empty)}")">
         <div class="container">
 
             <div class="row justify-content-center mt-20">

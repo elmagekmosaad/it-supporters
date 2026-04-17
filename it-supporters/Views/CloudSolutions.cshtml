@@ -1,4 +1,4 @@
-﻿@using Umbraco.Cms.Core.Models.Blocks
+@using Umbraco.Cms.Core.Models.Blocks
 @using Umbraco.Extensions
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<IPublishedContent>
 @{
@@ -7,11 +7,11 @@
     var siteRoot = Model.Root();
     var dataNode = siteRoot.Children().FirstOrDefault(x => x.ContentType.Alias == "cloudSolutions");
 
-    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle") ?? "Cloud Solutions";
+    var heroTitle = dataNode?.Value<string>("heroTitle") ?? Model.Value<string>("heroTitle");
     var heroTopImage = dataNode?.Value<IPublishedContent>("heroTopImage") ?? Model.Value<IPublishedContent>("heroTopImage");
     var heroBottomImage = dataNode?.Value<IPublishedContent>("heroBottomImage") ?? Model.Value<IPublishedContent>("heroBottomImage");
-    var heroSubTitle = dataNode?.Value<string>("heroSubTitle") ?? Model.Value<string>("heroSubTitle") ?? "Cloud-based solutions for every aspect of business technology";
-    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription") ?? "Stay ahead of the curve and let us help determine the best cloud-based solutions to serve your business' technological needs, and our extensive experience in providing cloud services to companies from various industries will ensure your smooth transition to cloud.<br /><br />    Our cloud solutions will enable your workforce to enjoy:";
+    var heroSubTitle = dataNode?.Value<string>("heroSubTitle") ?? Model.Value<string>("heroSubTitle");
+    var heroDescription = dataNode?.Value<string>("heroDescription") ?? Model.Value<string>("heroDescription");
     var heroFeatures = dataNode?.Value<IEnumerable<BlockListItem>>("heroFeatures")
         ?? Model.Value<IEnumerable<BlockListItem>>("heroFeatures")
         ?? Enumerable.Empty<BlockListItem>();
@@ -19,47 +19,44 @@
 
     var lineDarkYellowImage = dataNode?.Value<IPublishedContent>("lineDarkYellowImage") ?? Model.Value<IPublishedContent>("lineDarkYellowImage");
     var ctaIconImage = dataNode?.Value<IPublishedContent>("ctaIconImage") ?? Model.Value<IPublishedContent>("ctaIconImage");
-    var ctaTitle = dataNode?.Value<string>("ctaTitle") ?? Model.Value<string>("ctaTitle") ?? "Let us help you determine the best cloud-based solutions to serve your business' technological needs.";
-    var ctaButtonText = dataNode?.Value<string>("ctaButtonText") ?? Model.Value<string>("ctaButtonText") ?? "Schedule a call with our cloud expert ";
-    var ctaButtonLink = dataNode?.Value<string>("ctaButtonLink") ?? Model.Value<string>("ctaButtonLink") ?? "ContactUs#contactUs-sec";
+    var ctaTitle = dataNode?.Value<string>("ctaTitle") ?? Model.Value<string>("ctaTitle");
+    var ctaButtonText = dataNode?.Value<string>("ctaButtonText") ?? Model.Value<string>("ctaButtonText");
+    var ctaButtonLink = dataNode?.Value<string>("ctaButtonLink") ?? Model.Value<string>("ctaButtonLink");
 
-    var cloudSolutionsTitle = dataNode?.Value<string>("cloudSolutionsTitle") ?? Model.Value<string>("cloudSolutionsTitle") ?? "Cloud Solutions";
-    var emailAndProductivityLink = dataNode?.Value<string>("emailAndProductivityLink") ?? Model.Value<string>("emailAndProductivityLink") ?? "EmailAndProductivity";
-    var businessApplicationsLink = dataNode?.Value<string>("businessApplicationsLink") ?? Model.Value<string>("businessApplicationsLink") ?? "BusinessApplications";
-    var cloudInfrastructureLink = dataNode?.Value<string>("cloudInfrastructureLink") ?? Model.Value<string>("cloudInfrastructureLink") ?? "CloudInfrastructure";
+    var cloudSolutionsTitle = dataNode?.Value<string>("cloudSolutionsTitle") ?? Model.Value<string>("cloudSolutionsTitle");
     var cloudSolutionCards = dataNode?.Value<IEnumerable<BlockListItem>>("cloudSolutionCards")
         ?? Model.Value<IEnumerable<BlockListItem>>("cloudSolutionCards")
         ?? Enumerable.Empty<BlockListItem>();
 
-    var cloudServicesTitle = dataNode?.Value<string>("cloudServicesTitle") ?? Model.Value<string>("cloudServicesTitle") ?? "Cloud Services ";
-    var cloudServicesDescription = dataNode?.Value<string>("cloudServicesDescription") ?? Model.Value<string>("cloudServicesDescription") ?? "Take your transformative journey to the next level with our complete range of cloud services. With our extensive expertise, we help you make the most of the latest technology, improving your operations, boosting teamwork, and fueling growth. It includes all or some of the following:";
+    var cloudServicesTitle = dataNode?.Value<string>("cloudServicesTitle") ?? Model.Value<string>("cloudServicesTitle");
+    var cloudServicesDescription = dataNode?.Value<string>("cloudServicesDescription") ?? Model.Value<string>("cloudServicesDescription");
     var cloudServicesImage = dataNode?.Value<IPublishedContent>("cloudServicesImage") ?? Model.Value<IPublishedContent>("cloudServicesImage");
     var cloudServicesItems = dataNode?.Value<IEnumerable<BlockListItem>>("cloudServicesItems")
         ?? Model.Value<IEnumerable<BlockListItem>>("cloudServicesItems")
         ?? Enumerable.Empty<BlockListItem>();
 
-    var empoweringTitle = dataNode?.Value<string>("empoweringTitle") ?? Model.Value<string>("empoweringTitle") ?? "Empowering Efficient Practices";
-    var empoweringDescription = dataNode?.Value<string>("empoweringDescription") ?? Model.Value<string>("empoweringDescription") ?? "There are countless cloud solutions designed to accelerate your business productivity. But which solution mix is right for your business?<br /><br />Leverage our extensive cloud expertise and long-running partnerships, and stay ahead of the digital realm.";
-    var empoweringButtonText = dataNode?.Value<string>("empoweringButtonText") ?? Model.Value<string>("empoweringButtonText") ?? "Scheduale a free consultaion ";
-    var empoweringButtonLink = dataNode?.Value<string>("empoweringButtonLink") ?? Model.Value<string>("empoweringButtonLink") ?? "ContactUs#contactUs-sec";
+    var empoweringTitle = dataNode?.Value<string>("empoweringTitle") ?? Model.Value<string>("empoweringTitle");
+    var empoweringDescription = dataNode?.Value<string>("empoweringDescription") ?? Model.Value<string>("empoweringDescription");
+    var empoweringButtonText = dataNode?.Value<string>("empoweringButtonText") ?? Model.Value<string>("empoweringButtonText");
+    var empoweringButtonLink = dataNode?.Value<string>("empoweringButtonLink") ?? Model.Value<string>("empoweringButtonLink");
     var supportImage = dataNode?.Value<IPublishedContent>("supportImage") ?? Model.Value<IPublishedContent>("supportImage");
 
-    var whyItsTitle = dataNode?.Value<string>("whyItsTitle") ?? Model.Value<string>("whyItsTitle") ?? "Why ITS";
+    var whyItsTitle = dataNode?.Value<string>("whyItsTitle") ?? Model.Value<string>("whyItsTitle");
     var whyItsItems = dataNode?.Value<IEnumerable<BlockListItem>>("whyItsItems")
         ?? Model.Value<IEnumerable<BlockListItem>>("whyItsItems")
         ?? Enumerable.Empty<BlockListItem>();
     var chooseUsImage = dataNode?.Value<IPublishedContent>("chooseUsImage") ?? Model.Value<IPublishedContent>("chooseUsImage");
 
-    var masteringTitle = dataNode?.Value<string>("masteringTitle") ?? Model.Value<string>("masteringTitle") ?? "Mastering Cloud Excellence";
-    var masteringDescription = dataNode?.Value<string>("masteringDescription") ?? Model.Value<string>("masteringDescription") ?? "For over a decade, we've been pioneers in crafting outstanding cloud strategies for many enterprises in various industries. Stay adaptable and efficient in this era of dynamic technological change.";
-    var contactButtonText = dataNode?.Value<string>("contactButtonText") ?? Model.Value<string>("contactButtonText") ?? "Contact Us Now";
-    var contactButtonLink = dataNode?.Value<string>("contactButtonLink") ?? Model.Value<string>("contactButtonLink") ?? "ContactUs#contactUs-sec";
+    var masteringTitle = dataNode?.Value<string>("masteringTitle") ?? Model.Value<string>("masteringTitle");
+    var masteringDescription = dataNode?.Value<string>("masteringDescription") ?? Model.Value<string>("masteringDescription");
+    var contactButtonText = dataNode?.Value<string>("contactButtonText") ?? Model.Value<string>("contactButtonText");
+    var contactButtonLink = dataNode?.Value<string>("contactButtonLink") ?? Model.Value<string>("contactButtonLink");
 
     var cloudStats = dataNode?.Value<IEnumerable<BlockListItem>>("cloudStats")
         ?? Model.Value<IEnumerable<BlockListItem>>("cloudStats")
         ?? Enumerable.Empty<BlockListItem>();
 
-    var cloudPartnersTitle = dataNode?.Value<string>("cloudPartnersTitle") ?? Model.Value<string>("cloudPartnersTitle") ?? "Cloud partners";
+    var cloudPartnersTitle = dataNode?.Value<string>("cloudPartnersTitle") ?? Model.Value<string>("cloudPartnersTitle");
     var cloudPartnerLogos = dataNode?.Value<IEnumerable<BlockListItem>>("cloudPartnerLogos")
         ?? Model.Value<IEnumerable<BlockListItem>>("cloudPartnerLogos")
         ?? Enumerable.Empty<BlockListItem>();
@@ -70,8 +67,8 @@
     <div class="row  px-sm-2 justify-content-evenly">
         <div class="col-xl-5 col-lg-5 position-relative hidden-sm mt-100 ">
 
-            <img src="@(heroTopImage?.Url() ?? "/images/sysImage/cloud-sol2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-            <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/cloud-sol1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+            <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+            <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
         </div>
         <div class="col-xl-5 col-lg-5 mt-responsive" data-aos="fade-left">
@@ -80,8 +77,8 @@
             <div class="line-transpare-big-thin7"></div>
             <div class="col-xl-5 col-lg-5 position-relative visible-sm mb-50">
 
-                <img src="@(heroTopImage?.Url() ?? "/images/sysImage/cloud-sol2.jpg")" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
-                <img src="@(heroBottomImage?.Url() ?? "/images/sysImage/cloud-sol1.png")" class="whoImgBottom radius-5" data-aos="fade-up" />
+                <img src="@(heroTopImage?.Url())" class="position-absolute whoImgUp radius-5" data-aos="fade-down" />
+                <img src="@(heroBottomImage?.Url())" class="whoImgBottom radius-5" data-aos="fade-up" />
 
             </div>
             <p class="m0  text-lg-start subTitle-first">
@@ -105,29 +102,10 @@
                         var paragraphClass = content.Value<string>("paragraphClass") ?? "ms-2 mb-0";
 
                         <li class="@itemClass">
-                            <img src="@(icon?.Url() ?? "/images/sysImage/dash.png")" width="@iconWidth" class="@iconClass" />
+                            <img src="@(icon?.Url())" width="@iconWidth" class="@iconClass" />
                             <p class="@paragraphClass">@text</p>
                         </li>
                     }
-                }
-                else
-                {
-                    <li class="d-flex dash">
-                        <img src="/images/sysImage/dash.png" width="32px" class="mt-3" />
-                        <p class="ms-2 mb-0 ">Seamless collaboration from anywhere using any internet-powered device.</p>
-                    </li>
-                    <li class="d-flex align-items-center">
-                        <img src="/images/sysImage/dash.png" width="32px" />
-                        <p class="ms-2 mb-0">Easy access to files.</p>
-                    </li>
-                    <li class="d-flex align-items-center">
-                        <img src="/images/sysImage/dash.png" width="32px" />
-                        <p class="ms-2 mb-0">Secure systems and data.</p>
-                    </li>
-                    <li class="d-flex align-items-center">
-                        <img src="/images/sysImage/dash.png" width="32px" />
-                        <p class="ms-2 mb-0">Minimized downtime.</p>
-                    </li>
                 }
 
             </ul>
@@ -136,7 +114,7 @@
         <div class="col-xl-12 col-lg-12 digital-position">
 
             <div class="col-xl-6 col-lg-6  offset-md-6 ">
-                <img src="@(efficiencyImage?.Url() ?? "/images/sysImage/efficiency.png")" class="protImg" />
+                <img src="@(efficiencyImage?.Url())" class="protImg" />
             </div>
         </div>
     </div>
@@ -148,13 +126,13 @@
     <div class="container">
         <div class="row justify-content-end">
             <div class="col-xl-2 col-lg-2 col-md-2 line-position">
-                <img src="@(lineDarkYellowImage?.Url() ?? "/images/itimages/linedarkyellow.png")" />
+                <img src="@(lineDarkYellowImage?.Url())" />
             </div>
         </div>
         <div class="row bg-yellow p-5 justify-content-center">
 
             <div class="col-xl-2 col-lg-2 col-md-2 d-lg-flex flex-column align-items-end  contact-sec" data-aos="fade-right">
-                <img src="@(ctaIconImage?.Url() ?? "/images/sysImage/cloudIcon.png")" width="80%" />
+                <img src="@(ctaIconImage?.Url())" width="80%" />
             </div>
             <div class="col-xl-9 col-lg-9 col-sm-12 col-md-9 d-flex flex-column align-items-center">
 
@@ -190,9 +168,11 @@
                     var linkText = content.Value<string>("linkText") ?? "Learn more ";
                     var linkUrl = content.Value<string>("linkUrl") ?? "#";
                     var arrowImage = content.Value<IPublishedContent>("arrowImage");
+                    var cardBackgroundImage = content.Value<IPublishedContent>("backgroundImage");
+                    var cardStyle = cardBackgroundImage != null ? $"background-image:url('{cardBackgroundImage.Url()}')" : string.Empty;
 
                     <div class="col-xl-4 col-lg-4" data-aos="fade-right">
-                        <div class="@cardClass">
+                        <div class="@cardClass" style="@cardStyle">
                             <p class="pt-2 prof-title ">@title</p>
                             <p class="prof-subTitle display-card">
                                 @description
@@ -200,62 +180,13 @@
                             <h7 class="prof-subTitle pointer">
                                 <a class="d-flex justify-content-center align-items-center" href="@linkUrl">
                                     <span>@linkText</span>
-                                    <img src="@(arrowImage?.Url() ?? "/images/sysImage/arrow.png")" width="30px" class="ms-2" />
+                                    <img src="@(arrowImage?.Url())" width="30px" class="ms-2" />
                                 </a>
                             </h7>
                         </div>
                     </div>
                 }
             }
-            else
-            {
-                <div class="col-xl-4 col-lg-4" data-aos="fade-right">
-                    <div class="paragEmail scrollCloud parag  mb-sm-1">
-                        <p class="pt-2 prof-title "> Email & Productivity </p>
-                        <p class="prof-subTitle display-card">
-                            Streamline your operations and collaborate effortlessly with our top-tier email hosting and productivity solutions.
-                        </p>
-                        <h7 class="prof-subTitle pointer">
-                            <a class="d-flex justify-content-center align-items-center" href="@emailAndProductivityLink">
-                                <span>Learn more </span>
-                                <img src="/images/sysImage/arrow.png" width="30px" class="ms-2" />
-                            </a>
-                        </h7>
-                    </div>
-                </div>
-                <div class="col-xl-4 col-lg-4" data-aos="fade-right">
-
-                    <div class="paragBusiness scrollCloud parag mb-sm-1">
-                        <p class="pt-2 prof-title ">Business Applications </p>
-                        <p class="prof-subTitle display-card">
-                            From CRM to finance, marketing to HR. Unleash the true potential of your business with Zoho & expert guidance.
-                        </p>
-                        <h7 class="prof-subTitle pointer">
-                            <a class="d-flex justify-content-center align-items-center" href="@businessApplicationsLink">
-                                <span>Learn more </span>
-                                <img src="/images/sysImage/arrow.png" width="30px" class="ms-2" />
-                            </a>
-                        </h7>
-                    </div>
-
-                </div>
-                <div class="col-xl-4 col-lg-4" data-aos="fade-right">
-
-                    <div class="paragInfra scrollCloud parag mb-sm-1">
-                        <p class="pt-2 prof-title "> Cloud Infrastructure </p>
-                        <p class="prof-subTitle display-card">
-                            From robust virtual machines to secure data storage, Microsoft Azure delivers unmatched flexibility and reliability.
-
-                        </p>
-                        <h7 class="prof-subTitle pointer">
-                            <a class="d-flex justify-content-center align-items-center" href="@cloudInfrastructureLink">
-                                <span>Learn more </span>
-                                <img src="/images/sysImage/arrow.png" width="30px" class="ms-2" />
-                            </a>
-                        </h7>
-
-                    </div>
-                </div>
             }
 
         </div>
@@ -273,7 +204,7 @@
                     <h4 class="m0 text-lg-start  bold pb-2 title title-font">@cloudServicesTitle</h4>
                     <div class="line-transpare-big-thin39"></div>
                     <div class="col-xxl-6 col-xl-5 col-lg-5 col-sm-12 visible-sm mb-2" data-aos="fade-right">
-                        <img src="@(cloudServicesImage?.Url() ?? "/images/sysImage/cloud_services.jpg")" class="whatbg mt-lg-5  radius-5">
+                        <img src="@(cloudServicesImage?.Url())" class="whatbg mt-lg-5  radius-5">
 
                     </div>
                     <p class="m0 text-lg-start text-justify">
@@ -293,38 +224,11 @@
                                 var text = content.Value<string>("text") ?? string.Empty;
 
                                 <li class="@itemClass">
-                                    <img src="@(icon?.Url() ?? "/images/sysImage/dash.png")" width="32px" />
+                                    <img src="@(icon?.Url())" width="32px" />
                                     <p class="ms-2 mb-0">@text</p>
                                 </li>
                             }
                         }
-                        else
-                        {
-                            <li class="d-flex align-items-center">
-                                <img src="/images/sysImage/dash.png" width="32px" />
-                                <p class="ms-2 mb-0"> Cloud Advisory and Support.</p>
-                            </li>
-                            <li class="d-flex align-items-center">
-                                <img src="/images/sysImage/dash.png" width="32px" />
-                                <p class="ms-2 mb-0"> Project Planning and Deployment.</p>
-                            </li>
-
-                            <li class="d-flex align-items-center">
-                                <img src="/images/sysImage/dash.png" width="32px" />
-                                <p class="ms-2 mb-0"> Cloud Migration.</p>
-                            </li>
-                            <li class="d-flex align-items-center">
-                                <img src="/images/sysImage/dash.png" width="32px" />
-                                <p class="ms-2 mb-0">Cloud POC Services.</p>
-                            </li>
-                            <li class="d-flex dash">
-                                <img src="/images/sysImage/dash.png" width="32px" />
-                                <p class="ms-2 mb-0"> Cloud Infrastructure Security Assessment.</p>
-                            </li>
-                            <li class="d-flex align-items-center">
-                                <img src="/images/sysImage/dash.png" width="32px" />
-                                <p class="ms-2 mb-0"> Training and Awareness.</p>
-                            </li>
                         }
 
                     </ul>
@@ -336,7 +240,7 @@
 
 
             <div class="col-xxl-6 col-xl-5 col-lg-5 col-sm-12 hidden-sm" data-aos="fade-right">
-                <img src="@(cloudServicesImage?.Url() ?? "/images/sysImage/cloud_services.jpg")" class="whatbg mt-lg-5  radius-5">
+                <img src="@(cloudServicesImage?.Url())" class="whatbg mt-lg-5  radius-5">
 
             </div>
         </div>
@@ -359,7 +263,7 @@
                 <a href="@empoweringButtonLink" class="btn btn-style">@empoweringButtonText</a>
             </div>
             <div class="col-xl-6 col-lg-6" data-aos="fade-left">
-                <img src="@(supportImage?.Url() ?? "/images/itimages/supportbg.png")" class="supportbg" />
+                <img src="@(supportImage?.Url())" class="supportbg" />
 
             </div>
         </div>
@@ -392,7 +296,7 @@
                             if (i < 2)
                             {
                                 <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                                    <img src="@(badgeImage?.Url() ?? "/images/itimages/1.png")" class="@badgeClass" />
+                                    <img src="@(badgeImage?.Url())" class="@badgeClass" />
                                     <h5 class="text-secondary">@title</h5>
                                     <p class="@descriptionClass">
                                         @description
@@ -417,7 +321,7 @@
                             var descriptionClass = content.Value<string>("descriptionClass") ?? "sub-title ";
 
                             <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                                <img src="@(badgeImage?.Url() ?? "/images/itimages/1.png")" class="@badgeClass" />
+                                <img src="@(badgeImage?.Url())" class="@badgeClass" />
                                 <h5 class="text-secondary">@title</h5>
                                 <p class="@descriptionClass">
                                     @description
@@ -426,49 +330,13 @@
                         }
                     </div>
                 }
-                else
-                {
-                    <div class="row mt-sm-2 mt-lg-3">
-                        <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                            <img src="/images/itimages/1.png" class="num" />
-                            <h5 class="text-secondary">Around-the-clock Support</h5>
-                            <p class="sub-title  pe-lg-5">
-                                We are committed to providing 24/7/365 support for your business-critical applications to keep your environments efficient & secure.
-
-                            </p>
-                        </div>
-                        <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                            <img src="/images/itimages/2.png" class="num" />
-                            <h5 class="text-secondary">Cloud Expertise</h5>
-                            <p class="sub-title ">
-                                We have more than 12 years of experience supplying cloud services to industries of all kinds. We ensure a smooth digital transformative journey in today's dynamic digital landscape.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="row  mt-lg-3">
-                        <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                            <img src="/images/itimages/3.png" class="num" />
-                            <h5 class="text-secondary">Valued Global Partnerships</h5>
-                            <p class="sub-title  pe-lg-5">
-                                We’re a recommended Google, Microsoft & Zoho partner, we also work with many top-tier cloud vendors.
-                            </p>
-                        </div>
-                        <div class="col-xl-6 col-lg-6" data-aos="fade-right">
-                            <img src="/images/itimages/4.png" class="num" />
-                            <h5 class="text-secondary ">Solution Agnostic</h5>
-                            <p class="sub-title ">
-                                We don’t limit your options to one technology brand or suite of products. Instead, we craft the ideal solutions & services for your needs.
-
-                            </p>
-                        </div>
-                    </div>
                 }
             </div>
         </div>
 
     </div>
     <div class="row chooseImg justify-content-end" data-aos="fade-left">
-        <img src="@(chooseUsImage?.Url() ?? "/images/sysImage/chooseUs.png")">
+        <img src="@(chooseUsImage?.Url())">
 
     </div>
 </div>
@@ -508,54 +376,20 @@
                                     var bgClass = content.Value<string>("bgClass") ?? "bg-num bg-num3";
                                     var target = content.Value<string>("target") ?? "0";
                                     var label = content.Value<string>("label") ?? string.Empty;
+                                    var symbol = content.Value<string>("symbol");
 
                                     <div class="@columnClass" data-aos="fade-right">
 
                                         <div class="@bgClass"></div>
                                         <div class="d-flex align-items-center justify-content-center">
                                             <h2 class="text-black count num-font-sm" data-target="@target">0</h2>
-                                            <span class="text-symbl ">+</span>
+                                            <span class="text-symbl ">@symbol</span>
                                         </div>
                                         <div class="text-center">  <p class=" contP">@label</p> </div>
 
                                     </div>
                                 }
                             }
-                            else
-                            {
-                                <div class="col-xl-4 col-lg-4 col-sm-6" data-aos="fade-right">
-
-                                    <div class="bg-num bg-num3"></div>
-                                    <div class="d-flex align-items-center justify-content-center">
-                                        <h2 class="text-black count num-font-sm" data-target="15">0</h2>
-                                        <span class="text-symbl ">+</span>
-                                    </div>
-                                    <div class="text-center">  <p class=" contP">Certified Cloud Specialists</p> </div>
-
-                                </div>
-                                <div class="col-xl-4 col-lg-4  col-sm-6" data-aos="fade-right">
-
-                                    <div class="bg-num bg-num4"></div>
-                                    <div class="d-flex align-items-center justify-content-center">
-                                        <h2 class="text-black count num-font-sm" data-target="850">0</h2>
-                                        <span class="text-symbl ">+</span>
-                                    </div>
-
-                                    <div class="text-center">   <p class="contP"> Successful Project</p></div>
-
-
-
-                                </div>
-                                <div class="col-xl-4 col-lg-4  col-sm-6" data-aos="fade-right">
-
-                                    <div class="bg-num bg-num3"></div>
-                                    <div class="d-flex align-items-center justify-content-center">
-                                        <h2 class="text-black count num-font-sm" data-target="12">0</h2>
-                                        <span class="text-symbl ">+</span>
-                                    </div>
-                                    <div class="text-center">                <p class=" contP">Years of Experience</p> </div>
-
-                                </div>
                             }
 
                         </div>
@@ -573,21 +407,10 @@
                                     var width = content.Value<string>("width") ?? "150px";
 
                                     <div class="col-xxl-4 col-xl-4 col-lg-4 col-sm-6 mb-sm-1">
-                                        <img src="@(logoImage?.Url() ?? "/images/sysImage/microsoft.png")" width="@width" />
+                                        <img src="@(logoImage?.Url())" width="@width" />
                                     </div>
                                 }
                             }
-                            else
-                            {
-                                <div class="col-xxl-4 col-xl-4 col-lg-4 col-sm-6 mb-sm-1">
-                                    <img src="/images/sysImage/microsoft.png" width="150px" />
-                                </div>
-                                <div class="col-xxl-4 col-xl-4 col-lg-4 col-sm-6 mb-sm-1">
-                                    <img src="/images/sysImage/google.png" width="150px" />
-                                </div>
-                                <div class="col-xxl-4 col-xl-4 col-lg-4 col-sm-6 mb-sm-1">
-                                    <img src="/images/sysImage/authorized.png" width="170px" />
-                                </div>
                             }
 
 

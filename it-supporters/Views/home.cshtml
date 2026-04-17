@@ -13,8 +13,9 @@
     var heroSubTitle = homeData?.Value<string>("heroSubTitle") ?? "Valued and trusted by the world’s leading technology companies";
     var heroPartnerText = homeData?.Value<string>("heroPartnerText") ?? "Your Partner";
     var heroSuccessText = homeData?.Value<string>("heroSuccessText") ?? "Success";
+    var heroBackgroundImage = homeData?.Value<IPublishedContent>("heroBackgroundImage");
     var isArabicCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
-    var heroOfText = isArabicCulture ? "من" : "of";
+    var heroOfText = homeData?.Value<string>("heroOfText") ?? (isArabicCulture ? "من" : "of");
     var heroDescriptionFormatted = isArabicCulture
         ? (heroDescription ?? string.Empty)
             .Replace("التكنولوجيا", "<span class=\"text-primary\"> التكنولوجيا </span>")
@@ -55,6 +56,7 @@
     // Professional Services
     var servicesTitle = homeData?.Value<string>("servicesSectionTitle") ?? "Professional Services";
     var services = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("services") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+    var servicesArrowImage = homeData?.Value<IPublishedContent>("servicesArrowImage");
 
     // Empowerment
     var empowerTitle = homeData?.Value<string>("empowermentTitle") ?? "Transformation Empowerment";
@@ -81,12 +83,16 @@
     var testimonialsTitle = homeData?.Value<string>("testimonialsTitle") ?? "Testimonials";
     var testimonialsDesc = homeData?.Value<string>("testimonialsDescription");
     var testimonials = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Blocks.BlockListItem>>("testimonials") ?? Enumerable.Empty<Umbraco.Cms.Core.Models.Blocks.BlockListItem>();
+    var testimonialsKomaUpImage = homeData?.Value<IPublishedContent>("testimonialsKomaUpImage");
+    var testimonialsKomaDownImage = homeData?.Value<IPublishedContent>("testimonialsKomaDownImage");
     var testimonialsCustomerImg = homeData?.Value<IPublishedContent>("testimonialsCustomerImage");
+    var testimonialsViewAllText = homeData?.Value<string>("testimonialsViewAllText") ?? "View all Testimonials";
+    var testimonialsViewAllLink = homeData?.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("testimonialsViewAllLink")?.FirstOrDefault();
     var innovImg = homeData?.Value<IPublishedContent>("innovImage");
 }
 
 <!-- Hero Banner -->
-<div class="hero-banner-five">
+<div class="hero-banner-five" style="@(heroBackgroundImage != null ? $"background-image:url('{heroBackgroundImage.Url()}')" : string.Empty)">
     <div class="container">
         <div class="row">
             <div class="col-xxl-6 col-md-6 col-sm-12 m-auto css-typing">
@@ -255,9 +261,11 @@
                 var links = content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("link");
                 var link = links?.FirstOrDefault();
                 var cssClass = content.Value<string>("cssClass");
+                var backgroundImage = content.Value<IPublishedContent>("backgroundImage");
+                var cardStyle = backgroundImage != null ? $"background-image:url('{backgroundImage.Url()}')" : string.Empty;
 
                 <div class="col-xl-4 col-lg-4" data-aos="fade-right">
-                    <div class="@cssClass parag mb-sm-1">
+                    <div class="@cssClass parag mb-sm-1" style="@cardStyle">
                         <p class="pt-2 prof-title">@title</p>
                         <p class="prof-subTitle display-card">@subtitle</p>
                         @if (link != null)
@@ -265,13 +273,19 @@
                             <h7 class="prof-subTitle pointer hidden-sm">
                                 <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
                                     <span>@link.Name </span>
-                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                    @if (servicesArrowImage != null)
+                                    {
+                                        <img class="ms-2" src="@servicesArrowImage.Url()" width="30px"/>
+                                    }
                                 </a>
                             </h7>
                             <h7 class="prof-subTitle pointer visible-sm">
                                 <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
                                     <span>@link.Name </span>
-                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                    @if (servicesArrowImage != null)
+                                    {
+                                        <img class="ms-2" src="@servicesArrowImage.Url()" width="30px"/>
+                                    }
                                 </a>
                             </h7>
                         }
@@ -288,9 +302,11 @@
                 var links = content.Value<IEnumerable<Umbraco.Cms.Core.Models.Link>>("link");
                 var link = links?.FirstOrDefault();
                 var cssClass = content.Value<string>("cssClass");
+                var backgroundImage = content.Value<IPublishedContent>("backgroundImage");
+                var cardStyle = backgroundImage != null ? $"background-image:url('{backgroundImage.Url()}')" : string.Empty;
 
                 <div class="col-xl-4 col-lg-4" data-aos="fade-left">
-                    <div class="@cssClass parag mb-sm-1">
+                    <div class="@cssClass parag mb-sm-1" style="@cardStyle">
                         <p class="pt-2 prof-title">@title</p>
                         <p class="prof-subTitle display-card">@subtitle</p>
                         @if (link != null)
@@ -298,13 +314,19 @@
                             <h7 class="prof-subTitle pointer hidden-sm">
                                 <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
                                     <span>@link.Name </span>
-                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                    @if (servicesArrowImage != null)
+                                    {
+                                        <img class="ms-2" src="@servicesArrowImage.Url()" width="30px"/>
+                                    }
                                 </a>
                             </h7>
                             <h7 class="prof-subTitle pointer visible-sm">
                                 <a class="d-flex justify-content-center align-items-center" href="@link.Url" target="@link.Target">
                                     <span>@link.Name </span>
-                                    <img class="ms-2" src="~/images/sysImage/arrow.png" width="30px"/>
+                                    @if (servicesArrowImage != null)
+                                    {
+                                        <img class="ms-2" src="@servicesArrowImage.Url()" width="30px"/>
+                                    }
                                 </a>
                             </h7>
                         }
@@ -465,7 +487,10 @@
                 var position = content.Value<string>("position");
 
                 <div class="col-xl-4 col-sm-12 mb-sm-2 position-relative d-flex" data-aos="fade-right">
-                    <img class="topKoma" src="~/images/sysImage/komaUp.png"/>
+                    @if (testimonialsKomaUpImage != null)
+                    {
+                        <img class="topKoma" src="@testimonialsKomaUpImage.Url()"/>
+                    }
                     <div class="d-flex flex-column justify-content-between testimonials-card">
                         <p class="sub-title p-5 m-0">@quote</p>
                         <div>
@@ -473,12 +498,18 @@
                             <h5 class="testimonials-h5 px-4">@position</h5>
                         </div>
                     </div>
-                    <img class="bottomKoma" src="~/images/sysImage/komaDown.png"/>
+                    @if (testimonialsKomaDownImage != null)
+                    {
+                        <img class="bottomKoma" src="@testimonialsKomaDownImage.Url()"/>
+                    }
                 </div>
             }
         </div>
         <row>
-            <a href="Testimonials" class="btn btn-style">View all Testimonials </a>
+            @if (testimonialsViewAllLink != null)
+            {
+                <a href="@testimonialsViewAllLink.Url" target="@testimonialsViewAllLink.Target" class="btn btn-style">@testimonialsViewAllText</a>
+            }
         </row>
                 <div class="row visible-sm">
                     <div class="col-sm-12 d-flex justify-content-center" data-aos="fade-left">
