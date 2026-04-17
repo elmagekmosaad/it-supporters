@@ -33,4 +33,17 @@
     <RazorCompileOnPublish>false</RazorCompileOnPublish>
   </PropertyGroup>
 
+  <Target Name="CopyWwwrootOnBuild" AfterTargets="Build">
+    <ItemGroup>
+      <WwwRootFiles Include="wwwroot\**\*" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(WwwRootFiles)"
+          DestinationFiles="@(WwwRootFiles->'$(TargetDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+
+    <Message Text="wwwroot has been copied successfully after build."
+             Importance="high" />
+  </Target>
+
 </Project>
